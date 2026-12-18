@@ -100,3 +100,15 @@ test('history survives clear, supports reuse on either side and has a limit', ()
   enter('='.repeat(40),c);
   assert.equal(c.history.length,30);
 });
+
+test('all 19 site URLs match the sitemap, language list and README', () => {
+  const root = 'https://peterkuo.github.io/webCalculator/';
+  const urls = [['x-default',root], ...Object.keys(messages).map(code => [code,root+'?lang='+code])];
+  const index = read('index.html');
+  assert.ok(index.includes('<link rel="canonical" href="'+root+'">'));
+  const alternates = [...index.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  assert.deepEqual(alternates.map(m => m.slice(1)),urls);
+  const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
+  assert.deepEqual(locations.map(m => m[1]),urls.map(pair => pair[1]));
+  for (const [,url] of urls) assert.ok(read('README.md').includes(']('+url+')'));
+});

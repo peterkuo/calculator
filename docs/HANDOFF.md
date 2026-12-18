@@ -1,6 +1,6 @@
 # webCalculator 接手紀錄
 
-更新於 2026-12-18。使用者要求沿用 webapp-kit 製作適合手機、平板的大按鍵計算機。由共用庫 tools/new.mjs 建立獨立 main 與起始範本 c3ca5c0，本機顯示 v001。沒有設定遠端、發布或修改 webTimer。這次沒有新增跨專案偏好。共用規則快照見 [WEBAPP-RULES.md](WEBAPP-RULES.md)。
+更新於 2026-12-18。使用者要求沿用 webapp-kit 製作適合手機、平板的大按鍵計算機。由共用庫 tools/new.mjs 建立獨立 main 與起始範本 c3ca5c0，本機顯示 v001。首次發布目標為公開的 [peterkuo/webCalculator](https://github.com/peterkuo/webCalculator)，與 webTimer 分開管理。這次沒有新增跨專案偏好。共用規則快照見 [WEBAPP-RULES.md](WEBAPP-RULES.md)。
 
 ## 目前設計
 
@@ -20,11 +20,13 @@ node --test tools/verify.mjs
 node tools/preview.mjs 4186
 ```
 
-使用者明確要求發布後才確認 GitHub 擁有者、倉庫名稱、可見性、Pages 來源與正式網址。預計 main 根目錄，乾淨的 main 以 `node tools/publish.mjs` 發布。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，等待部署，再核對線上 version.js、機身、快取與單檔。正式英文 About、Website、canonical、語言連結與網站地圖待確認網址。GoatCounter、Search Console、索引均未設定，不沿用其他 App 資料。
+使用者已指定公開儲存庫 peterkuo/webCalculator 並啟用 GitHub Pages，origin 為 https://github.com/peterkuo/webCalculator.git，來源 main 根目錄，正式站為 [webCalculator](https://peterkuo.github.io/webCalculator/)。已設定英文 About、Website、README、canonical、hreflang 與 sitemap.xml 的 19 個網址。site.js 依網址的 lang 同步 canonical，離線檔不含這些標籤。GoatCounter 和 Search Console 尚無專案專用設定，未啟用，索引未確認。
+
+使用者明確要求發布時，在乾淨的 main 執行 `node tools/publish.mjs`，首次為 v001。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，用 `gh api repos/peterkuo/webCalculator/pages/builds/latest` 核對部署提交及狀態，再核對線上 version.js、機身、快取、單檔與語言。
 
 ## 已測
 
-- Node.js 24.20.0 的 7 項測試通過，含小數精度、連算、百分比、重複等號、邊界、錯誤、歷史、翻譯、單檔、快捷鍵、快取與主畫面檔案。
+- Node.js 24.20.0 的 8 項測試通過，含小數精度、連算、百分比、重複等號、邊界、錯誤、歷史、翻譯、單檔、快捷鍵、快取、主畫面檔案與網站地圖。
 - Windows Edge 159.0.4402.55 無頭瀏覽器搭配 Playwright 模擬觸控。檢查 320×568、360×800、390×844、768×1024、800×1280 等直橫向尺寸及桌面 1366×768。修正短橫向說明按鈕被遮住及滑鼠切回鍵盤後 Enter 重按舊鍵。手機橫向與平板用 CSS 模擬左右 44、頂部 10、底部 34 像素預留空間。另測歷史回用與清除。
 - 320×568、568×320、768×1024、1024×768 切換 18 語系，按鍵位置穩定，除零提示及說明無水平溢出。已驗手選重載、網址切換、阿拉伯文方向、切回自動。
 - 模擬 Control+S、Meta+S 與實際點擊下載，三份皆與 offline.html 逐位元組相符。移到新的空目錄，在離線且沒有快取的瀏覽器環境用 file:// 開啟，驗證小數、日文切換、重載與百分比。另驗網站快取離線重載與恢復連線。本機 /webCalculator/ 模擬 v000 升級到 v001，使用中算式不中斷、語言保留、舊快取移除、其他快取保留，離線重開新版成功。

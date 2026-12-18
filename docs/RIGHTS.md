@@ -11,4 +11,8 @@
 
 網站與單檔不需第三方執行套件、外部素材或網路服務。Playwright 和 Edge 僅用於本機驗收。計算內容不傳送或長期保存。手動語言保存在本機，網站離線資源存於瀏覽器快取。
 
-發布前依共用 legal.md 到[智慧局商標檢索系統](https://cloud.tipo.gov.tw/S282/S282WV1/)核對產品名稱與筆名同名線索（02553111、02520391）。另確認 Pages 及日後採用的統計服務條款和隱私說明。上述發布前事項尚未查核。
+## 2026-12-18 發布前核對
+
+- [智慧局商標檢索系統](https://cloud.tipo.gov.tw/S282/S282WV1/)以 webCalculator 文字近似檢索，13 筆結果未見同名。依註冊號查得「TaiOne設計字」02553111（009、020 類，專用期限至 2036-08-15）及 02520391（042 類，至 2036-03-15）。涉及軟體相關類別，維持作者純文字署名，不採用他人圖樣、產品冠名或背書。檢索有地域和時間限制，無法排除所有風險。
+- 核對 [MIT 全文](https://opensource.org/license/mit)及專案 LICENSE。自製圖示與數字，同一授權隨單檔散布。
+- 本站是免費靜態工具，沒有交易、帳號或統計。已核對 [GitHub Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)，README 揭露 [Pages 為安全目的記錄 IP](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)。新增服務前另核對條款與隱私告知。
