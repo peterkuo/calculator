@@ -15,3 +15,14 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'})
     .catch(error => console.warn('Offline cache unavailable', error));
 }
+
+// Send one page view without giving a third-party script access to the
+// calculator, URL parameters, history, or key events.
+if (location.origin === 'https://peterkuo.github.io' &&
+    ['/webCalculator/', '/webCalculator/index.html'].includes(location.pathname) &&
+    navigator.onLine && window.top === window.self && !document.prerendering) {
+  const view = new Image();
+  view.referrerPolicy = 'origin';
+  view.src = 'https://taione.goatcounter.com/count?p=/webCalculator/&t=webCalculator&rnd=' +
+    Math.random().toString(36).slice(2);
+}

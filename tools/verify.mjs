@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 import { Calculator, pretty } from '../calculator.js';
 import { offlineHTML } from './offline.mjs';
 
-const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const { messages, detectLanguage, matchLanguage } = createRequire(import.meta.url)('../locales.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('18 languages, complete labels and primary language fallback', () => {
@@ -111,4 +111,61 @@ test('all 19 site URLs match the sitemap, language list and README', () => {
   const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
   assert.deepEqual(locations.map(m => m[1]),urls.map(pair => pair[1]));
   for (const [,url] of urls) assert.ok(read('README.md').includes(']('+url+')'));
+});
+
+function visit(url, online = true, embedded = false) {
+  const views = [];
+  const canonical = {};
+  const location = new URL(url);
+  const window = { self: {} };
+  window.top = embedded ? {} : window.self;
+  const document = {
+    title: 'private calculation',
+    querySelector(selector) {
+      if (selector === 'link[rel="canonical"]') return canonical;
+      const lang = selector.match(/hreflang="([^"]+)"/)[1];
+      return { href: 'https://peterkuo.github.io/webCalculator/' + (lang === 'x-default' ? '' : '?lang=' + lang) };
+    }
+  };
+  runInNewContext(read('site.js'), {
+    location, window, document, URLSearchParams, matchLanguage, navigator: { onLine: online },
+    language: { addEventListener() {} },
+    Image: class { set src(value) { views.push([new URL(value), this.referrerPolicy]); } }
+  });
+  return { views, canonical: canonical.href };
+}
+
+test('one fixed GoatCounter page view without calculator data or URL parameters', () => {
+  const root = 'https://peterkuo.github.io/webCalculator/';
+  for (const path of ['', 'index.html']) {
+    const { views, canonical } = visit(root + path + '?lang=ja&note=private#private');
+    assert.equal(canonical,root+'?lang=ja');
+    assert.equal(views.length,1);
+    const [[url,policy]] = views;
+    assert.equal(policy,'origin');
+    assert.equal(url.origin + url.pathname,'https://taione.goatcounter.com/count');
+    assert.match(url.searchParams.get('rnd'),/^[a-z0-9]+$/);
+    url.searchParams.delete('rnd');
+    assert.deepEqual([...url.searchParams], [['p','/webCalculator/'],['t','webCalculator']]);
+  }
+});
+
+test('no analytics on local, offline, embedded, sibling or forked pages', () => {
+  const root = 'https://peterkuo.github.io/webCalculator/';
+  for (const address of ['http://127.0.0.1:4186/', 'file:///webCalculator/index.html',
+    'https://example.org/webCalculator/', 'https://peterkuo.github.io/webTimer/',
+    'http://peterkuo.github.io/webCalculator/',root+'offline.html', root+'preview/']) {
+    assert.equal(visit(address).views.length,0,address);
+  }
+  assert.equal(visit(root,false).views.length,0);
+  assert.equal(visit(root,true,true).views.length,0);
+  assert.doesNotMatch(read('sw.js'),/goatcounter|gc\.zgo\.at/i);
+});
+
+test('Google verification is present once in the original web head only', () => {
+  const html = read('index.html');
+  const head = html.split('</head>')[0];
+  assert.equal(html.match(/google-site-verification/g)?.length,1);
+  assert.match(head,/<meta name="google-site-verification" content="[a-zA-Z0-9_-]{43}"\s*\/>/);
+  assert.doesNotMatch(read('offline.html'),/google-site-verification|goatcounter|gc\.zgo\.at/i);
 });

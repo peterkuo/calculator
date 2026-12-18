@@ -2,7 +2,7 @@
 
 **[Open webCalculator](https://peterkuo.github.io/webCalculator/)**
 
-A large-button calculator for iPhone, iPad, Android phones and tablets, and desktop browsers. The keypad stays in reach when you rotate your phone. No account, server-side calculation, analytics or external fonts.
+A large-button calculator for iPhone, iPad, Android phones and tablets, and desktop browsers. The keypad stays in reach when you rotate your phone. No account, server-side calculation or external fonts.
 
 ## Calculate
 
@@ -15,7 +15,9 @@ A large-button calculator for iPhone, iPad, Android phones and tablets, and desk
 
 ## Language and privacy
 
-Choose one of 18 languages using the globe. Automatic follows only the browser's primary language and falls back to English if unsupported. A URL such as `?lang=ja` overrides the saved choice for that visit. Only the manual language preference is saved locally. Calculations stay on this page. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for security when you visit the hosted site.
+Choose one of 18 languages using the globe. Automatic follows only the browser's primary language and falls back to English if unsupported. A URL such as `?lang=ja` overrides the saved choice for that visit. Only the manual language preference is saved locally. Calculations stay on this page.
+
+When you open the live site online, [GoatCounter](https://www.goatcounter.com/help/privacy) counts a page view under the fixed path `/webCalculator/` and title `webCalculator`. The request excludes calculations, button presses, history and URL parameters. Local previews, offline launches and the standalone HTML skip counting. Google Search Console uses a static ownership tag. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for security when you visit the hosted site.
 
 [English](https://peterkuo.github.io/webCalculator/?lang=en) · [繁體中文](https://peterkuo.github.io/webCalculator/?lang=zh-TW) · [简体中文](https://peterkuo.github.io/webCalculator/?lang=zh-CN) · [日本語](https://peterkuo.github.io/webCalculator/?lang=ja) · [한국어](https://peterkuo.github.io/webCalculator/?lang=ko) · [Español](https://peterkuo.github.io/webCalculator/?lang=es) · [Português](https://peterkuo.github.io/webCalculator/?lang=pt) · [Français](https://peterkuo.github.io/webCalculator/?lang=fr) · [Deutsch](https://peterkuo.github.io/webCalculator/?lang=de) · [Italiano](https://peterkuo.github.io/webCalculator/?lang=it) · [Русский](https://peterkuo.github.io/webCalculator/?lang=ru) · [Türkçe](https://peterkuo.github.io/webCalculator/?lang=tr) · [العربية](https://peterkuo.github.io/webCalculator/?lang=ar) · [हिन्दी](https://peterkuo.github.io/webCalculator/?lang=hi) · [বাংলা](https://peterkuo.github.io/webCalculator/?lang=bn) · [Bahasa Indonesia](https://peterkuo.github.io/webCalculator/?lang=id) · [Tiếng Việt](https://peterkuo.github.io/webCalculator/?lang=vi) · [ไทย](https://peterkuo.github.io/webCalculator/?lang=th)
 
