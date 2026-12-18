@@ -3,6 +3,8 @@
   background: #deddd7;
   color: #30342f;
   --case: #eeece5;
+  --case-gradient: linear-gradient(125deg, #f6f5f0, var(--case) 60%, #e8e6df);
+  --toolbar-height: 48px;
   --space: clamp(12px, 3vmin, 28px);
   --gap: clamp(9px, 1.8vmin, 16px);
   --size: clamp(26px, min(8.8vw, 5.1dvh), 54px);
@@ -26,10 +28,10 @@ main {
   height: min(100%, 1010px);
   min-height: 410px;
   display: grid;
-  grid-template: 48px minmax(80px, 1.4fr) minmax(0, 5fr) / minmax(0, 1fr);
+  grid-template: var(--toolbar-height) minmax(80px, 1.4fr) minmax(0, 5fr) / minmax(0, 1fr);
   gap: calc(var(--space) * .58);
   padding: calc(var(--space) * .55) var(--space) calc(var(--space) + var(--depth));
-  background: linear-gradient(125deg, #f6f5f0, var(--case) 60%, #e8e6df);
+  background: var(--case-gradient);
   border-radius: clamp(24px, 4vmin, 38px);
   box-shadow: inset 1px 2px 2px #fff, inset -1px -2px 3px #cccac1,
               0 1px 0 #ccc9bf, 0 6px 0 #bfbbb1, 0 9px 9px #433d302b, 0 25px 45px -10px #40392e3d;
@@ -179,8 +181,28 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     box-shadow: none;
     width: 100%;
     height: 100%;
-    padding: max(7px,env(safe-area-inset-top)) max(var(--space),env(safe-area-inset-right))
-             max(22px,env(safe-area-inset-bottom)) max(var(--space),env(safe-area-inset-left));
+    --top: max(7px, env(safe-area-inset-top));
+    --right: max(var(--space), env(safe-area-inset-right));
+    --left: max(var(--space), env(safe-area-inset-left));
+    padding: var(--top) var(--right) max(22px,env(safe-area-inset-bottom)) var(--left);
+  }
+
+  /* Give iOS a full-width, opaque top edge. Match the case gradient at
+     viewport scale and keep the original first grid row for the toolbar. */
+  @media (orientation: portrait) and (min-height: 476px) {
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1;
+      margin: 0;
+      height: calc(var(--top) + var(--toolbar-height));
+      padding: var(--top) calc(var(--right) - 8px) 0 var(--left);
+      background-color: var(--case);
+      background-image: var(--case-gradient);
+      background-size: 100% 100dvh;
+    }
+    #screen { grid-row: 2 }
+    #keys { grid-row: 3 }
   }
 }
 @media (orientation: landscape) and (min-height: 551px) {

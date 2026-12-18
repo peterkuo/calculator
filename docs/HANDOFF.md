@@ -29,6 +29,11 @@ node tools/preview.mjs 4186
 - 已確認使用 webTimer 同一個 [GoatCounter 後台](https://taione.goatcounter.com/)。site.js 在正式 HTTPS 首頁與 index.html 連線時以官方統計像素記錄 /webCalculator/，標題固定為 webCalculator。選擇像素是為了避免 count.js 預設送出查詢字串。排除本機、嵌入、其他 App、離線啟動與單檔，不計按鍵和歷史。正式站發布後在後台核對 /webCalculator。
 - 已為 [https://peterkuo.github.io/webCalculator/](https://peterkuo.github.io/webCalculator/) 新增 Google Search Console 網址前置字元資源，從該資源取得 HTML 標記並放入 index.html 的 web:head。v001 尚無標記。發布含標記版本後，在該資源核對擁有權、[sitemap.xml](https://peterkuo.github.io/webCalculator/sitemap.xml) 提交結果及首頁索引狀態。保留標記供後續查核。
 
+## iPhone 頁首與驗收
+
+- v001 的 iPhone 截圖中，狀態列下緣的文字和圖示有漸層模糊。參考 [WebKit 頂部邊緣的實測整理](https://github.com/rexdotsh/ios-pwa-top-blur)，以 CSS 讓滿版直向手機的 header 固定貼頂並延伸到兩側，設定不透明底色，沿用機身漸層、原始安全區和工具列高度。避免套用半透明狀態列。保留第一列空間，明確指定 #screen 和 #keys 所在列，避免自動排版把按鍵移到頂端。橫向與一般平板維持原有配置。
+- Edge 無頭瀏覽器用 v001 與新版 CSS 比對 47 組視窗及安全區設定（頂部 0、47、62 像素）。工具列內控制項、液晶區、20 顆按鍵的座標與尺寸皆相同，按鍵中心觸控命中。單檔另驗說明、語言、紀錄回用和百分比。在本機模擬 v001 升至 v002，算式不被中斷，離線重開顯示新版且語言保留。模擬無法呈現 iOS 系統模糊層，仍需在 iPhone 從主畫面重開、確認新版後比對實際清晰度。
+
 ## 已測
 
 - Node.js 24.20.0 的 11 項測試通過，含小數精度、連算、百分比、重複等號、邊界、錯誤、歷史、翻譯、單檔、快捷鍵、快取、主畫面檔案、網站地圖、驗證標記與統計範圍。
