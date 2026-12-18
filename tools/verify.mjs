@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
+import { Calculator, pretty } from '../calculator.js';
 import { offlineHTML } from './offline.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
@@ -13,9 +14,13 @@ test('18 languages, complete labels and primary language fallback', () => {
   for (const [lang, t] of Object.entries(messages)) {
     assert.equal(detectLanguage([lang]),lang);
     for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    for (const [,field] of read('index.html').matchAll(/data-(?:text|label)="([^"]+)"/g)) assert.ok(t[field],field);
   }
   assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
+  assert.equal(detectLanguage(['nl-NL','zh-TW']),'en');
+  assert.equal(detectLanguage(['pt-BR','es-419']),'pt');
+  assert.equal(detectLanguage(['zh-HK']),'zh-TW');
+  assert.equal(detectLanguage(['zh-SG']),'zh-CN');
   assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
   assert.equal(detectLanguage(['zh-Hans-HK']),'zh-CN');
   assert.equal(detectLanguage([], 'fr-CA'),'fr');
@@ -54,4 +59,44 @@ test('cache and home screen assets are local', () => {
   assert.equal(manifest.scope,'./');
   assert.equal(manifest.start_url,'./');
   for (const icon of manifest.icons) assert.ok(files.has(icon.src), icon.src);
+});
+
+function enter(keys, calc = new Calculator()) {
+  for (const key of keys) calc.press(key);
+  return calc;
+}
+
+test('decimal accuracy, exact chaining and repeat equals', () => {
+  for (const [keys, answer] of Object.entries({
+    '0.1+0.2=':'0.3', '1/3*3=':'1', '1/3=':'0.333333333333',
+    '2+3*4=':'20', '2+3===':'11', '8/-3=':'5', '5*=':'25',
+    '0002..30':'2.30', '1234567890123':'123456789012', '999999999999+1=':'1E12',
+    '1/10000000=':'1E-7', '2-5=':'-3', '0.03/0.1=':'0.3',
+    '200+10%=':'220', '200-15%=':'170', '200*10%=':'20', '200/50%=':'400',
+    '90%':'0.9', '10+5%==':'11', '9+1=2':'2', '3+4=+1=':'8'
+  })) assert.equal(enter(keys).text, answer, keys);
+  assert.equal(pretty('-123456.00'),'−123,456.00');
+});
+
+test('corrections, signs and error recovery', () => {
+  const c = enter(['2','*','sign','3','4','back','=']);
+  assert.equal(c.text,'-6');
+  assert.equal(enter('/0=',c).error,'zero');
+  assert.equal(enter('8.5',c).text,'8.5');
+  assert.equal(enter(['AC','sign','.','5'],c).text,'-0.5');
+  assert.equal(enter('999999999999*==========').error,'range');
+});
+
+test('history survives clear, supports reuse on either side and has a limit', () => {
+  const c = enter('1/3=');
+  const result = c.history[0].result;
+  c.press('AC');
+  assert.equal(c.history.length,1);
+  c.recall(result);
+  assert.equal(enter('*3=',c).text,'1');
+  enter('9*',c);
+  c.recall(result);
+  assert.equal(enter('=',c).text,'3');
+  enter('='.repeat(40),c);
+  assert.equal(c.history.length,30);
 });

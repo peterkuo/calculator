@@ -1,29 +1,50 @@
 # webCalculator
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+[Open the standalone calculator](offline.html) · [Local preview](http://127.0.0.1:4186/) when the preview server is running
+
+A large-button calculator for iPhone, iPad, Android phones and tablets, and desktop browsers. The keypad stays in reach when you rotate your phone. No account, server-side calculation, analytics or external fonts.
+
+## Calculate
+
+- Enter up to 12 digits. Tap **⌫** to correct an entry, **±** to change its sign or **AC** to start over.
+- Operations run **from left to right**. For example, 2 + 3 × 4 gives 20. Tap **=** again to repeat the last operation.
+- **200 − 15 % =** gives 170. Addition and subtraction use a percentage of the first number. **200 × 15 % =** gives 30. Multiplication and division use 15% as 0.15.
+- Tap the clock icon and choose a result to reuse it, including after an operator. AC keeps history. Clear history, reload or close the page to discard it. Only the last 30 calculations are held in memory.
+- Use the number keys, decimal point or comma, +, −, * and /, %, Enter or =, Backspace, F9 for ±, and Esc or Delete for AC. Tab and Space also work on buttons.
+- Exact fractions are retained between operations and in history. Results are rounded to 12 significant digits for display. Large or small results can use E notation (1E−7 means 0.0000001). The display supports exponents from −99 to 99. Division by zero and results beyond the calculation limits show an error. Start a new entry or tap AC to recover.
+
+## Language and privacy
+
+Choose one of 18 languages using the globe. Automatic follows only the browser's primary language and falls back to English if unsupported. A URL such as `?lang=ja` overrides the saved choice for that visit. Only the manual language preference is saved locally. Calculations stay on this page.
 
 ## Offline use
 
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
+Press **Ctrl+S** on Windows or Linux, **⌘S** on Mac, or **? → Download offline HTML**. Open the saved `webCalculator.html` by itself in a browser with JavaScript enabled. It contains the app, translations and MIT license. Download again for updates. Some mobile file viewers do not run JavaScript.
 
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
+To add the hosted app to your home screen, open it online first.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally. Analytics are disabled until configured.
+- **iPhone and iPad** — In Safari, tap **Share → Add to Home Screen → Add**.
+- **Android phones and tablets** — In Chrome, open **⋮** and choose **Install** or **Add to Home screen**. Follow the prompts.
+
+Launch once online from the new icon so the browser can cache the files. Offline reopening depends on browser storage. Clearing site data removes this cache.
 
 ## Development
 
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
+Use Node.js 22.15+ or 24+ and Git. From the repository root, run
 
 ```sh
+node tools/icons.mjs
 node tools/offline.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs
+node tools/preview.mjs 4186
 ```
 
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Verify Pages separately.
+Open [the local preview](http://127.0.0.1:4186/). Use a fresh port to avoid a previous service worker cache when developing. Regenerate the PNGs only when changing the icon drawing. Rebuild and commit `offline.html` after changing the UI, scripts, translations, version or license. The preview serves a fixed list of local assets.
+
+For an authorized first deployment, confirm the destination and configure GitHub Pages for the root of main. Run `node tools/publish.mjs` on a clean main with the confirmed origin. It derives the version from the remote, rebuilds the offline file, runs the tests, pushes and verifies the remote commit. Check the Pages deployment, live version and new download separately.
 
 ## Author and license
 
 I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+Copyright © 2026 TaiOne. [MIT License](LICENSE) · [Sources](docs/RIGHTS.md) · [Handoff](docs/HANDOFF.md)

@@ -1,6 +1,34 @@
 # webCalculator 接手紀錄
 
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。首次需驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
+更新於 2026-12-18。使用者要求沿用 webapp-kit 製作適合手機、平板的大按鍵計算機。由共用庫 tools/new.mjs 建立獨立 main 與起始範本 c3ca5c0，本機顯示 v001。沒有設定遠端、發布或修改 webTimer。這次沒有新增跨專案偏好。共用規則快照見 [WEBAPP-RULES.md](WEBAPP-RULES.md)。
+
+## 目前設計
+
+- 四欄、五列。短橫向顯示區與按鍵左右並排，平板使用較寬的機身。index.html 與 style.css 處理安全區、鍵盤焦點、觸控及對話框。app.js 繪製七段數字、顯示前一步算式、處理鍵盤及歷史回用。使用者未指定計算方式，第一版採一般按鍵式計算順序，2 + 3 × 4 得 20。
+- calculator.js 使用 BigInt 分數保留中間精度。輸入最多 12 位，結果以 12 位有效數字顯示，必要時用 E 記號。超出指數 ±99 或分母超過 1000 位時提示超出範圍。加減百分比以左側數字為基準，乘除用百分數本身。再按等號沿用上一次的運算及實際右值。
+- 最近 30 筆只存在當頁記憶體，AC 保留紀錄，可按時鐘圖示回用或清除，重載清空。locales.js 提供 18 語系。只用 webCalculator.language 儲存手選語言，網址 ?lang=ja 暫時優先，選自動會清除偏好。
+- version.js 同時決定畫面和 sw.js 依 scope 區隔的快取名稱。更新時不強制重載使用中頁面。更動靜態資源記得檢查 tools/preview.mjs 和 sw.js。tools/icons.mjs 可重畫三個 PNG。
+- Ctrl+S、⌘S 和問號內下載都指向 offline.html，檔名 webCalculator.html。建置自動內嵌必要腳本、樣式與 MIT 全文，排除網站安裝、快取和下載腳本。勿直接編輯成品。來源和發布前檢查見 [RIGHTS.md](RIGHTS.md)。
+
+## 操作與發布
+
+請在根目錄執行，開啟 [本機預覽](http://127.0.0.1:4186/)。同版修改可用新埠避開舊快取。
+
+```sh
+node tools/offline.mjs
+node --test tools/verify.mjs
+node tools/preview.mjs 4186
+```
+
+使用者明確要求發布後才確認 GitHub 擁有者、倉庫名稱、可見性、Pages 來源與正式網址。預計 main 根目錄，乾淨的 main 以 `node tools/publish.mjs` 發布。比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，等待部署，再核對線上 version.js、機身、快取與單檔。正式英文 About、Website、canonical、語言連結與網站地圖待確認網址。GoatCounter、Search Console、索引均未設定，不沿用其他 App 資料。
+
+## 已測
+
+- Node.js 24.20.0 的 7 項測試通過，含小數精度、連算、百分比、重複等號、邊界、錯誤、歷史、翻譯、單檔、快捷鍵、快取與主畫面檔案。
+- Windows Edge 159.0.4402.55 無頭瀏覽器搭配 Playwright 模擬觸控。檢查 320×568、360×800、390×844、768×1024、800×1280 等直橫向尺寸及桌面 1366×768。修正短橫向說明按鈕被遮住及滑鼠切回鍵盤後 Enter 重按舊鍵。手機橫向與平板用 CSS 模擬左右 44、頂部 10、底部 34 像素預留空間。另測歷史回用與清除。
+- 320×568、568×320、768×1024、1024×768 切換 18 語系，按鍵位置穩定，除零提示及說明無水平溢出。已驗手選重載、網址切換、阿拉伯文方向、切回自動。
+- 模擬 Control+S、Meta+S 與實際點擊下載，三份皆與 offline.html 逐位元組相符。移到新的空目錄，在離線且沒有快取的瀏覽器環境用 file:// 開啟，驗證小數、日文切換、重載與百分比。另驗網站快取離線重載與恢復連線。本機 /webCalculator/ 模擬 v000 升級到 v001，使用中算式不中斷、語言保留、舊快取移除、其他快取保留，離線重開新版成功。
+
+## 尚待驗收
+
+iPhone、iPad 的 Safari 及 Android 手機、平板的 Chrome 仍需實機測試直橫向、瀏海與手勢安全區、分割視窗、主畫面安裝和離線冷啟動、重連更新、檔案開啟。另待 macOS 實體 ⌘S 及各語系母語校對。桌面模擬未涵蓋行動裝置檔案檢視器對 JavaScript 的限制。
