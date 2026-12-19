@@ -1,5 +1,11 @@
 # webCalculator 接手紀錄
 
+## 手動更新與頂端檢查
+
+本次列入 [webApps](https://peterkuo.github.io/webApps/) 公開目錄，README 加入回程連結。首次成功快取後，僅在問號內按「檢查更新並安裝」才查版。新版下次啟動生效。
+
+Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版、更新失敗保留原版，以及安裝後斷網重開。仍需在 iPhone、iPad 的 Safari 和主畫面實測頂端清晰度及工具列伸縮，Android 手機和平板 Chrome 亦待實機確認。
+
 更新於 2026-12-18。使用者要求沿用 webapp-kit 製作適合手機、平板的大按鍵計算機。由共用庫 tools/new.mjs 建立獨立 main 與起始範本 c3ca5c0，首次上線 v001。首次發布目標為公開的 [peterkuo/webCalculator](https://github.com/peterkuo/webCalculator)，與 webTimer 分開管理。這次沒有新增跨專案偏好。共用規則快照見 [WEBAPP-RULES.md](WEBAPP-RULES.md)。
 
 ## 目前設計
@@ -7,7 +13,7 @@
 - 四欄、五列。短橫向顯示區與按鍵左右並排，平板使用較寬的機身。index.html 與 style.css 處理安全區、鍵盤焦點、觸控及對話框。app.js 繪製七段數字、顯示前一步算式、處理鍵盤及歷史回用。使用者未指定計算方式，第一版採一般按鍵式計算順序，2 + 3 × 4 得 20。
 - calculator.js 使用 BigInt 分數保留中間精度。輸入最多 12 位，結果以 12 位有效數字顯示，必要時用 E 記號。超出指數 ±99 或分母超過 1000 位時提示超出範圍。加減百分比以左側數字為基準，乘除用百分數本身。再按等號沿用上一次的運算及實際右值。
 - 最近 30 筆只存在當頁記憶體，AC 保留紀錄，可按時鐘圖示回用或清除，重載清空。locales.js 提供 18 語系。只用 webCalculator.language 儲存手選語言，網址 ?lang=ja 暫時優先，選自動會清除偏好。
-- version.js 同時決定畫面和 sw.js 依 scope 區隔的快取名稱。更新時不強制重載使用中頁面。更動靜態資源記得檢查 tools/preview.mjs 和 sw.js。tools/icons.mjs 可重畫三個 PNG。
+- sw.js 依 scope 區隔安裝檔。更新時不強制重載使用中頁面。更動靜態資源記得檢查 tools/preview.mjs 和 sw.js。tools/icons.mjs 可重畫三個 PNG。
 - Ctrl+S、⌘S 和問號內下載都指向 offline.html，檔名 webCalculator.html。建置自動內嵌必要腳本、樣式與 MIT 全文，排除網站安裝、快取和下載腳本。勿直接編輯成品。來源和發布前檢查見 [RIGHTS.md](RIGHTS.md)。
 
 ## 操作與發布
