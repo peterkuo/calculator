@@ -58,7 +58,7 @@ main {
 }
 .panel { display: contents }
 header, form { display: flex; align-items: center }
-header { margin-inline-end: -8px; color: #515852 }
+header { margin-inline-end: 0; color: #515852 }
 .name {
   font-size: clamp(16px, 2.5vmin, 22px);
   letter-spacing: -.045em;
@@ -216,7 +216,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
       z-index: 1;
       margin: 0;
       height: calc(var(--top) + var(--toolbar-height));
-      padding: var(--top) calc(var(--right) - 8px) 0 var(--left);
+      padding: var(--top) var(--right) 0 var(--left);
       background-color: var(--case);
       background-image: var(--case-gradient);
       background-size: 100% 100dvh;
@@ -240,15 +240,42 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     grid-template: minmax(0, 1fr) / minmax(0, 4fr) minmax(0, 5fr);
     column-gap: var(--space);
   }
-  .panel {
-    display: grid;
-    align-content: center;
-    grid-template-columns: minmax(0,1fr);
-    gap: var(--space);
+}
+/* Keep the LCD and keypad on a single case, with a common outside edge. */
+@media (min-aspect-ratio: 6/5) and (min-width: 760px) and (min-height: 551px) {
+  :root { --size:clamp(28px, min(4vw,5dvh),44px) }
+  main {
+    width:min(100%, 150dvh, 1080px);
+    height:min(100%, 55vw, 580px);
+    grid-template:minmax(0,1fr) / minmax(0, .94fr) minmax(0,1fr);
+    gap:var(--space);
+    padding:var(--space) var(--space) calc(var(--space) + var(--depth));
   }
-  header { flex-wrap: wrap; justify-content: space-between; margin: 0 }
-  #keys { margin: 0 }
-  #screen { height: clamp(92px,min(25vw,52dvh),235px) }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 760px), (orientation: landscape) and (max-height: 550px) {
+  .panel {
+    display:grid;
+    grid-template: auto minmax(0,1fr) / minmax(0,1fr);
+    gap:var(--gap);
+  }
+  header { flex-wrap:wrap; justify-content:space-between; gap:2px 0 }
+  #keys { margin:0 }
+  #screen {
+    min-height:0; height:auto;
+    grid-template-rows:auto minmax(0,min(30dvh,150px));
+    align-content:center;
+    row-gap:clamp(5px,1.6dvh,16px);
+    padding-block:clamp(8px,3dvh,28px);
+  }
+}
+@media (orientation: portrait) and (min-height: 640px) and (max-width:600px) {
+  main { padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4.75dvh); position:relative }
+  main::after {
+    content:""; position:absolute; pointer-events:none; width:28%; height:8px; left:36%;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 1.65dvh);
+    border-block:1px solid #827d6b42; box-shadow:inset 0 1px #fff9,0 1px #fff9;
+    border-radius:3px;
+  }
 }
 @media (orientation: landscape) and (max-height: 550px) and (max-width: 760px) {
   .name { width: 100%; text-align: center }
