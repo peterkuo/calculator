@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#eeece5">
+  <meta name="description" content="A large-button calculator for phones, tablets and desktops. Four operations, percentages, reusable history and offline support.">
+  <title>webCalculator</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  font: 100%/1.5 system-ui, sans-serif;
+  background: #deddd7;
+  color: #30342f;
+  --case: #eeece5;
+  --case-gradient: linear-gradient(125deg, #f6f5f0, var(--case) 60%, #e8e6df);
+  --toolbar-height: 48px;
+  --space: clamp(12px, 3vmin, 28px);
+  --gap: clamp(9px, 1.8vmin, 16px);
+  --size: clamp(26px, min(8.8vw, 5.1dvh), 54px);
+  --depth: clamp(3px, .55dvh, 6px);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: center;
+  padding: max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+           max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 32% 12%, #eeede8, transparent 80%), #dad9d3;
+}
+main {
+  width: min(100%, 61dvh, 620px);
+  height: min(100%, 1010px);
+  min-height: 410px;
+  display: grid;
+  grid-template: var(--toolbar-height) minmax(80px, 1.4fr) minmax(0, 5fr) / minmax(0, 1fr);
+  gap: calc(var(--space) * .58);
+  padding: calc(var(--space) * .55) var(--space) calc(var(--space) + var(--depth));
+  background: var(--case-gradient);
+  border-radius: clamp(24px, 4vmin, 38px);
+  box-shadow: inset 1px 2px 2px #fff, inset -1px -2px 3px #cccac1,
+              0 1px 0 #ccc9bf, 0 6px 0 #bfbbb1, 0 9px 9px #433d302b, 0 25px 45px -10px #40392e3d;
+}
+.panel { display: contents }
+header, form { display: flex; align-items: center }
+header { margin-inline-end: -8px; color: #515852 }
+.name {
+  font-size: clamp(16px, 2.5vmin, 22px);
+  letter-spacing: -.045em;
+  font-weight: 650;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+#version { font: 500 12px/1.2 Arial, sans-serif; color: #696c63; letter-spacing: 0; margin-left: 3px }
+button, select, #offline, .globe {
+  touch-action: manipulation;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button, .globe {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+}
+header button, .globe { width: clamp(44px,6.3vmin,54px); height: 44px }
+.globe { position: relative }
+select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px }
+:focus-visible, .globe:focus-within { outline: 3px solid #186851; outline-offset: 2px }
+button svg, .globe svg {
+  width: clamp(22px,3.2vmin,26px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#screen {
+  display: grid;
+  grid-template-rows: 24% 76%;
+  grid-template-columns: minmax(0,1fr);
+  background: linear-gradient(155deg, #c9d3bc, #d5ddc9 82%);
+  color: #293428;
+  border: 2px solid #999e8f;
+  border-radius: clamp(13px,2.3vmin,20px);
+  box-shadow: inset 0 3px 7px #2c35284a, 0 2px 2px #fff;
+  padding: clamp(8px,1.55dvh,18px) clamp(12px,2.5vmin,24px);
+  overflow: hidden;
+}
+#expression {
+  text-align: right;
+  align-self: center;
+  color: #475446;
+  font: 500 clamp(16px,2.65dvh,25px)/1.2 Arial, sans-serif;
+  white-space: nowrap;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+#digits { width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(1px 2px 1px #28342417) }
+output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.error #expression, .error #digits { display: none }
+.error output {
+  position: static;
+  grid-row: 1 / -1;
+  grid-column: 1;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  align-self: center;
+  font-size: clamp(16px,3.2vmin,28px);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#keys {
+  display: grid;
+  grid-template: repeat(5, minmax(44px,1fr)) / repeat(4, minmax(44px,1fr));
+  gap: calc(var(--gap) + var(--depth)) var(--gap);
+  margin-top: calc(var(--space) * .44);
+}
+#keys button {
+  --face: #fffefa;
+  --edge: #cbc9c1;
+  background: linear-gradient(#ffffff12, #00000006), var(--face);
+  border-radius: clamp(12px,2.25vmin,21px);
+  box-shadow: 0 0 0 1px #48433520, inset 0 2px 1px #ffffff70, inset 0 -1px 1px #0001,
+              0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 1px) 1px #47443757,
+              0 calc(var(--depth) + 3px) 5px #38352b22;
+  font: 500 var(--size)/1 Arial, sans-serif;
+}
+#keys .utility { --face: #d8d9d3; --edge: #afb2a9; font-size: calc(var(--size) * .84) }
+#keys .utility svg { width: .99em; stroke-width: 2.25 }
+#keys .operator { --face: #53625e; --edge: #384642; color: white; font-size: calc(var(--size) * 1.1) }
+#keys .orange { --face: #d65b31; --edge: #a43d1c; color: white; font-size: calc(var(--size) * 1.1) }
+#keys [data-key="AC"] { font-size: calc(var(--size) * .72); font-weight: 600 }
+#keys [data-key="."] { font-weight: 700; padding-bottom: .16em; font-size: calc(var(--size) * 1.2) }
+#keys .selected { --face: #34403c; box-shadow: inset 0 0 0 3px #f0b492, 0 var(--depth) var(--edge) }
+@media (hover:hover) {
+  header button:hover, .globe:hover, dialog button:hover { background-color: #2833290d }
+  #keys button:hover { filter: brightness(.96) }
+}
+#keys button:is(:active,.pressed) {
+  transform: translateY(var(--depth));
+  box-shadow: inset 0 2px 4px #0002, 0 1px 0 var(--edge);
+  filter: brightness(.94);
+}
+dialog {
+  color: inherit;
+  width: min(92vw, 28rem);
+  max-height: 86dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 20px;
+  background: #fffef9;
+  padding: 0 20px 20px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #262d295c }
+form { justify-content: space-between; position: sticky; top: 0; padding-block: 12px; background: inherit }
+form button { font-size: 1.8rem }
+h2 { margin: 0; font-size: 1.3rem }
+h3 { margin-bottom: .25rem }
+p { margin-top: .25rem }
+.examples { font-size: .9rem; font-weight: 600 }
+#offline, #erase { display: block; width: 100%; border-radius: 12px; margin-top: 1rem; text-align: center; padding: 12px; background: #e5e5dc }
+#erase[hidden] { display: none }
+#list button { width: 100%; padding: .65rem; justify-items: end; font-size: 1.46rem; border-bottom: 1px solid #deddd6; border-radius: 0 }
+#list span { font-size: 1rem; color: #58605a }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
+footer a,summary { color: #345747; cursor: pointer }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+@media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
+  body { padding: 0; background: var(--case) }
+  main {
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    height: 100%;
+    --top: max(7px, env(safe-area-inset-top));
+    --right: max(var(--space), env(safe-area-inset-right));
+    --left: max(var(--space), env(safe-area-inset-left));
+    padding: var(--top) var(--right) max(22px,env(safe-area-inset-bottom)) var(--left);
+  }
+
+  /* Give iOS a full-width, opaque top edge. Match the case gradient at
+     viewport scale and keep the original first grid row for the toolbar. */
+  @media (orientation: portrait) and (min-height: 476px) {
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1;
+      margin: 0;
+      height: calc(var(--top) + var(--toolbar-height));
+      padding: var(--top) calc(var(--right) - 8px) 0 var(--left);
+      background-color: var(--case);
+      background-image: var(--case-gradient);
+      background-size: 100% 100dvh;
+    }
+    #screen { grid-row: 2 }
+    #keys { grid-row: 3 }
+  }
+}
+@media (orientation: landscape) and (min-height: 551px) {
+  :root { --size: clamp(28px, 5dvh, 46px) }
+  main { width: min(100%, 61dvh, 530px); height: min(100%, 850px) }
+}
+@media (orientation: landscape) and (min-height: 551px) and (pointer: coarse) {
+  main { width: min(100%, 116dvh, 1040px); height: min(100%, 950px) }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  :root { --size: clamp(24px, min(4.1vw, 7.5dvh), 55px) }
+  main {
+    min-height: 295px;
+    padding-block-start: max(var(--space),env(safe-area-inset-top));
+    grid-template: minmax(0, 1fr) / minmax(0, 4fr) minmax(0, 5fr);
+    column-gap: var(--space);
+  }
+  .panel {
+    display: grid;
+    align-content: center;
+    grid-template-columns: minmax(0,1fr);
+    gap: var(--space);
+  }
+  header { flex-wrap: wrap; justify-content: space-between; margin: 0 }
+  #keys { margin: 0 }
+  #screen { height: clamp(92px,min(25vw,52dvh),235px) }
+}
+@media (orientation: landscape) and (max-height: 550px) and (max-width: 760px) {
+  .name { width: 100%; text-align: center }
+  header { justify-content: space-evenly; gap: 2px 0 }
+}
+@media (max-height: 680px) {
+  :root { --space: 12px; --gap: 8px; --depth: 3px }
+}
+@media (max-height: 360px) {
+  :root { --gap: 6px; --space: 9px }
+  main { padding-block: max(5px,env(safe-area-inset-top)) max(11px,env(safe-area-inset-bottom)); min-height: 285px }
+}
+@media (max-width: 355px), (max-height: 550px) and (max-width: 740px) {
+  .name { font-size: 15px }
+  #version { font-size: 10px; margin-left: 0 }
+}
+@media (orientation: portrait) and (max-height: 475px) {
+  :root { --gap: 5px; --space: 8px }
+  main {
+    min-height: 380px;
+    grid-template-rows: 44px minmax(62px,1.2fr) minmax(0,5fr);
+    padding-block: max(4px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom));
+  }
+}
+</style>
+</head>
+<body>
+  <main dir="ltr">
+    <div class="panel">
+      <header>
+        <div class="name">webCalculator <small id="version"></small></div>
+        <button id="recent" data-label="history" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 9.5a9 9 0 1 1 .5 6.5M12 7v5l3.5 2"/></svg>
+        </button>
+        <label class="globe">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>
+          <select id="language" data-label="language"></select>
+        </label>
+        <button id="help" data-label="help" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.4 9.1c.1-3.4 5.4-3.4 5.4 0 0 2.4-2.8 2.2-2.8 4.6M12 17h.01" stroke-width="2"/></svg>
+        </button>
+      </header>
+      <div id="screen">
+        <div id="expression"></div>
+        <output id="value" aria-live="polite" aria-atomic="true">0</output>
+        <svg id="digits" aria-hidden="true" preserveAspectRatio="xMaxYMid meet"></svg>
+      </div>
+    </div>
+    <div id="keys">
+      <button data-key="AC" data-label="clear" class="orange">AC</button>
+      <button data-key="back" data-label="back" class="utility">
+        <svg viewBox="0 0 32 24"><path d="M12 3h16q2 0 2 2v14q0 2-2 2H12q-1 0-2-1l-8-8 8-8q1-1 2-1ZM15 8.5l7 7m0-7-7 7"/></svg>
+      </button>
+      <button data-key="%" data-label="percent" class="utility">%</button>
+      <button data-key="/" data-label="divide" class="operator">÷</button>
+      <button data-key="7">7</button>
+      <button data-key="8">8</button>
+      <button data-key="9">9</button>
+      <button data-key="*" data-label="times" class="operator">×</button>
+      <button data-key="4">4</button>
+      <button data-key="5">5</button>
+      <button data-key="6">6</button>
+      <button data-key="-" data-label="minus" class="operator">−</button>
+      <button data-key="1">1</button>
+      <button data-key="2">2</button>
+      <button data-key="3">3</button>
+      <button data-key="+" data-label="plus" class="operator">+</button>
+      <button data-key="sign" data-label="sign">±</button>
+      <button data-key="0">0</button>
+      <button data-key="." data-label="point">.</button>
+      <button data-key="=" data-label="equals" class="orange">=</button>
+    </div>
+  </main>
+  <dialog id="history" aria-labelledby="heading">
+    <form method="dialog">
+      <h2 id="heading" data-text="history">History</h2>
+      <button data-label="close" autofocus>×</button>
+    </form>
+    <p id="empty" data-text="empty"></p>
+    <div id="list" dir="ltr"></div>
+    <button id="erase" data-text="erase">Clear history</button>
+  </dialog>
+  <dialog id="info" aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button data-label="close" autofocus>×</button>
+    </form>
+    <p data-text="usage"></p>
+    <p dir="ltr" class="examples">200 + 10% = 220　·　200 × 10% = 20</p>
+    <p data-text="reuse"></p>
+    <footer>
+      <p data-text="author"></p>
+      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+    </footer>
+  </dialog>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "clear": "Clear",
+    "history": "History",
+    "empty": "No calculations yet.",
+    "erase": "Clear history",
+    "back": "Delete last digit",
+    "percent": "Percent",
+    "divide": "Divide",
+    "times": "Multiply",
+    "minus": "Subtract",
+    "plus": "Add",
+    "sign": "Change sign",
+    "point": "Decimal point",
+    "equals": "Equals",
+    "zero": "Cannot divide by zero",
+    "range": "Number out of range",
+    "usage": "Enter up to 12 digits. Operations run from left to right. Press = again to repeat the last operation. AC starts over.",
+    "reuse": "Tap a result in History to reuse it. Only the last 30 calculations are kept, until you reload or close this page."
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "clear": "清除",
+    "history": "計算紀錄",
+    "empty": "還沒有計算紀錄。",
+    "erase": "清除紀錄",
+    "back": "刪除最後一位",
+    "percent": "百分比",
+    "divide": "除以",
+    "times": "乘以",
+    "minus": "減",
+    "plus": "加",
+    "sign": "切換正負",
+    "point": "小數點",
+    "equals": "等於",
+    "zero": "不能除以零",
+    "range": "數值超出範圍",
+    "usage": "最多輸入 12 位數，依按鍵順序計算。再按一次等號可重複上一步運算，按 AC 重新開始。",
+    "reuse": "點選計算紀錄中的結果就能接著算。只保留最近 30 筆，重新載入或關閉網頁就會清除。"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "clear": "清除",
+    "history": "计算记录",
+    "empty": "暂无计算记录。",
+    "erase": "清除记录",
+    "back": "删除最后一位",
+    "percent": "百分比",
+    "divide": "除以",
+    "times": "乘以",
+    "minus": "减",
+    "plus": "加",
+    "sign": "切换正负",
+    "point": "小数点",
+    "equals": "等于",
+    "zero": "不能除以零",
+    "range": "数值超出范围",
+    "usage": "最多输入 12 位数，按输入顺序计算。再次按等号可重复上一步运算，按 AC 重新开始。",
+    "reuse": "点击计算记录中的结果即可继续计算。只保留最近 30 条记录，刷新或关闭网页后清除。"
+  },
+  "ja": {
+    "name": "日本語",
+    "language": "言語",
+    "auto": "自動",
+    "help": "使い方",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "clear": "クリア",
+    "history": "計算履歴",
+    "empty": "履歴はありません。",
+    "erase": "履歴を消去",
+    "back": "末尾の桁を削除",
+    "percent": "パーセント",
+    "divide": "割る",
+    "times": "掛ける",
+    "minus": "引く",
+    "plus": "足す",
+    "sign": "符号を切り替える",
+    "point": "小数点",
+    "equals": "イコール",
+    "zero": "ゼロでは割れません",
+    "range": "数値が範囲外です",
+    "usage": "入力は最大12桁。入力した順に計算します。＝をもう一度押すと直前の演算を繰り返します。ACでリセットします。",
+    "reuse": "履歴の結果をタップすると再利用できます。直近30件はページを再読み込みするか閉じるまで残ります。"
+  },
+  "ko": {
+    "name": "한국어",
+    "language": "언어",
+    "auto": "자동",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "clear": "초기화",
+    "history": "계산 기록",
+    "empty": "계산 기록이 없습니다.",
+    "erase": "기록 지우기",
+    "back": "마지막 자리 삭제",
+    "percent": "백분율",
+    "divide": "나누기",
+    "times": "곱하기",
+    "minus": "빼기",
+    "plus": "더하기",
+    "sign": "부호 변경",
+    "point": "소수점",
+    "equals": "계산 결과",
+    "zero": "0으로 나눌 수 없습니다",
+    "range": "범위를 벗어난 숫자입니다",
+    "usage": "최대 12자리까지 입력할 수 있으며 입력 순서대로 계산합니다. =을 다시 누르면 마지막 연산을 반복합니다. AC로 초기화합니다.",
+    "reuse": "기록에서 결과를 누르면 다시 사용할 수 있습니다. 최근 30개가 저장되며 페이지를 새로 고치거나 닫으면 사라집니다."
+  },
+  "es": {
+    "name": "Español",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
+    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "clear": "Borrar",
+    "history": "Historial",
+    "empty": "Aún no hay cálculos.",
+    "erase": "Borrar historial",
+    "back": "Borrar último dígito",
+    "percent": "Porcentaje",
+    "divide": "Dividir",
+    "times": "Multiplicar",
+    "minus": "Restar",
+    "plus": "Sumar",
+    "sign": "Cambiar signo",
+    "point": "Punto decimal",
+    "equals": "Igual",
+    "zero": "No se puede dividir entre cero",
+    "range": "Número fuera de rango",
+    "usage": "Introduce hasta 12 dígitos. Se calcula de izquierda a derecha. Pulsa = de nuevo para repetir la última operación o AC para empezar de nuevo.",
+    "reuse": "Toca un resultado del historial para usarlo. Se conservan los últimos 30 cálculos hasta que recargues o cierres la página."
+  },
+  "pt": {
+    "name": "Português",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda",
+    "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "clear": "Limpar",
+    "history": "Histórico",
+    "empty": "Ainda não há cálculos.",
+    "erase": "Limpar histórico",
+    "back": "Apagar último dígito",
+    "percent": "Porcentagem",
+    "divide": "Dividir",
+    "times": "Multiplicar",
+    "minus": "Subtrair",
+    "plus": "Somar",
+    "sign": "Inverter sinal",
+    "point": "Ponto decimal",
+    "equals": "Igual",
+    "zero": "Não é possível dividir por zero",
+    "range": "Número fora do intervalo",
+    "usage": "Digite até 12 dígitos. O cálculo é feito da esquerda para a direita. Pressione = novamente para repetir a última operação ou AC para recomeçar.",
+    "reuse": "Toque em um resultado no histórico para usá-lo. Os últimos 30 cálculos ficam disponíveis até recarregar ou fechar a página."
+  },
+  "fr": {
+    "name": "Français",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide",
+    "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "clear": "Effacer",
+    "history": "Historique",
+    "empty": "Aucun calcul pour le moment.",
+    "erase": "Effacer l’historique",
+    "back": "Effacer le dernier chiffre",
+    "percent": "Pourcentage",
+    "divide": "Diviser",
+    "times": "Multiplier",
+    "minus": "Soustraire",
+    "plus": "Ajouter",
+    "sign": "Changer de signe",
+    "point": "Point décimal",
+    "equals": "Égal",
+    "zero": "Division par zéro impossible",
+    "range": "Nombre hors limites",
+    "usage": "Saisissez jusqu’à 12 chiffres. Le calcul se fait de gauche à droite. Appuyez à nouveau sur = pour répéter la dernière opération ou sur AC pour recommencer.",
+    "reuse": "Touchez un résultat de l’historique pour le réutiliser. Les 30 derniers calculs sont conservés jusqu’à la fermeture ou au rechargement de la page."
+  },
+  "de": {
+    "name": "Deutsch",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "clear": "Löschen",
+    "history": "Verlauf",
+    "empty": "Noch keine Berechnungen.",
+    "erase": "Verlauf löschen",
+    "back": "Letzte Ziffer löschen",
+    "percent": "Prozent",
+    "divide": "Dividieren",
+    "times": "Multiplizieren",
+    "minus": "Subtrahieren",
+    "plus": "Addieren",
+    "sign": "Vorzeichen wechseln",
+    "point": "Dezimalpunkt",
+    "equals": "Gleich",
+    "zero": "Division durch null nicht möglich",
+    "range": "Zahl außerhalb des Bereichs",
+    "usage": "Bis zu 12 Stellen eingeben. Die Berechnung erfolgt von links nach rechts. Erneut = drücken, um den letzten Schritt zu wiederholen. AC setzt die Eingabe zurück.",
+    "reuse": "Ein Ergebnis im Verlauf antippen, um es zu übernehmen. Die letzten 30 Berechnungen bleiben bis zum Neuladen oder Schließen der Seite erhalten."
+  },
+  "it": {
+    "name": "Italiano",
+    "language": "Lingua",
+    "auto": "Automatica",
+    "help": "Guida",
+    "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "clear": "Azzera",
+    "history": "Cronologia",
+    "empty": "Nessun calcolo.",
+    "erase": "Cancella cronologia",
+    "back": "Elimina ultima cifra",
+    "percent": "Percentuale",
+    "divide": "Dividi",
+    "times": "Moltiplica",
+    "minus": "Sottrai",
+    "plus": "Somma",
+    "sign": "Cambia segno",
+    "point": "Punto decimale",
+    "equals": "Uguale",
+    "zero": "Impossibile dividere per zero",
+    "range": "Numero fuori intervallo",
+    "usage": "Inserisci fino a 12 cifre. I calcoli procedono da sinistra a destra. Premi di nuovo = per ripetere l’ultima operazione o AC per ricominciare.",
+    "reuse": "Tocca un risultato nella cronologia per riutilizzarlo. Gli ultimi 30 calcoli restano disponibili finché non ricarichi o chiudi la pagina."
+  },
+  "ru": {
+    "name": "Русский",
+    "language": "Язык",
+    "auto": "Автоматически",
+    "help": "Справка",
+    "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
+    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для работы офлайн",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "clear": "Сброс",
+    "history": "История",
+    "empty": "Вычислений пока нет.",
+    "erase": "Очистить историю",
+    "back": "Удалить последнюю цифру",
+    "percent": "Процент",
+    "divide": "Разделить",
+    "times": "Умножить",
+    "minus": "Вычесть",
+    "plus": "Сложить",
+    "sign": "Сменить знак",
+    "point": "Десятичная точка",
+    "equals": "Равно",
+    "zero": "Делить на ноль нельзя",
+    "range": "Число вне диапазона",
+    "usage": "Введите до 12 цифр. Действия выполняются слева направо. Ещё раз нажмите = для повтора последнего действия или AC для сброса.",
+    "reuse": "Нажмите на результат в истории, чтобы использовать его снова. Последние 30 вычислений хранятся до перезагрузки или закрытия страницы."
+  },
+  "tr": {
+    "name": "Türkçe",
+    "language": "Dil",
+    "auto": "Otomatik",
+    "help": "Yardım",
+    "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
+    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML dosyasını indir",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "clear": "Sıfırla",
+    "history": "Geçmiş",
+    "empty": "Henüz işlem yok.",
+    "erase": "Geçmişi temizle",
+    "back": "Son basamağı sil",
+    "percent": "Yüzde",
+    "divide": "Böl",
+    "times": "Çarp",
+    "minus": "Çıkar",
+    "plus": "Topla",
+    "sign": "İşareti değiştir",
+    "point": "Ondalık nokta",
+    "equals": "Eşittir",
+    "zero": "Sıfıra bölünemez",
+    "range": "Sayı aralık dışında",
+    "usage": "En fazla 12 basamak girin. İşlemler soldan sağa yapılır. Son işlemi tekrarlamak için tekrar = tuşuna, baştan başlamak için AC tuşuna basın.",
+    "reuse": "Yeniden kullanmak için geçmişteki bir sonuca dokunun. Son 30 işlem sayfayı yenileyene veya kapatana kadar saklanır."
+  },
+  "ar": {
+    "name": "العربية",
+    "language": "اللغة",
+    "auto": "تلقائي",
+    "help": "المساعدة",
+    "close": "إغلاق",
+    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
+    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "clear": "مسح",
+    "history": "سجل الحسابات",
+    "empty": "لا توجد حسابات بعد.",
+    "erase": "مسح السجل",
+    "back": "حذف آخر رقم",
+    "percent": "النسبة المئوية",
+    "divide": "قسمة",
+    "times": "ضرب",
+    "minus": "طرح",
+    "plus": "جمع",
+    "sign": "تغيير الإشارة",
+    "point": "الفاصلة العشرية",
+    "equals": "يساوي",
+    "zero": "لا يمكن القسمة على صفر",
+    "range": "العدد خارج النطاق",
+    "usage": "أدخل حتى 12 رقمًا. تُنفّذ العمليات حسب ترتيب الإدخال. اضغط على = مرة أخرى لتكرار العملية الأخيرة أو على AC للبدء من جديد.",
+    "reuse": "اضغط على نتيجة في السجل لاستخدامها مجددًا. تُحفظ آخر 30 عملية حتى تعيد تحميل الصفحة أو تغلقها."
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "language": "भाषा",
+    "auto": "स्वचालित",
+    "help": "सहायता",
+    "close": "बंद करें",
+    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "clear": "रीसेट",
+    "history": "इतिहास",
+    "empty": "अभी कोई गणना नहीं है।",
+    "erase": "इतिहास मिटाएँ",
+    "back": "अंतिम अंक मिटाएँ",
+    "percent": "प्रतिशत",
+    "divide": "भाग",
+    "times": "गुणा",
+    "minus": "घटाएँ",
+    "plus": "जोड़ें",
+    "sign": "चिह्न बदलें",
+    "point": "दशमलव बिंदु",
+    "equals": "बराबर",
+    "zero": "शून्य से भाग नहीं दे सकते",
+    "range": "संख्या सीमा से बाहर है",
+    "usage": "12 अंक तक दर्ज करें। गणना बाएँ से दाएँ होती है। अंतिम क्रिया दोहराने के लिए फिर से = दबाएँ। फिर से शुरू करने के लिए AC दबाएँ।",
+    "reuse": "इतिहास में किसी परिणाम को फिर इस्तेमाल करने के लिए उस पर टैप करें। पेज दोबारा लोड करने या बंद करने तक पिछली 30 गणनाएँ रहती हैं।"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "language": "ভাষা",
+    "auto": "স্বয়ংক্রিয়",
+    "help": "সহায়তা",
+    "close": "বন্ধ করুন",
+    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
+    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "clear": "মুছুন",
+    "history": "হিসাবের ইতিহাস",
+    "empty": "এখনও কোনো হিসাব নেই।",
+    "erase": "ইতিহাস মুছুন",
+    "back": "শেষ অঙ্ক মুছুন",
+    "percent": "শতাংশ",
+    "divide": "ভাগ",
+    "times": "গুণ",
+    "minus": "বিয়োগ",
+    "plus": "যোগ",
+    "sign": "চিহ্ন বদলান",
+    "point": "দশমিক বিন্দু",
+    "equals": "সমান",
+    "zero": "শূন্য দিয়ে ভাগ করা যায় না",
+    "range": "সংখ্যা সীমার বাইরে",
+    "usage": "সর্বোচ্চ ১২টি অঙ্ক লিখুন। বাম থেকে ডানে হিসাব হয়। শেষ কাজটি আবার করতে = চাপুন। নতুন করে শুরু করতে AC চাপুন।",
+    "reuse": "আবার ব্যবহার করতে ইতিহাসের কোনো ফলে ট্যাপ করুন। পেজ রিলোড বা বন্ধ করা পর্যন্ত শেষ ৩০টি হিসাব থাকে।"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan",
+    "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "clear": "Hapus",
+    "history": "Riwayat",
+    "empty": "Belum ada perhitungan.",
+    "erase": "Hapus riwayat",
+    "back": "Hapus digit terakhir",
+    "percent": "Persen",
+    "divide": "Bagi",
+    "times": "Kali",
+    "minus": "Kurang",
+    "plus": "Tambah",
+    "sign": "Ubah tanda",
+    "point": "Titik desimal",
+    "equals": "Sama dengan",
+    "zero": "Tidak dapat membagi dengan nol",
+    "range": "Angka di luar rentang",
+    "usage": "Masukkan hingga 12 digit. Perhitungan dilakukan dari kiri ke kanan. Tekan = lagi untuk mengulangi operasi terakhir atau AC untuk memulai ulang.",
+    "reuse": "Ketuk hasil di riwayat untuk menggunakannya lagi. Sebanyak 30 perhitungan terakhir disimpan hingga halaman dimuat ulang atau ditutup."
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "language": "Ngôn ngữ",
+    "auto": "Tự động",
+    "help": "Hướng dẫn",
+    "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
+    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải tệp HTML dùng ngoại tuyến",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "clear": "Xóa",
+    "history": "Lịch sử",
+    "empty": "Chưa có phép tính.",
+    "erase": "Xóa lịch sử",
+    "back": "Xóa chữ số cuối",
+    "percent": "Phần trăm",
+    "divide": "Chia",
+    "times": "Nhân",
+    "minus": "Trừ",
+    "plus": "Cộng",
+    "sign": "Đổi dấu",
+    "point": "Dấu thập phân",
+    "equals": "Bằng",
+    "zero": "Không thể chia cho 0",
+    "range": "Số vượt quá phạm vi",
+    "usage": "Nhập tối đa 12 chữ số. Phép tính được thực hiện từ trái sang phải. Nhấn = lần nữa để lặp lại phép tính cuối hoặc AC để bắt đầu lại.",
+    "reuse": "Chạm vào kết quả trong lịch sử để dùng lại. 30 phép tính gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang."
+  },
+  "th": {
+    "name": "ไทย",
+    "language": "ภาษา",
+    "auto": "อัตโนมัติ",
+    "help": "วิธีใช้",
+    "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
+    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "clear": "ล้าง",
+    "history": "ประวัติ",
+    "empty": "ยังไม่มีการคำนวณ",
+    "erase": "ล้างประวัติ",
+    "back": "ลบเลขหลักสุดท้าย",
+    "percent": "เปอร์เซ็นต์",
+    "divide": "หาร",
+    "times": "คูณ",
+    "minus": "ลบ",
+    "plus": "บวก",
+    "sign": "เปลี่ยนเครื่องหมาย",
+    "point": "จุดทศนิยม",
+    "equals": "เท่ากับ",
+    "zero": "หารด้วยศูนย์ไม่ได้",
+    "range": "ตัวเลขเกินช่วงที่รองรับ",
+    "usage": "ป้อนตัวเลขได้สูงสุด 12 หลัก คำนวณจากซ้ายไปขวา กด = อีกครั้งเพื่อทำซ้ำขั้นตอนล่าสุด หรือกด AC เพื่อเริ่มใหม่",
+    "reuse": "แตะผลลัพธ์ในประวัติเพื่อใช้อีกครั้ง ระบบเก็บการคำนวณ 30 ครั้งล่าสุดไว้จนกว่าจะโหลดหน้าใหม่หรือปิดหน้า"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Keep exact fractions between operations. Round only for the display.
+function fraction(n, d = 1n) {
+  if (!d) throw new RangeError('zero');
+  if (d < 0n) return fraction(-n, -d);
+  let a = n < 0n ? -n : n, b = d;
+  while (b) [a, b] = [b, a % b];
+  return { n: n / a, d: d / a };
+}
+
+function parseEntry(text) {
+  const places = text.split('.')[1]?.length || 0;
+  return fraction(BigInt(text.replace('.', '')), 10n ** BigInt(places));
+}
+
+function compute(a, op, b) {
+  switch (op) {
+    case '+': return fraction(a.n * b.d + b.n * a.d, a.d * b.d);
+    case '-': return fraction(a.n * b.d - b.n * a.d, a.d * b.d);
+    case '*': return fraction(a.n * b.n, a.d * b.d);
+    case '/': return fraction(a.n * b.d, a.d * b.n);
+  }
+}
+
+function display({ n, d }) {
+  if (n === 0n) return '0';
+  if (n < 0n) return '-' + display({ n: -n, d });
+  const power = e => 10n ** BigInt(e);
+  let exponent = String(n).length - String(d).length;
+  if (exponent >= 0 ? n < d * power(exponent) : n * power(-exponent) < d) exponent--;
+  if (Math.abs(exponent) > 100 || String(d).length > 1000) throw new RangeError('range');
+  const shift = 11 - exponent;
+  const numerator = n * power(Math.max(0, shift));
+  const denominator = d * power(Math.max(0, -shift));
+  let digits = String((numerator * 2n + denominator) / (denominator * 2n));
+  if (digits.length > 12) exponent++;
+  if (Math.abs(exponent) > 99) throw new RangeError('range');
+  digits = digits.replace(/0+$/, '');
+  const point = i => digits.length <= i ? digits.padEnd(i, '0') : digits.slice(0, i) + '.' + digits.slice(i);
+  if (exponent >= 12 || exponent < -6) return point(1) + 'E' + exponent;
+  if (exponent < 0) return '0.' + '0'.repeat(-1 - exponent) + digits;
+  return point(exponent + 1);
+}
+
+const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+function pretty(text) {
+  const [whole, tail] = text.split('.');
+  return (whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (tail == null ? '' : '.' + tail)).replaceAll('-', '−');
+}
+
+class Calculator {
+  history = [];
+
+  constructor() { this.reset(); }
+
+  reset() {
+    this.left = this.op = this.repeat = this.error = this.rightLabel = null;
+    this.entry = '0';
+    this.value = fraction(0n);
+    this.expression = '';
+  }
+
+  get text() { return this.entry ?? display(this.value); }
+  get waiting() { return !!this.op && this.entry === null && !this.rightLabel; }
+
+  recall(value) {
+    if (!this.op || this.error) this.reset();
+    this.value = value;
+    this.entry = this.repeat = null;
+    this.rightLabel = this.op ? pretty(this.text) : null;
+  }
+
+  press(key) {
+    try {
+      this.input(key);
+      display(this.value);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      this.reset();
+      this.error = error.message;
+    }
+  }
+
+  input(key) {
+    if (key === 'AC') return this.reset();
+    if (this.error) {
+      if (!/^[0-9.]$/.test(key) && key !== 'back') return;
+      this.reset();
+    }
+    if (/^[0-9.]$/.test(key)) {
+      if (this.entry === null && !this.op) this.reset();
+      let s = this.entry ?? '0';
+      if (key === '.' && s.includes('.')) return;
+      if (key !== '.' && s.replace(/\D/g, '').length >= 12) return;
+      if (key !== '.') s = s.replace(/^(-?)0$/, '$1');
+      this.entry = s + key;
+      this.value = parseEntry(this.entry);
+      this.rightLabel = null;
+      return;
+    }
+    if (key === 'back') {
+      if (this.waiting) return;
+      if (this.entry === null) {
+        if (!this.op) return this.reset();
+        this.rightLabel = null;
+        this.entry = '0';
+      }
+      this.entry = this.entry.slice(0, -1).replace(/^-?$/, '0');
+      this.value = parseEntry(this.entry);
+      return;
+    }
+    if (key === 'sign') {
+      if (this.waiting) this.entry = '0';
+      if (this.entry !== null) {
+        this.entry = this.entry.startsWith('-') ? this.entry.slice(1) : '-' + this.entry;
+        this.value = parseEntry(this.entry);
+      } else {
+        this.value = fraction(-this.value.n, this.value.d);
+        this.rightLabel = null;
+        if (this.op) this.rightLabel = pretty(this.text);
+        else this.expression = '';
+        this.repeat = null;
+      }
+      return;
+    }
+    if (key === '%') {
+      if (this.waiting) return;
+      this.rightLabel = pretty(this.text) + '%';
+      const base = this.op === '+' || this.op === '-' ? this.left : fraction(1n);
+      this.value = compute(base, '*', fraction(this.value.n, this.value.d * 100n));
+      this.entry = this.repeat = null;
+      if (!this.op) this.expression = this.rightLabel;
+      return;
+    }
+    if (key === '=') {
+      if (this.op) this.finish(this.op, this.left, this.value, this.rightLabel);
+      else if (this.repeat) this.finish(this.repeat.op, this.value, this.repeat.right);
+      return;
+    }
+    if (Object.hasOwn(symbols, key)) {
+      if (this.op && !this.waiting) this.finish(this.op, this.left, this.value, this.rightLabel);
+      this.left = this.value;
+      this.op = key;
+      this.entry = this.repeat = this.rightLabel = null;
+      this.expression = pretty(display(this.left)) + ' ' + symbols[key];
+    }
+  }
+
+  finish(op, left, right, label) {
+    const result = compute(left, op, right);
+    const text = display(result);
+    const expression = [pretty(display(left)), symbols[op], label || pretty(display(right)), '='].join(' ');
+    this.history.unshift({ expression, result, text });
+    if (this.history.length > 30) this.history.pop();
+    this.reset();
+    this.entry = null;
+    this.expression = expression;
+    this.value = result;
+    this.repeat = { op, right };
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = { Calculator, pretty };
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const calc = new Calculator();
+const storageKey = 'webCalculator.language';
+const language = el('language');
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:webCalculator:v002:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function translate() {
+  const code = choice || detectLanguage(navigator.languages, navigator.language);
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const node of document.querySelectorAll('[data-label]')) {
+    node.setAttribute('aria-label', t[node.dataset.label]);
+    node.title = t[node.dataset.label];
+  }
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  render();
+}
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:webCalculator:v002:' + storageKey, choice);
+    else localStorage.removeItem('archive:webCalculator:v002:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+  language.blur();
+};
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => el('info').showModal();
+
+function showHistory() {
+  const list = el('list');
+  list.replaceChildren();
+  el('empty').hidden = !!calc.history.length;
+  el('erase').hidden = !calc.history.length;
+  for (const { expression, text, result } of calc.history) {
+    const button = document.createElement('button');
+    const line = document.createElement('span');
+    line.textContent = expression;
+    button.append(line, pretty(text));
+    button.onclick = () => {
+      calc.recall(result);
+      el('history').close();
+      render();
+    };
+    list.append(button);
+  }
+  if (!el('history').open) el('history').showModal();
+}
+
+el('recent').onclick = showHistory;
+el('erase').onclick = () => {
+  calc.history.length = 0;
+  showHistory();
+  el('history').querySelector('form button').focus();
+};
+
+// Each digit uses the same seven segments. The viewBox scales the whole
+// readout together, including the decimal point and thousands separators.
+const segments = {
+  a: 'M3 2H47L40 9H10Z', b: 'M48 3V40L44 44L40 40V11Z',
+  c: 'M48 87V50L44 46L40 50V79Z', d: 'M3 88H47L40 81H10Z',
+  e: 'M2 87V50L6 46L10 50V79Z', f: 'M2 3V40L6 44L10 40V11Z',
+  g: 'M7 45L11 41H39L43 45L39 49H11Z'
+};
+const glyphs = {
+  0:'abcdef', 1:'bc', 2:'abdeg', 3:'abcdg', 4:'bcfg', 5:'acdfg',
+  6:'acdefg', 7:'abc', 8:'abcdefg', 9:'abcdfg', '−':'g', E:'adefg'
+};
+
+function draw(text) {
+  const svg = el('digits');
+  const paths = [];
+  let x = 0;
+  for (const char of Array.from(text).reverse()) {
+    if (char === '.' || char === ',') {
+      x -= 10;
+      paths.push('<path transform="translate(' + x + ')" d="' +
+        (char === '.' ? 'M1 79H10V88H1Z' : 'M1 80H9V87L3 94H0L3 87H1Z') + '"/>');
+      continue;
+    }
+    x -= 61;
+    const ink = [...glyphs[char]].map(s => segments[s]).join('');
+    paths.push('<path transform="translate(' + (x + 6) + ')" d="' + ink + '"/>');
+  }
+  const width = Math.max(366, -x);
+  svg.setAttribute('viewBox', [-width, 0, width, 95].join(' '));
+  svg.innerHTML = '<g transform="translate(5 0) skewX(-3)">' + paths.join('') + '</g>';
+}
+
+function render() {
+  const error = messages[document.documentElement.lang][calc.error];
+  const text = pretty(calc.text);
+  el('expression').textContent = calc.expression;
+  el('expression').scrollLeft = el('expression').scrollWidth;
+  el('value').textContent = error || text;
+  el('screen').classList.toggle('error', !!error);
+  if (!error) draw(text);
+  for (const button of document.querySelectorAll('.operator')) {
+    button.classList.toggle('selected', calc.waiting && calc.op === button.dataset.key);
+  }
+}
+
+el('keys').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (event.detail) button.blur();
+  calc.press(button.dataset.key);
+  render();
+};
+
+const shortcuts = { Enter:'=', Escape:'AC', Delete:'AC', Backspace:'back', ',':'.', x:'*', X:'*', F9:'sign' };
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target === language || document.querySelector('dialog[open]')) return;
+  if (event.key === 'Enter' && event.target.matches('button:focus-visible')) return;
+  const key = shortcuts[event.key] || event.key;
+  const button = Array.from(el('keys').children).find(node => node.dataset.key === key);
+  if (!button) return;
+  event.preventDefault();
+  if (event.repeat && key !== 'back') return;
+  if (event.target.matches('button')) event.target.blur();
+  button.click();
+  button.classList.add('pressed');
+  setTimeout(() => button.classList.remove('pressed'), 95);
+});
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'webCalculator-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
