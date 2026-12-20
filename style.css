@@ -31,6 +31,8 @@ body {
   background: radial-gradient(ellipse at 32% 12%, #eeede8, transparent 80%), #dad9d3;
 }
 main {
+  --key-rows: repeat(5, minmax(44px, 1fr));
+  --key-row-gap: calc(var(--gap) + var(--depth));
   width: min(100%, 61dvh, 620px);
   height: min(100%, 1010px);
   min-height: 410px;
@@ -125,8 +127,8 @@ output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 }
 #keys {
   display: grid;
-  grid-template: repeat(5, minmax(44px,1fr)) / repeat(4, minmax(44px,1fr));
-  gap: calc(var(--gap) + var(--depth)) var(--gap);
+  grid-template: var(--key-rows) / repeat(4, minmax(44px,1fr));
+  gap: var(--key-row-gap) var(--gap);
   margin-top: calc(var(--space) * .44);
 }
 #keys button {
@@ -264,9 +266,27 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     border-radius:3px;
   }
 }
-@media (orientation: landscape) and (max-height: 550px) and (max-width: 760px) {
-  .name { width: 100%; text-align: center }
-  header { justify-content: space-evenly; gap: 2px 0 }
+@media (orientation: landscape) and (max-height: 550px) {
+  /* Match the keypad rows, including the visible lip of the bottom keys. */
+  .panel {
+    container-type: inline-size;
+    grid-template-rows: var(--key-rows);
+    row-gap: var(--key-row-gap);
+  }
+  header { flex-wrap: nowrap }
+  header .name { white-space: normal; line-height: 1.2 }
+  #screen { grid-row: 2 / -1; margin-bottom: calc(-1 * var(--depth)) }
+  @container (max-width: 260px) {
+    header .name { font-size: 14px }
+    #version { display: block; margin-left: 0 }
+  }
+  /* If even the name cannot fit beside three touch targets, use two rows. */
+  @container (max-width: 235px) {
+    header { grid-row: 1 / 3; flex-wrap: wrap; justify-content: space-evenly; align-content: center }
+    header .name { width: 100%; text-align: center }
+    #version { display: inline }
+    #screen { grid-row-start: 3 }
+  }
 }
 @media (max-height: 680px) {
   :root { --space: 12px; --gap: 8px; --depth: 3px }
@@ -288,6 +308,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   }
 }
 
+#update[hidden] { display: none }
 #update:not([hidden]) {
   display: block; width: 100%; height: auto; min-height: 44px; padding: 10px 14px;
   font: inherit; font-weight: 600; white-space: normal; overflow-wrap: anywhere;
