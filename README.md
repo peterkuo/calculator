@@ -1,6 +1,6 @@
-# webCalculator
+# Calculator
 
-**[Open webCalculator](https://peterkuo.github.io/webCalculator/)** · [Browse all apps](https://peterkuo.github.io/webApps/)
+**[Open Calculator](https://peterkuo.github.io/calculator/)** · [Browse all apps](https://peterkuo.github.io/apps/)
 
 Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
@@ -19,13 +19,13 @@ A large-button calculator for iPhone, iPad, Android phones and tablets, and desk
 
 Choose one of 18 languages using the globe. Automatic follows only the browser's primary language and falls back to English if unsupported. A URL such as `?lang=ja` overrides the saved choice for that visit. Only the manual language preference is saved locally. Calculations stay on this page.
 
-When you open the live site online, [GoatCounter](https://www.goatcounter.com/help/privacy) counts a page view under the fixed path `/webCalculator/` and title `webCalculator`. The request excludes calculations, button presses, history and URL parameters. Local previews, offline launches and the standalone HTML skip counting. Google Search Console uses a static ownership tag. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for security when you visit the hosted site.
+When you open the live site online, [GoatCounter](https://www.goatcounter.com/help/privacy) counts a page view under the fixed path `/calculator/` and title `calculator`. The request excludes calculations, button presses, history and URL parameters. Local previews, offline launches and the standalone HTML skip counting. Google Search Console uses a static ownership tag. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for security when you visit the hosted site.
 
-[English](https://peterkuo.github.io/webCalculator/?lang=en) · [繁體中文](https://peterkuo.github.io/webCalculator/?lang=zh-TW) · [简体中文](https://peterkuo.github.io/webCalculator/?lang=zh-CN) · [日本語](https://peterkuo.github.io/webCalculator/?lang=ja) · [한국어](https://peterkuo.github.io/webCalculator/?lang=ko) · [Español](https://peterkuo.github.io/webCalculator/?lang=es) · [Português](https://peterkuo.github.io/webCalculator/?lang=pt) · [Français](https://peterkuo.github.io/webCalculator/?lang=fr) · [Deutsch](https://peterkuo.github.io/webCalculator/?lang=de) · [Italiano](https://peterkuo.github.io/webCalculator/?lang=it) · [Русский](https://peterkuo.github.io/webCalculator/?lang=ru) · [Türkçe](https://peterkuo.github.io/webCalculator/?lang=tr) · [العربية](https://peterkuo.github.io/webCalculator/?lang=ar) · [हिन्दी](https://peterkuo.github.io/webCalculator/?lang=hi) · [বাংলা](https://peterkuo.github.io/webCalculator/?lang=bn) · [Bahasa Indonesia](https://peterkuo.github.io/webCalculator/?lang=id) · [Tiếng Việt](https://peterkuo.github.io/webCalculator/?lang=vi) · [ไทย](https://peterkuo.github.io/webCalculator/?lang=th)
+[English](https://peterkuo.github.io/calculator/?lang=en) · [繁體中文](https://peterkuo.github.io/calculator/?lang=zh-TW) · [简体中文](https://peterkuo.github.io/calculator/?lang=zh-CN) · [日本語](https://peterkuo.github.io/calculator/?lang=ja) · [한국어](https://peterkuo.github.io/calculator/?lang=ko) · [Español](https://peterkuo.github.io/calculator/?lang=es) · [Português](https://peterkuo.github.io/calculator/?lang=pt) · [Français](https://peterkuo.github.io/calculator/?lang=fr) · [Deutsch](https://peterkuo.github.io/calculator/?lang=de) · [Italiano](https://peterkuo.github.io/calculator/?lang=it) · [Русский](https://peterkuo.github.io/calculator/?lang=ru) · [Türkçe](https://peterkuo.github.io/calculator/?lang=tr) · [العربية](https://peterkuo.github.io/calculator/?lang=ar) · [हिन्दी](https://peterkuo.github.io/calculator/?lang=hi) · [বাংলা](https://peterkuo.github.io/calculator/?lang=bn) · [Bahasa Indonesia](https://peterkuo.github.io/calculator/?lang=id) · [Tiếng Việt](https://peterkuo.github.io/calculator/?lang=vi) · [ไทย](https://peterkuo.github.io/calculator/?lang=th)
 
 ## Offline use
 
-Press **Ctrl+S** on Windows or Linux, **⌘S** on Mac, or **? → Download offline HTML**. Open the saved `webCalculator.html` by itself in a browser with JavaScript enabled. It contains the app, translations and MIT license. Download again for updates. Some mobile file viewers do not run JavaScript.
+Press **Ctrl+S** on Windows or Linux, **⌘S** on Mac, or **? → Download offline HTML**. Open the saved `calculator.html` by itself in a browser with JavaScript enabled. It contains the app, translations and MIT license. Download again for updates. Some mobile file viewers do not run JavaScript.
 
 To add the hosted app to your home screen, open it online first.
 
@@ -49,7 +49,7 @@ node tools/preview.mjs 4186
 
 Open [the local preview](http://127.0.0.1:4186/). Use a fresh port to avoid a previous service worker cache when developing. Regenerate the PNGs only when changing the icon drawing. Rebuild and commit `offline.html` after changing the UI, scripts, translations, version or license. The preview serves a fixed list of local assets.
 
-GitHub Pages serves the root of `main`. Keep the [sitemap](https://peterkuo.github.io/webCalculator/sitemap.xml) and language links in sync. For an authorized deployment, use the project publishing tool. Run `node tools/publish.mjs` on a clean main with the confirmed origin. It derives the version from the remote, rebuilds the offline file, runs the tests, pushes and verifies the remote commit. Check the Pages deployment, live version and new download separately.
+GitHub Pages serves the root of `main`. Keep the [sitemap](https://peterkuo.github.io/calculator/sitemap.xml) and language links in sync. For an authorized deployment, use the project publishing tool. Run `node tools/publish.mjs` on a clean main with the confirmed origin. It derives the version from the remote, rebuilds the offline file, runs the tests, pushes and verifies the remote commit. Check the Pages deployment, live version and new download separately.
 
 ## Author and license
 

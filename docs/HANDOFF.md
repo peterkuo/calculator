@@ -84,3 +84,7 @@ node tools/preview.mjs 4186
 ## 尚待驗收
 
 iPhone、iPad 的 Safari 及 Android 手機、平板的 Chrome 仍需實機測試直橫向、瀏海與手勢安全區、分割視窗、主畫面安裝和離線冷啟動、重連更新、檔案開啟。另待 macOS 實體 ⌘S 及各語系母語校對。桌面模擬未涵蓋行動裝置檔案檢視器對 JavaScript 的限制。
+
+## v010 · 直接更名
+
+- webCalculator 移至 [calculator](https://peterkuo.github.io/calculator/)，保留 Git 歷史、舊版封存與原有偏好儲存鍵。舊圖示可能需要從新網址重新加入主畫面。後續使用新專案名稱，較早的紀錄沿用當時路徑。

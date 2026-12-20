@@ -112,7 +112,7 @@ test('history survives clear, supports reuse on either side and has a limit', ()
 });
 
 test('all 19 site URLs match the sitemap, language list and README', () => {
-  const root = 'https://peterkuo.github.io/webCalculator/';
+  const root = 'https://peterkuo.github.io/calculator/';
   const urls = [['x-default',root], ...Object.keys(messages).map(code => [code,root+'?lang='+code])];
   const index = read('index.html');
   assert.ok(index.includes('<link rel="canonical" href="'+root+'">'));
@@ -134,7 +134,7 @@ function visit(url, online = true, embedded = false) {
     querySelector(selector) {
       if (selector === 'link[rel="canonical"]') return canonical;
       const lang = selector.match(/hreflang="([^"]+)"/)[1];
-      return { href: 'https://peterkuo.github.io/webCalculator/' + (lang === 'x-default' ? '' : '?lang=' + lang) };
+      return { href: 'https://peterkuo.github.io/calculator/' + (lang === 'x-default' ? '' : '?lang=' + lang) };
     }
   };
   runInNewContext(read('site.js'), {
@@ -146,7 +146,7 @@ function visit(url, online = true, embedded = false) {
 }
 
 test('one fixed GoatCounter page view without calculator data or URL parameters', () => {
-  const root = 'https://peterkuo.github.io/webCalculator/';
+  const root = 'https://peterkuo.github.io/calculator/';
   for (const path of ['', 'index.html']) {
     const { views, canonical } = visit(root + path + '?lang=ja&note=private#private');
     assert.equal(canonical,root+'?lang=ja');
@@ -156,15 +156,15 @@ test('one fixed GoatCounter page view without calculator data or URL parameters'
     assert.equal(url.origin + url.pathname,'https://taione.goatcounter.com/count');
     assert.match(url.searchParams.get('rnd'),/^[a-z0-9]+$/);
     url.searchParams.delete('rnd');
-    assert.deepEqual([...url.searchParams], [['p','/webCalculator/'],['t','webCalculator']]);
+    assert.deepEqual([...url.searchParams], [['p','/calculator/'],['t','calculator']]);
   }
 });
 
 test('no analytics on local, offline, embedded, sibling or forked pages', () => {
-  const root = 'https://peterkuo.github.io/webCalculator/';
-  for (const address of ['http://127.0.0.1:4186/', 'file:///webCalculator/index.html',
-    'https://example.org/webCalculator/', 'https://peterkuo.github.io/webTimer/',
-    'http://peterkuo.github.io/webCalculator/',root+'offline.html', root+'preview/']) {
+  const root = 'https://peterkuo.github.io/calculator/';
+  for (const address of ['http://127.0.0.1:4186/', 'file:///calculator/index.html',
+    'https://example.org/calculator/', 'https://peterkuo.github.io/webTimer/',
+    'http://peterkuo.github.io/calculator/',root+'offline.html', root+'preview/']) {
     assert.equal(visit(address).views.length,0,address);
   }
   assert.equal(visit(root,false).views.length,0);

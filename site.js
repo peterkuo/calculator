@@ -68,10 +68,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 // Send one page view without giving a third-party script access to the
 // calculator, URL parameters, history, or key events.
 if (location.origin === 'https://peterkuo.github.io' &&
-    ['/webCalculator/', '/webCalculator/index.html'].includes(location.pathname) &&
+    ['/calculator/', '/calculator/index.html'].includes(location.pathname) &&
     navigator.onLine && window.top === window.self && !document.prerendering) {
   const view = new Image();
   view.referrerPolicy = 'origin';
-  view.src = 'https://taione.goatcounter.com/count?p=/webCalculator/&t=webCalculator&rnd=' +
+  view.src = 'https://taione.goatcounter.com/count?p=/calculator/&t=calculator&rnd=' +
     Math.random().toString(36).slice(2);
 }
