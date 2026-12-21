@@ -41,7 +41,7 @@ test('archive index is complete, newest first, with isolated, fixed, licensed co
     assert.ok(html.includes("const RELEASE = '"+version+"';"));
     assert.match(html,/Content-Security-Policy.*default-src 'none'/);
     assert.match(html,/MIT License/);
-    assert.doesNotMatch(html,/serviceWorker|goatcounter|indexedDB|sessionStorage|\bfetch\s*\(/i);
+    assert.doesNotMatch(html.replaceAll("indexedDB.open('archive:webCalculator:"+version+":calculator.personal', 1)",''),/serviceWorker|goatcounter|indexedDB|sessionStorage|\bfetch\s*\(/i);
     for (const call of html.matchAll(/localStorage\.\w+\((.*)/g)) {
       assert.ok(call[1].startsWith("'archive:webCalculator:"+version+":' + "),file);
     }
@@ -53,6 +53,8 @@ test('archive builder refuses networked, unlicensed or unsupported storage copie
   const html = read('offline.html'), license = read('LICENSE');
   const version = html.match(/const RELEASE = '(v\d+)';/)[1];
   assert.match(fixedHTML(html,version,license),/Content-Security-Policy/);
+  assert.ok(fixedHTML(html,version,license).includes("indexedDB.open('archive:webCalculator:"+version+":calculator.personal', 1)"));
+  assert.throws(()=>fixedHTML(html+"indexedDB.open('other')",version,license));
   assert.throws(()=>fixedHTML(html+'fetch(url)',version,license));
   assert.throws(()=>fixedHTML(html,version,''));
   assert.throws(()=>fixedHTML(html+'localStorage.clear()',version,license));

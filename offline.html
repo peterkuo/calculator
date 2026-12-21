@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#eeece5">
-  <meta name="description" content="A large-button calculator for phones, tablets and desktops. Four operations, percentages, reusable history and offline support.">
+  <meta name="description" content="A large-button calculator for phones, tablets and desktops. Choose a photo background, adjust key transparency and record or import sounds for each key. Works offline with percentages and history.">
   <title>Calculator</title>
   <meta name="apple-mobile-web-app-title" content="Calculator">
   <meta name="application-name" content="Calculator">
@@ -147,27 +147,26 @@ output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 #keys button {
   --face: #fffefa;
   --edge: #cbc9c1;
-  background: linear-gradient(#ffffff12, #00000006), var(--face);
   border-radius: clamp(12px,2.25vmin,21px);
-  box-shadow: 0 0 0 1px #48433520, inset 0 2px 1px #ffffff70, inset 0 -1px 1px #0001,
+  --shadow: 0 0 0 1px #48433520, inset 0 2px 1px #ffffff70, inset 0 -1px 1px #0001,
               0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 1px) 1px #47443757,
               0 calc(var(--depth) + 3px) 5px #38352b22;
   font: 500 var(--size)/1 Arial, sans-serif;
 }
 #keys .utility { --face: #d8d9d3; --edge: #afb2a9; font-size: calc(var(--size) * .84) }
 #keys .utility svg { width: .99em; stroke-width: 2.25 }
-#keys .operator { --face: #53625e; --edge: #384642; color: white; font-size: calc(var(--size) * 1.1) }
-#keys .orange { --face: #d65b31; --edge: #a43d1c; color: white; font-size: calc(var(--size) * 1.1) }
+#keys .operator { --face: #53625e; --edge: #384642; --default-ink: white; font-size: calc(var(--size) * 1.1) }
+#keys .orange { --face: #d65b31; --edge: #a43d1c; --default-ink: white; font-size: calc(var(--size) * 1.1) }
 #keys [data-key="AC"] { font-size: calc(var(--size) * .72); font-weight: 600 }
 #keys [data-key="."] { font-weight: 700; padding-bottom: .16em; font-size: calc(var(--size) * 1.2) }
-#keys .selected { --face: #34403c; box-shadow: inset 0 0 0 3px #f0b492, 0 var(--depth) var(--edge) }
+#keys .selected { --face: #34403c; --shadow: inset 0 0 0 3px #f0b492, 0 var(--depth) var(--edge) }
 @media (hover:hover) {
   header button:hover, .globe:hover, dialog button:hover { background-color: #2833290d }
   #keys button:hover { filter: brightness(.96) }
 }
 #keys button:is(:active,.pressed) {
   transform: translateY(var(--depth));
-  box-shadow: inset 0 2px 4px #0002, 0 1px 0 var(--edge);
+  --shadow: inset 0 2px 4px #0002, 0 1px 0 var(--edge);
   filter: brightness(.94);
 }
 dialog {
@@ -289,12 +288,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   header { flex-wrap: nowrap }
   header .name { white-space: normal; line-height: 1.2 }
   #screen { grid-row: 2 / -1; margin-bottom: calc(-1 * var(--depth)) }
-  @container (max-width: 260px) {
+  @container (max-width: 305px) {
     header .name { font-size: 14px }
     #version { display: block; margin-left: 0 }
   }
-  /* If even the name cannot fit beside three touch targets, use two rows. */
-  @container (max-width: 235px) {
+  /* If even the name cannot fit beside four touch targets, use two rows. */
+  @container (max-width: 259px) {
     header { grid-row: 1 / 3; flex-wrap: wrap; justify-content: space-evenly; align-content: center }
     header .name { width: 100%; text-align: center }
     #version { display: inline }
@@ -348,15 +347,116 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
 #versions [hidden] { display:none }
 #versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
 #pastVersions a:active { opacity:.72 }
+
+/* Keep the key labels above the variable-opacity key faces. */
+main, #crop { position:relative; isolation:isolate }
+.paper {
+  position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background-repeat:no-repeat; pointer-events:none;
+}
+main.photo { background:var(--case) }
+.photo header {
+  position:relative; inset:auto; padding:0; height:auto; border-radius:14px;
+  background:#fffef9e6; color:#263d35;
+}
+.photo .name { padding-inline-start:6px }
+.photo #screen { background:linear-gradient(155deg,#c9d3bcde,#d5ddc9cc) }
+.photo::after { display:none }
+#keys button, .samples span { position:relative; isolation:isolate }
+#keys button::before, .samples span::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:linear-gradient(#ffffff12,#00000006),var(--face,#fffefa);
+  box-shadow:var(--shadow); opacity:var(--opacity,1);
+}
+#keys button, .samples span { color:var(--ink,var(--default-ink,#30342f)) }
+:is(#keys button,.samples span).outlined {
+  text-shadow:0 1px 2px var(--outline),0 0 4px var(--outline),0 0 1px var(--outline);
+}
+#keys .outlined svg { filter:drop-shadow(0 0 1px var(--outline)) drop-shadow(0 1px 2px var(--outline)) }
+#keys .outlined.selected { outline:3px solid #ffb68d; outline-offset:-3px }
+@media (max-width:355px) {
+  header .name { white-space:normal; line-height:1.15 }
+  #version { display:block }
+}
+#studio { width:min(94vw,29rem); max-height:90dvh; padding:0 clamp(12px,4vw,20px) 18px; accent-color:#276552 }
+#studio [hidden] { display:none }
+.studioHead { position:sticky; top:0; z-index:2; background:#fffef9; padding-bottom:12px }
+.studioHead form { position:static; padding:6px 0 }
+#sections,.pair,.composition { display:flex; align-items:center; gap:8px }
+#sections { background:#eeeee7; padding:4px; border-radius:15px; gap:2px; align-items:stretch }
+#sections button,.pair > * { flex:1; min-width:0 }
+#sections button { font-weight:600; font-size:.92rem; padding:3px }
+#sections [aria-pressed=true] { background:#fff; box-shadow:0 1px 5px #24271922; color:#245e4b }
+#studio section button,.ink,.mute {
+  background:#eaece5; border-radius:12px; padding:8px; font-weight:550;
+  line-height:1.25; min-height:44px; width:100%;
+}
+#studio section .primary,#studio #picker [aria-pressed=true] { background:#255e50; color:white }
+#studio section .danger { background:#f8e8de; color:#933515; margin-top:18px }
+#studio button:disabled,.slider:has(:disabled) { opacity:.5; cursor:default }
+#studio section button:enabled:active { transform:translateY(2px) }
+#studio p,#notice,#storageWarning { font-size:.92rem; line-height:1.45; margin:0 0 10px }
+#notice:not(:empty),#storageWarning { margin:8px 0 0; color:#93421e }
+.composition { gap:14px; margin-bottom:10px }
+.photoControls { display:grid; flex:1; min-width:0; gap:6px }
+#crop {
+  width:42%; background:var(--case-gradient); border-radius:14px;
+  box-shadow:0 0 0 1px #3332; aspect-ratio:2/3;
+  display:grid; align-items:end; padding:6px; max-height:290px;
+  overflow:hidden; user-select:none; -webkit-user-select:none;
+}
+#crop.movable { touch-action:none; cursor:move }
+.samples { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; pointer-events:none }
+.samples span {
+  border-radius:6px; text-align:center; font:600 1.1rem/1.8 Arial,sans-serif;
+  --shadow:0 2px 1px #38352b55;
+}
+.samples span:last-child { --face:#53625e; --default-ink:white }
+.slider { display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 4px; font-size:.94rem }
+.slider b { color:#245e4b; font-variant-numeric:tabular-nums }
+.slider input { grid-column:1/-1; width:100%; margin:0; height:36px; cursor:pointer }
+.pair { margin-top:10px }
+.ink,.mute { display:flex; gap:6px; align-items:center; justify-content:center; cursor:pointer }
+.ink input { width:36px; height:32px; padding:0; border:none; background:none; cursor:pointer }
+.ink:has(.hex) { flex-wrap:wrap }
+.ink .hex { font:16px monospace; width:7.5ch; text-align:center }
+.mute input { flex-shrink:0; width:19px; height:19px }
+#picker { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+#studio #picker button { position:relative; background:#f6f5ef; box-shadow:inset 0 0 0 1px #48433530; font:550 1.18rem Arial,sans-serif }
+#picker .assigned::after { content:""; position:absolute; right:6px; top:6px; background:#d65b31; width:7px; height:7px; border-radius:50% }
+#picker .assigned[aria-pressed=true]::after { background:#ffb081 }
+#keyName { text-align:center; font:600 1.35rem Arial,sans-serif; flex:.55 }
+#studio #record.live { background:#b33621 }
+#backups button { margin-top:8px }
+@media (orientation:landscape) {
+  .composition { display:block }
+  #crop { width:100%; margin-bottom:12px }
+  .photoControls { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px }
+}
+@media (max-height:500px) {
+  #studio { max-height:96dvh }
+  .studioHead { position:static }
+  .studioHead form { padding:0 }
+}
+#studio #emptyPhoto {
+  position:absolute; inset:0; padding:0; height:100%; border-radius:inherit;
+  background:linear-gradient(165deg,#dae7de,#efebdb); color:#527464;
+}
+#emptyPhoto svg { width:48%; max-width:68px; stroke-width:1.3 }
+#studio #emptyPhoto:focus-visible { outline-offset:-4px }
 </style>
 </head>
 <body>
   <main dir="ltr">
+    <div class="paper"></div>
     <div class="panel">
       <header>
         <div class="name">Calculator <small id="version"></small></div>
         <button id="recent" data-label="history" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 9.5a9 9 0 1 1 .5 6.5M12 7v5l3.5 2"/></svg>
+        </button>
+        <button id="palette" data-label="personal" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 0 19c2.4 0 2.9-1.8 2-3.4-.9-1.7.1-3.1 2.1-3.1h1.2c2.8 0 4.2-1.9 4.2-4.4 0-4.6-4.6-8.1-9.5-8.1Z"/><path stroke-width="3" d="M7 9.5h.01M12 6.9h.01M17 9.5h.01M6.7 14.6h.01"/></svg>
         </button>
         <label class="globe">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>
@@ -397,6 +497,74 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
       <button data-key="=" data-label="equals" class="orange">=</button>
     </div>
   </main>
+  <dialog id="studio" aria-labelledby="personalTitle">
+    <div class="studioHead">
+      <form method="dialog">
+        <h2 id="personalTitle" data-text="personal"></h2>
+        <button data-label="close" autofocus>×</button>
+      </form>
+      <div id="sections">
+        <button data-text="look" aria-controls="looks" aria-pressed="true"></button>
+        <button data-text="sounds" aria-controls="soundSettings" aria-pressed="false"></button>
+        <button data-text="backup" aria-controls="backups" aria-pressed="false"></button>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="storageWarning" hidden data-text="temporary"></div>
+    </div>
+    <section id="looks">
+      <div class="composition">
+        <div id="crop" dir="ltr">
+          <div class="paper"></div>
+          <button id="emptyPhoto" data-label="choosePhoto">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="4" y="8" width="36" height="31" rx="5"/>
+              <circle cx="15" cy="18" r="3"/>
+              <path d="m5 33 9-8 6 5 9-10 11 12"/>
+              <circle cx="37" cy="36" r="9" fill="#fffef9"/><path d="M33 36h8m-4-4v8"/>
+            </svg>
+          </button>
+          <div class="samples"><span>7</span><span>8</span><span>9</span><span>×</span></div>
+        </div>
+        <div class="photoControls">
+          <button id="choosePhoto" data-text="choosePhoto" class="primary"></button>
+          <input hidden type="file" accept="image/*" id="photoFile">
+          <button id="removePhoto" data-text="removePhoto"></button>
+          <label class="slider"><span data-text="zoom"></span> <b id="zoomValue" dir="ltr"></b><input type="range" id="zoom" min="100" max="300" dir="ltr"></label>
+          <label class="slider"><span data-text="brightness"></span> <b id="brightnessValue" dir="ltr"></b><input type="range" id="brightness" min="25" max="175" dir="ltr"></label>
+        </div>
+      </div>
+      <p id="dragTip" data-text="dragTip"></p>
+      <label class="slider"><span data-text="transparency"></span> <b id="transparencyValue" dir="ltr"></b><input type="range" id="transparency" min="0" max="100" dir="ltr"></label>
+      <div class="pair">
+        <label class="ink"><span data-text="ink"></span><input type="color" id="ink"></label>
+        <button id="autoInk" data-text="autoInk"></button>
+      </div>
+    </section>
+    <section id="soundSettings" hidden>
+      <p data-text="soundTip"></p>
+      <div id="picker" dir="ltr"></div>
+      <div class="pair">
+        <strong id="keyName" dir="ltr"></strong>
+        <button id="listen" data-text="listen"></button><button id="removeSound" data-text="removeSound"></button>
+      </div>
+      <div class="pair">
+        <button id="record" data-text="record" class="primary"></button><button id="importSound" data-text="importSound"></button>
+        <input type="file" id="audioFile" hidden accept="audio/*">
+      </div>
+      <div class="pair">
+        <label class="mute"><input type="checkbox" id="mute"><span data-text="mute"></span></label>
+        <label class="slider"><span data-text="volume"></span> <b id="volumeValue" dir="ltr"></b><input type="range" id="volume" min="0" max="100" dir="ltr"></label>
+      </div>
+    </section>
+    <section id="backups" hidden>
+      <p data-text="privateMedia"></p>
+      <p><strong data-text="sensitive"></strong></p>
+      <button id="exportSettings" data-text="exportSettings" class="primary"></button>
+      <button id="importSettings" data-text="importSettings"></button>
+      <input type="file" id="settingsFile" hidden accept=".json,application/json">
+      <button id="resetSettings" data-text="resetSettings" class="danger"></button>
+    </section>
+  </dialog>
   <dialog id="history" aria-labelledby="heading">
     <form method="dialog">
       <h2 id="heading" data-text="history">History</h2>
@@ -414,6 +582,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     <p data-text="usage"></p>
     <p dir="ltr" class="examples">200 + 10% = 220　·　200 × 10% = 20</p>
     <p data-text="reuse"></p>
+    <h3 data-text="personal"></h3>
+    <p data-text="personalHelp"></p>
+    <p><strong data-text="privateMedia"></strong></p>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -441,13 +612,46 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v011';
+const RELEASE = 'v012';
 </script>
 <script>
 'use strict';
 
 const messages = {
   "en": {
+    "noAudio": "This browser does not support key sounds.",
+    "personal": "Personalize",
+    "look": "Appearance",
+    "sounds": "Sounds",
+    "backup": "Backup",
+    "choosePhoto": "Choose photo",
+    "removePhoto": "Remove photo",
+    "zoom": "Zoom",
+    "brightness": "Brightness",
+    "dragTip": "Drag the photo to frame it.",
+    "transparency": "Key transparency",
+    "ink": "Text color",
+    "autoInk": "Default colors",
+    "soundTip": "Choose a key to record or import the first 5 seconds. A dot marks a key with sound.",
+    "listen": "Play",
+    "removeSound": "Remove",
+    "record": "Record",
+    "stop": "Stop",
+    "importSound": "Import audio",
+    "mute": "Mute all",
+    "volume": "Volume",
+    "exportSettings": "Export settings",
+    "importSettings": "Import settings",
+    "resetSettings": "Reset to defaults",
+    "privateMedia": "Photos and sounds stay in this browser. Back up before clearing site data.",
+    "sensitive": "Backups include your photo and sounds. Share with care.",
+    "replace": "Replace or remove the current item?",
+    "replaceAll": "Replace all custom settings, including the photo and sounds?",
+    "applied": "Settings applied.",
+    "temporary": "Cannot save here. Export before leaving.",
+    "fileError": "Cannot read this file. Try a smaller file or another format.",
+    "audioError": "Check microphone access and audio permissions, or import audio instead.",
+    "personalHelp": "Tap the palette to set a photo and key transparency. Under Sounds, select a key to record or import audio.",
     "browserUpdates": "Your browser checks for updates when you open this page.",
     "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
     "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
@@ -485,6 +689,39 @@ const messages = {
     "reuse": "Tap a result in History to reuse it. Only the last 30 calculations are kept, until you reload or close this page."
   },
   "zh-TW": {
+    "noAudio": "這個瀏覽器不支援按鍵音效。",
+    "personal": "個人化",
+    "look": "外觀",
+    "sounds": "音效",
+    "backup": "備份",
+    "choosePhoto": "選擇照片",
+    "removePhoto": "移除照片",
+    "zoom": "縮放",
+    "brightness": "亮度",
+    "dragTip": "拖曳照片調整取景。",
+    "transparency": "按鍵透明度",
+    "ink": "文字顏色",
+    "autoInk": "預設配色",
+    "soundTip": "點選按鍵後錄音或匯入音效，最多取前 5 秒。有圓點的按鍵已設定音效。",
+    "listen": "試聽",
+    "removeSound": "清除",
+    "record": "錄音",
+    "stop": "停止",
+    "importSound": "匯入音效",
+    "mute": "全部靜音",
+    "volume": "音量",
+    "exportSettings": "匯出設定",
+    "importSettings": "匯入設定",
+    "resetSettings": "恢復預設值",
+    "privateMedia": "照片和聲音只存在這個瀏覽器。清除網站資料前請先備份。",
+    "sensitive": "備份檔包含照片與音效，分享前請確認內容。",
+    "replace": "要取代或移除目前的項目嗎？",
+    "replaceAll": "要覆蓋所有個人化設定嗎？原本的照片與音效也會被取代。",
+    "applied": "已套用設定。",
+    "temporary": "無法儲存，離開前請先匯出設定。",
+    "fileError": "無法讀取，請換較小的檔案或其他格式。",
+    "audioError": "請確認麥克風和音訊權限，或改用匯入音效。",
+    "personalHelp": "點調色盤，選擇背景照片、調整按鍵透明度。在「音效」點選任一按鍵，就能為它錄音或匯入聲音。",
     "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
     "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
     "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
@@ -522,6 +759,39 @@ const messages = {
     "reuse": "點選計算紀錄中的結果就能接著算。只保留最近 30 筆，重新載入或關閉網頁就會清除。"
   },
   "zh-CN": {
+    "noAudio": "此浏览器不支持按键音效。",
+    "personal": "个性化",
+    "look": "外观",
+    "sounds": "音效",
+    "backup": "备份",
+    "choosePhoto": "选择照片",
+    "removePhoto": "移除照片",
+    "zoom": "缩放",
+    "brightness": "亮度",
+    "dragTip": "拖动照片调整取景。",
+    "transparency": "按键透明度",
+    "ink": "文字颜色",
+    "autoInk": "默认配色",
+    "soundTip": "选一个按键录音或导入音效，最多取前 5 秒。带圆点的按键已有音效。",
+    "listen": "试听",
+    "removeSound": "清除",
+    "record": "录音",
+    "stop": "停止",
+    "importSound": "导入音效",
+    "mute": "全部静音",
+    "volume": "音量",
+    "exportSettings": "导出设置",
+    "importSettings": "导入设置",
+    "resetSettings": "恢复默认值",
+    "privateMedia": "照片和声音仅保存在此浏览器。清除网站数据前请备份。",
+    "sensitive": "备份含照片和音效，分享前请确认内容。",
+    "replace": "替换或移除当前项目吗？",
+    "replaceAll": "覆盖所有个性化设置，包括照片和音效吗？",
+    "applied": "已应用设置。",
+    "temporary": "无法保存，退出前请导出设置。",
+    "fileError": "无法读取，请换较小的文件或其他格式。",
+    "audioError": "请检查麦克风和音频权限，或导入音效。",
+    "personalHelp": "点调色板选择背景照片、调整按键透明度。在“音效”中选择一个按键即可录音或导入声音。",
     "browserUpdates": "浏览器每次打开时自动检查并更新。",
     "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
     "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
@@ -559,6 +829,39 @@ const messages = {
     "reuse": "点击计算记录中的结果即可继续计算。只保留最近 30 条记录，刷新或关闭网页后清除。"
   },
   "ja": {
+    "noAudio": "このブラウザはキー音に対応していません。",
+    "personal": "カスタマイズ",
+    "look": "外観",
+    "sounds": "キー音",
+    "backup": "バックアップ",
+    "choosePhoto": "写真を選ぶ",
+    "removePhoto": "写真を削除",
+    "zoom": "拡大",
+    "brightness": "明るさ",
+    "dragTip": "写真をドラッグして位置を調整します。",
+    "transparency": "キーの透明度",
+    "ink": "文字色",
+    "autoInk": "標準の配色",
+    "soundTip": "キーを選んで録音または読み込みます。先頭の5秒まで使えます。点は設定済みの印です。",
+    "listen": "試聴",
+    "removeSound": "削除",
+    "record": "録音",
+    "stop": "停止",
+    "importSound": "音声を読み込む",
+    "mute": "全消音",
+    "volume": "音量",
+    "exportSettings": "設定を書き出す",
+    "importSettings": "設定を読み込む",
+    "resetSettings": "初期設定に戻す",
+    "privateMedia": "写真と音はこのブラウザだけに保存されます。サイトデータを消す前にバックアップしてください。",
+    "sensitive": "バックアップには写真と音声が含まれます。共有にご注意ください。",
+    "replace": "現在の項目を変更または削除しますか？",
+    "replaceAll": "写真と音声を含むすべてのカスタマイズを上書きしますか？",
+    "applied": "設定を適用しました。",
+    "temporary": "保存できません。閉じる前に書き出してください。",
+    "fileError": "読み込めません。小さいファイルか別の形式を試してください。",
+    "audioError": "マイクと音声の権限を確認するか、音声を読み込んでください。",
+    "personalHelp": "パレットで背景写真とキーの透明度を設定します。「キー音」でキーを選び、録音や音声の読み込みができます。",
     "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
     "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
     "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
@@ -596,6 +899,39 @@ const messages = {
     "reuse": "履歴の結果をタップすると再利用できます。直近30件はページを再読み込みするか閉じるまで残ります。"
   },
   "ko": {
+    "noAudio": "이 브라우저는 키 소리를 지원하지 않습니다.",
+    "personal": "맞춤 설정",
+    "look": "화면",
+    "sounds": "키 소리",
+    "backup": "백업",
+    "choosePhoto": "사진 선택",
+    "removePhoto": "사진 삭제",
+    "zoom": "확대",
+    "brightness": "밝기",
+    "dragTip": "사진을 끌어 위치를 맞추세요.",
+    "transparency": "키 투명도",
+    "ink": "글자색",
+    "autoInk": "기본 색상",
+    "soundTip": "키를 선택하고 녹음하거나 소리를 가져오세요. 처음 5초까지 사용하며 설정된 키에는 점이 표시됩니다.",
+    "listen": "듣기",
+    "removeSound": "삭제",
+    "record": "녹음",
+    "stop": "정지",
+    "importSound": "소리 가져오기",
+    "mute": "모두 음소거",
+    "volume": "음량",
+    "exportSettings": "설정 내보내기",
+    "importSettings": "설정 가져오기",
+    "resetSettings": "기본값 복원",
+    "privateMedia": "사진과 소리는 이 브라우저에만 저장됩니다. 사이트 데이터 삭제 전에 백업하세요.",
+    "sensitive": "백업에는 사진과 소리가 포함됩니다. 공유에 주의하세요.",
+    "replace": "현재 항목을 바꾸거나 삭제할까요?",
+    "replaceAll": "사진과 소리를 포함한 모든 맞춤 설정을 덮어쓸까요?",
+    "applied": "설정을 적용했습니다.",
+    "temporary": "저장할 수 없습니다. 닫기 전에 내보내세요.",
+    "fileError": "읽을 수 없습니다. 더 작은 파일이나 다른 형식을 사용하세요.",
+    "audioError": "마이크와 오디오 권한을 확인하거나 소리를 가져오세요.",
+    "personalHelp": "팔레트에서 배경 사진과 키 투명도를 설정하세요. 키 소리에서 키를 고른 후 녹음하거나 소리를 가져올 수 있습니다.",
     "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
     "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
     "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
@@ -633,6 +969,39 @@ const messages = {
     "reuse": "기록에서 결과를 누르면 다시 사용할 수 있습니다. 최근 30개가 저장되며 페이지를 새로 고치거나 닫으면 사라집니다."
   },
   "es": {
+    "noAudio": "Este navegador no admite sonidos de teclas.",
+    "personal": "Personalizar",
+    "look": "Aspecto",
+    "sounds": "Sonidos",
+    "backup": "Copia",
+    "choosePhoto": "Elegir foto",
+    "removePhoto": "Quitar foto",
+    "zoom": "Zoom",
+    "brightness": "Brillo",
+    "dragTip": "Arrastra la foto para encuadrarla.",
+    "transparency": "Transparencia de las teclas",
+    "ink": "Color del texto",
+    "autoInk": "Colores iniciales",
+    "soundTip": "Elige una tecla para grabar o importar hasta los primeros 5 s. Un punto indica que tiene sonido.",
+    "listen": "Escuchar",
+    "removeSound": "Quitar",
+    "record": "Grabar",
+    "stop": "Parar",
+    "importSound": "Importar audio",
+    "mute": "Silenciar todo",
+    "volume": "Volumen",
+    "exportSettings": "Exportar ajustes",
+    "importSettings": "Importar ajustes",
+    "resetSettings": "Restablecer ajustes",
+    "privateMedia": "Las fotos y los sonidos se guardan solo en este navegador. Haz una copia antes de borrar los datos del sitio.",
+    "sensitive": "La copia incluye tu foto y tus sonidos. Ten cuidado al compartirla.",
+    "replace": "¿Sustituir o quitar el elemento actual?",
+    "replaceAll": "¿Reemplazar todos los ajustes, incluida la foto y los sonidos?",
+    "applied": "Ajustes aplicados.",
+    "temporary": "No se puede guardar. Exporta antes de salir.",
+    "fileError": "No se puede leer. Prueba otro formato o un archivo más pequeño.",
+    "audioError": "Revisa los permisos de audio y micrófono o importa un sonido.",
+    "personalHelp": "Toca la paleta para elegir una foto y ajustar la transparencia. En Sonidos, elige una tecla para grabar o importar audio.",
     "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
     "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
     "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
@@ -670,6 +1039,39 @@ const messages = {
     "reuse": "Toca un resultado del historial para usarlo. Se conservan los últimos 30 cálculos hasta que recargues o cierres la página."
   },
   "pt": {
+    "noAudio": "Este navegador não aceita sons de teclas.",
+    "personal": "Personalizar",
+    "look": "Aparência",
+    "sounds": "Sons",
+    "backup": "Backup",
+    "choosePhoto": "Escolher foto",
+    "removePhoto": "Remover foto",
+    "zoom": "Zoom",
+    "brightness": "Brilho",
+    "dragTip": "Arraste a foto para enquadrar.",
+    "transparency": "Transparência das teclas",
+    "ink": "Cor do texto",
+    "autoInk": "Cores padrão",
+    "soundTip": "Escolha uma tecla para gravar ou importar os primeiros 5 s. Um ponto indica uma tecla com som.",
+    "listen": "Ouvir",
+    "removeSound": "Remover",
+    "record": "Gravar",
+    "stop": "Parar",
+    "importSound": "Importar áudio",
+    "mute": "Silenciar tudo",
+    "volume": "Volume",
+    "exportSettings": "Exportar ajustes",
+    "importSettings": "Importar ajustes",
+    "resetSettings": "Restaurar padrões",
+    "privateMedia": "Fotos e sons ficam apenas neste navegador. Faça um backup antes de apagar os dados do site.",
+    "sensitive": "O backup inclui sua foto e seus sons. Cuidado ao compartilhar.",
+    "replace": "Substituir ou remover o item atual?",
+    "replaceAll": "Substituir todos os ajustes, incluindo a foto e os sons?",
+    "applied": "Ajustes aplicados.",
+    "temporary": "Não foi possível salvar. Exporte antes de sair.",
+    "fileError": "Falha na leitura. Tente um arquivo menor ou outro formato.",
+    "audioError": "Confira as permissões de microfone e áudio ou importe um som.",
+    "personalHelp": "Toque na paleta para escolher uma foto e ajustar a transparência. Em Sons, escolha uma tecla para gravar ou importar áudio.",
     "browserUpdates": "O navegador procura atualizações ao abrir a página.",
     "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
     "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
@@ -707,6 +1109,39 @@ const messages = {
     "reuse": "Toque em um resultado no histórico para usá-lo. Os últimos 30 cálculos ficam disponíveis até recarregar ou fechar a página."
   },
   "fr": {
+    "noAudio": "Ce navigateur ne prend pas en charge les sons des touches.",
+    "personal": "Personnaliser",
+    "look": "Aspect",
+    "sounds": "Sons",
+    "backup": "Sauvegarde",
+    "choosePhoto": "Choisir une photo",
+    "removePhoto": "Retirer la photo",
+    "zoom": "Zoom",
+    "brightness": "Luminosité",
+    "dragTip": "Faites glisser la photo pour la cadrer.",
+    "transparency": "Transparence des touches",
+    "ink": "Couleur du texte",
+    "autoInk": "Couleurs initiales",
+    "soundTip": "Choisissez une touche pour enregistrer ou importer les 5 premières secondes. Un point signale un son.",
+    "listen": "Écouter",
+    "removeSound": "Retirer",
+    "record": "Enregistrer",
+    "stop": "Arrêter",
+    "importSound": "Importer un son",
+    "mute": "Tout couper",
+    "volume": "Volume",
+    "exportSettings": "Exporter les réglages",
+    "importSettings": "Importer les réglages",
+    "resetSettings": "Réinitialiser",
+    "privateMedia": "Les photos et les sons restent dans ce navigateur. Sauvegardez-les avant d’effacer les données du site.",
+    "sensitive": "La sauvegarde contient votre photo et vos sons. Partagez-la avec prudence.",
+    "replace": "Remplacer ou retirer cet élément ?",
+    "replaceAll": "Remplacer tous les réglages, y compris la photo et les sons ?",
+    "applied": "Réglages appliqués.",
+    "temporary": "Sauvegarde impossible. Exportez avant de partir.",
+    "fileError": "Lecture impossible. Essayez un fichier plus petit ou un autre format.",
+    "audioError": "Vérifiez les autorisations du micro et du son ou importez un son.",
+    "personalHelp": "Touchez la palette pour choisir une photo et régler la transparence. Dans Sons, choisissez une touche pour enregistrer ou importer un son.",
     "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
     "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
     "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
@@ -744,6 +1179,39 @@ const messages = {
     "reuse": "Touchez un résultat de l’historique pour le réutiliser. Les 30 derniers calculs sont conservés jusqu’à la fermeture ou au rechargement de la page."
   },
   "de": {
+    "noAudio": "Dieser Browser unterstützt keine Tastentöne.",
+    "personal": "Anpassen",
+    "look": "Design",
+    "sounds": "Töne",
+    "backup": "Sicherung",
+    "choosePhoto": "Foto wählen",
+    "removePhoto": "Foto entfernen",
+    "zoom": "Zoom",
+    "brightness": "Helligkeit",
+    "dragTip": "Foto zum Ausrichten ziehen.",
+    "transparency": "Tastentransparenz",
+    "ink": "Textfarbe",
+    "autoInk": "Standardfarben",
+    "soundTip": "Taste wählen und bis zu 5 Sekunden aufnehmen oder importieren. Ein Punkt zeigt einen zugewiesenen Ton an.",
+    "listen": "Anhören",
+    "removeSound": "Entfernen",
+    "record": "Aufnehmen",
+    "stop": "Stopp",
+    "importSound": "Ton importieren",
+    "mute": "Stummschalten",
+    "volume": "Lautstärke",
+    "exportSettings": "Einstellungen exportieren",
+    "importSettings": "Einstellungen importieren",
+    "resetSettings": "Zurücksetzen",
+    "privateMedia": "Foto und Töne bleiben in diesem Browser. Vor dem Löschen der Websitedaten sichern.",
+    "sensitive": "Die Sicherung enthält dein Foto und deine Töne. Vorsicht beim Teilen.",
+    "replace": "Aktuellen Eintrag ersetzen oder entfernen?",
+    "replaceAll": "Alle Einstellungen einschließlich Foto und Tönen überschreiben?",
+    "applied": "Einstellungen übernommen.",
+    "temporary": "Speichern nicht möglich. Vor dem Verlassen exportieren.",
+    "fileError": "Datei nicht lesbar. Kleinere Datei oder anderes Format wählen.",
+    "audioError": "Mikrofon- und Audiorechte prüfen oder Ton importieren.",
+    "personalHelp": "Über die Palette kannst du Foto und Tastentransparenz anpassen. Wähle unter „Töne“ eine Taste, um einen Ton aufzunehmen oder zu importieren.",
     "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
     "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
     "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
@@ -781,6 +1249,39 @@ const messages = {
     "reuse": "Ein Ergebnis im Verlauf antippen, um es zu übernehmen. Die letzten 30 Berechnungen bleiben bis zum Neuladen oder Schließen der Seite erhalten."
   },
   "it": {
+    "noAudio": "Questo browser non supporta i suoni dei tasti.",
+    "personal": "Personalizza",
+    "look": "Aspetto",
+    "sounds": "Suoni",
+    "backup": "Backup",
+    "choosePhoto": "Scegli foto",
+    "removePhoto": "Rimuovi foto",
+    "zoom": "Zoom",
+    "brightness": "Luminosità",
+    "dragTip": "Trascina la foto per inquadrarla.",
+    "transparency": "Trasparenza dei tasti",
+    "ink": "Colore testo",
+    "autoInk": "Colori iniziali",
+    "soundTip": "Scegli un tasto per registrare o importare i primi 5 secondi. Un punto indica un suono assegnato.",
+    "listen": "Ascolta",
+    "removeSound": "Rimuovi",
+    "record": "Registra",
+    "stop": "Ferma",
+    "importSound": "Importa audio",
+    "mute": "Silenzia tutto",
+    "volume": "Volume",
+    "exportSettings": "Esporta impostazioni",
+    "importSettings": "Importa impostazioni",
+    "resetSettings": "Ripristina valori iniziali",
+    "privateMedia": "Foto e suoni restano in questo browser. Fai un backup prima di cancellare i dati del sito.",
+    "sensitive": "Il backup include foto e suoni. Condividilo con cautela.",
+    "replace": "Sostituire o rimuovere questo elemento?",
+    "replaceAll": "Sovrascrivere tutte le impostazioni, inclusi foto e suoni?",
+    "applied": "Impostazioni applicate.",
+    "temporary": "Salvataggio impossibile. Esporta prima di uscire.",
+    "fileError": "Lettura non riuscita. Prova un file più piccolo o un altro formato.",
+    "audioError": "Controlla le autorizzazioni audio e microfono o importa un suono.",
+    "personalHelp": "Tocca la tavolozza per scegliere una foto e regolare la trasparenza. In Suoni, scegli un tasto per registrare o importare audio.",
     "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
     "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
     "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
@@ -818,6 +1319,39 @@ const messages = {
     "reuse": "Tocca un risultato nella cronologia per riutilizzarlo. Gli ultimi 30 calcoli restano disponibili finché non ricarichi o chiudi la pagina."
   },
   "ru": {
+    "noAudio": "Браузер не поддерживает звуки клавиш.",
+    "personal": "Персонализация",
+    "look": "Вид",
+    "sounds": "Звуки",
+    "backup": "Копия",
+    "choosePhoto": "Выбрать фото",
+    "removePhoto": "Убрать фото",
+    "zoom": "Масштаб",
+    "brightness": "Яркость",
+    "dragTip": "Перетащите фото для выбора кадра.",
+    "transparency": "Прозрачность клавиш",
+    "ink": "Цвет текста",
+    "autoInk": "Исходные цвета",
+    "soundTip": "Выберите клавишу для записи или импорта звука. Используются первые 5 секунд. Точка означает, что звук назначен.",
+    "listen": "Слушать",
+    "removeSound": "Удалить",
+    "record": "Записать",
+    "stop": "Стоп",
+    "importSound": "Импорт звука",
+    "mute": "Без звука",
+    "volume": "Громкость",
+    "exportSettings": "Экспорт настроек",
+    "importSettings": "Импорт настроек",
+    "resetSettings": "Сбросить настройки",
+    "privateMedia": "Фото и звуки хранятся только в этом браузере. Сделайте копию перед очисткой данных сайта.",
+    "sensitive": "Копия содержит фото и звуки. Будьте осторожны при отправке.",
+    "replace": "Заменить или удалить этот элемент?",
+    "replaceAll": "Заменить все настройки, включая фото и звуки?",
+    "applied": "Настройки применены.",
+    "temporary": "Сохранение недоступно. Экспортируйте перед выходом.",
+    "fileError": "Ошибка чтения. Выберите файл меньшего размера или другой формат.",
+    "audioError": "Проверьте доступ к микрофону и звуку или импортируйте файл.",
+    "personalHelp": "Нажмите на палитру, чтобы выбрать фото и прозрачность клавиш. В разделе «Звуки» выберите клавишу для записи или импорта звука.",
     "browserUpdates": "При каждом открытии браузер проверяет обновления.",
     "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
     "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
@@ -855,6 +1389,39 @@ const messages = {
     "reuse": "Нажмите на результат в истории, чтобы использовать его снова. Последние 30 вычислений хранятся до перезагрузки или закрытия страницы."
   },
   "tr": {
+    "noAudio": "Bu tarayıcı tuş seslerini desteklemiyor.",
+    "personal": "Kişiselleştir",
+    "look": "Görünüm",
+    "sounds": "Sesler",
+    "backup": "Yedek",
+    "choosePhoto": "Fotoğraf seç",
+    "removePhoto": "Fotoğrafı kaldır",
+    "zoom": "Yakınlaştır",
+    "brightness": "Parlaklık",
+    "dragTip": "Kadraj için fotoğrafı sürükleyin.",
+    "transparency": "Tuş saydamlığı",
+    "ink": "Yazı rengi",
+    "autoInk": "Varsayılan renkler",
+    "soundTip": "Kayıt veya içe aktarma için bir tuş seçin. İlk 5 saniye kullanılır. Noktalı tuşlara ses atanmıştır.",
+    "listen": "Dinle",
+    "removeSound": "Kaldır",
+    "record": "Kaydet",
+    "stop": "Durdur",
+    "importSound": "Ses al",
+    "mute": "Tümünü sustur",
+    "volume": "Ses düzeyi",
+    "exportSettings": "Ayarları dışa aktar",
+    "importSettings": "Ayarları içe aktar",
+    "resetSettings": "Varsayılana dön",
+    "privateMedia": "Fotoğraf ve sesler yalnızca bu tarayıcıda saklanır. Site verilerini silmeden önce yedekleyin.",
+    "sensitive": "Yedek, fotoğraf ve seslerinizi içerir. Dikkatli paylaşın.",
+    "replace": "Mevcut öğe değiştirilsin veya kaldırılsın mı?",
+    "replaceAll": "Fotoğraf ve sesler dahil tüm ayarlar değiştirilsin mi?",
+    "applied": "Ayarlar uygulandı.",
+    "temporary": "Kaydedilemiyor. Çıkmadan önce dışa aktarın.",
+    "fileError": "Okunamadı. Daha küçük dosya veya başka biçim deneyin.",
+    "audioError": "Mikrofon ve ses izinlerini kontrol edin veya ses aktarın.",
+    "personalHelp": "Fotoğrafı ve tuş saydamlığını ayarlamak için palete dokunun. Sesler bölümünde bir tuş seçip ses kaydedin veya içe aktarın.",
     "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
     "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
     "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
@@ -892,6 +1459,39 @@ const messages = {
     "reuse": "Yeniden kullanmak için geçmişteki bir sonuca dokunun. Son 30 işlem sayfayı yenileyene veya kapatana kadar saklanır."
   },
   "ar": {
+    "noAudio": "هذا المتصفح لا يدعم أصوات الأزرار.",
+    "personal": "تخصيص",
+    "look": "المظهر",
+    "sounds": "الأصوات",
+    "backup": "نسخة احتياطية",
+    "choosePhoto": "اختيار صورة",
+    "removePhoto": "إزالة الصورة",
+    "zoom": "التكبير",
+    "brightness": "السطوع",
+    "dragTip": "اسحب الصورة لضبط الإطار.",
+    "transparency": "شفافية الأزرار",
+    "ink": "لون النص",
+    "autoInk": "الألوان الأصلية",
+    "soundTip": "اختر زرًا للتسجيل أو استيراد أول ٥ ثوانٍ. تشير النقطة إلى زر له صوت.",
+    "listen": "استماع",
+    "removeSound": "إزالة",
+    "record": "تسجيل",
+    "stop": "إيقاف",
+    "importSound": "استيراد صوت",
+    "mute": "كتم الكل",
+    "volume": "مستوى الصوت",
+    "exportSettings": "تصدير الإعدادات",
+    "importSettings": "استيراد الإعدادات",
+    "resetSettings": "استعادة الإعدادات الأصلية",
+    "privateMedia": "تبقى الصور والأصوات في هذا المتصفح فقط. احتفظ بنسخة قبل مسح بيانات الموقع.",
+    "sensitive": "تتضمن النسخة صورتك وأصواتك. توخّ الحذر عند المشاركة.",
+    "replace": "هل تريد استبدال العنصر الحالي أو إزالته؟",
+    "replaceAll": "هل تريد استبدال كل الإعدادات بما فيها الصورة والأصوات؟",
+    "applied": "تم تطبيق الإعدادات.",
+    "temporary": "تعذّر الحفظ. صدّر الإعدادات قبل الخروج.",
+    "fileError": "تعذّرت القراءة. جرّب ملفًا أصغر أو صيغة أخرى.",
+    "audioError": "تحقق من أذونات الميكروفون والصوت أو استورد صوتًا.",
+    "personalHelp": "اضغط على لوحة الألوان لاختيار صورة وضبط شفافية الأزرار. في الأصوات اختر زرًا لتسجيل صوت أو استيراده.",
     "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
     "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
     "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
@@ -929,6 +1529,39 @@ const messages = {
     "reuse": "اضغط على نتيجة في السجل لاستخدامها مجددًا. تُحفظ آخر 30 عملية حتى تعيد تحميل الصفحة أو تغلقها."
   },
   "hi": {
+    "noAudio": "यह ब्राउज़र बटन की ध्वनि का समर्थन नहीं करता।",
+    "personal": "मनपसंद सेटिंग",
+    "look": "रूप",
+    "sounds": "ध्वनि",
+    "backup": "बैकअप",
+    "choosePhoto": "फ़ोटो चुनें",
+    "removePhoto": "फ़ोटो हटाएँ",
+    "zoom": "ज़ूम",
+    "brightness": "चमक",
+    "dragTip": "फ़ोटो खींचकर जगह तय करें।",
+    "transparency": "बटन की पारदर्शिता",
+    "ink": "टेक्स्ट का रंग",
+    "autoInk": "मूल रंग",
+    "soundTip": "रिकॉर्ड या आयात करने के लिए बटन चुनें। पहले 5 सेकंड इस्तेमाल होंगे। बिंदु वाला बटन ध्वनि बजाता है।",
+    "listen": "सुनें",
+    "removeSound": "हटाएँ",
+    "record": "रिकॉर्ड करें",
+    "stop": "रोकें",
+    "importSound": "ध्वनि आयात करें",
+    "mute": "सब म्यूट करें",
+    "volume": "वॉल्यूम",
+    "exportSettings": "सेटिंग निर्यात करें",
+    "importSettings": "सेटिंग आयात करें",
+    "resetSettings": "मूल सेटिंग बहाल करें",
+    "privateMedia": "फ़ोटो और ध्वनियाँ केवल इसी ब्राउज़र में रहती हैं। साइट डेटा मिटाने से पहले बैकअप लें।",
+    "sensitive": "बैकअप में आपकी फ़ोटो और ध्वनियाँ हैं। सावधानी से साझा करें।",
+    "replace": "मौजूदा आइटम बदलें या हटाएँ?",
+    "replaceAll": "फ़ोटो और ध्वनियों समेत सभी सेटिंग बदलें?",
+    "applied": "सेटिंग लागू हुईं।",
+    "temporary": "सहेज नहीं सके। निकलने से पहले निर्यात करें।",
+    "fileError": "फ़ाइल पढ़ नहीं सके। छोटी फ़ाइल या दूसरा फ़ॉर्मैट आज़माएँ।",
+    "audioError": "माइक्रोफ़ोन और ऑडियो की अनुमतियाँ जाँचें या ध्वनि आयात करें।",
+    "personalHelp": "फ़ोटो और बटन की पारदर्शिता के लिए पैलेट दबाएँ। ध्वनि में बटन चुनकर रिकॉर्ड या आयात करें।",
     "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
     "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
     "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
@@ -966,6 +1599,39 @@ const messages = {
     "reuse": "इतिहास में किसी परिणाम को फिर इस्तेमाल करने के लिए उस पर टैप करें। पेज दोबारा लोड करने या बंद करने तक पिछली 30 गणनाएँ रहती हैं।"
   },
   "bn": {
+    "noAudio": "এই ব্রাউজারে বোতামের শব্দ চলে না।",
+    "personal": "নিজের মতো সাজান",
+    "look": "চেহারা",
+    "sounds": "শব্দ",
+    "backup": "ব্যাকআপ",
+    "choosePhoto": "ছবি বাছুন",
+    "removePhoto": "ছবি সরান",
+    "zoom": "জুম",
+    "brightness": "উজ্জ্বলতা",
+    "dragTip": "ছবি টেনে অবস্থান ঠিক করুন।",
+    "transparency": "বোতামের স্বচ্ছতা",
+    "ink": "লেখার রং",
+    "autoInk": "মূল রং",
+    "soundTip": "রেকর্ড বা আমদানির জন্য বোতাম বাছুন। প্রথম ৫ সেকেন্ড ব্যবহার হবে। বিন্দু থাকা বোতামে শব্দ আছে।",
+    "listen": "শুনুন",
+    "removeSound": "সরান",
+    "record": "রেকর্ড",
+    "stop": "থামুন",
+    "importSound": "শব্দ আমদানি",
+    "mute": "সব নীরব",
+    "volume": "ভলিউম",
+    "exportSettings": "সেটিংস রপ্তানি",
+    "importSettings": "সেটিংস আমদানি",
+    "resetSettings": "মূল সেটিংসে ফিরুন",
+    "privateMedia": "ছবি ও শব্দ শুধু এই ব্রাউজারে থাকে। সাইটের ডেটা মোছার আগে ব্যাকআপ নিন।",
+    "sensitive": "ব্যাকআপে আপনার ছবি ও শব্দ থাকে। সতর্কভাবে শেয়ার করুন।",
+    "replace": "বর্তমান আইটেম বদলাবেন বা সরাবেন?",
+    "replaceAll": "ছবি ও শব্দসহ সব সেটিংস বদলাবেন?",
+    "applied": "সেটিংস প্রয়োগ হয়েছে।",
+    "temporary": "সংরক্ষণ করা যায়নি। বের হওয়ার আগে রপ্তানি করুন।",
+    "fileError": "পড়া যায়নি। ছোট ফাইল বা অন্য ফরম্যাট চেষ্টা করুন।",
+    "audioError": "মাইক্রোফোন ও অডিওর অনুমতি দেখুন বা শব্দ আমদানি করুন।",
+    "personalHelp": "প্যালেটে চাপ দিয়ে ছবি ও বোতামের স্বচ্ছতা ঠিক করুন। শব্দ বিভাগে বোতাম বেছে রেকর্ড বা আমদানি করুন।",
     "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
     "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
     "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
@@ -1003,6 +1669,39 @@ const messages = {
     "reuse": "আবার ব্যবহার করতে ইতিহাসের কোনো ফলে ট্যাপ করুন। পেজ রিলোড বা বন্ধ করা পর্যন্ত শেষ ৩০টি হিসাব থাকে।"
   },
   "id": {
+    "noAudio": "Peramban ini tidak mendukung suara tombol.",
+    "personal": "Personalisasi",
+    "look": "Tampilan",
+    "sounds": "Suara",
+    "backup": "Cadangan",
+    "choosePhoto": "Pilih foto",
+    "removePhoto": "Hapus foto",
+    "zoom": "Zoom",
+    "brightness": "Kecerahan",
+    "dragTip": "Seret foto untuk mengatur posisi.",
+    "transparency": "Transparansi tombol",
+    "ink": "Warna teks",
+    "autoInk": "Warna awal",
+    "soundTip": "Pilih tombol untuk merekam atau mengimpor 5 detik pertama. Titik menandai tombol bersuara.",
+    "listen": "Dengar",
+    "removeSound": "Hapus",
+    "record": "Rekam",
+    "stop": "Berhenti",
+    "importSound": "Impor suara",
+    "mute": "Bisukan semua",
+    "volume": "Volume",
+    "exportSettings": "Ekspor pengaturan",
+    "importSettings": "Impor pengaturan",
+    "resetSettings": "Pulihkan bawaan",
+    "privateMedia": "Foto dan suara hanya disimpan di peramban ini. Cadangkan sebelum menghapus data situs.",
+    "sensitive": "Cadangan berisi foto dan suara Anda. Berhati-hatilah saat berbagi.",
+    "replace": "Ganti atau hapus item ini?",
+    "replaceAll": "Timpa semua pengaturan termasuk foto dan suara?",
+    "applied": "Pengaturan diterapkan.",
+    "temporary": "Tidak dapat menyimpan. Ekspor sebelum keluar.",
+    "fileError": "Tidak dapat dibaca. Coba berkas lebih kecil atau format lain.",
+    "audioError": "Periksa izin mikrofon dan audio atau impor suara.",
+    "personalHelp": "Ketuk palet untuk memilih foto dan mengatur transparansi. Di Suara, pilih tombol untuk merekam atau mengimpor audio.",
     "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
     "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
     "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
@@ -1040,6 +1739,39 @@ const messages = {
     "reuse": "Ketuk hasil di riwayat untuk menggunakannya lagi. Sebanyak 30 perhitungan terakhir disimpan hingga halaman dimuat ulang atau ditutup."
   },
   "vi": {
+    "noAudio": "Trình duyệt này không hỗ trợ âm thanh phím.",
+    "personal": "Cá nhân hóa",
+    "look": "Giao diện",
+    "sounds": "Âm thanh",
+    "backup": "Sao lưu",
+    "choosePhoto": "Chọn ảnh",
+    "removePhoto": "Xóa ảnh",
+    "zoom": "Thu phóng",
+    "brightness": "Độ sáng",
+    "dragTip": "Kéo ảnh để căn khung.",
+    "transparency": "Độ trong suốt của phím",
+    "ink": "Màu chữ",
+    "autoInk": "Màu mặc định",
+    "soundTip": "Chọn phím để ghi âm hoặc nhập 5 giây đầu. Dấu chấm cho biết phím có âm thanh.",
+    "listen": "Nghe thử",
+    "removeSound": "Xóa",
+    "record": "Ghi âm",
+    "stop": "Dừng",
+    "importSound": "Nhập âm thanh",
+    "mute": "Tắt mọi âm",
+    "volume": "Âm lượng",
+    "exportSettings": "Xuất cài đặt",
+    "importSettings": "Nhập cài đặt",
+    "resetSettings": "Đặt lại mặc định",
+    "privateMedia": "Ảnh và âm thanh chỉ lưu trong trình duyệt này. Hãy sao lưu trước khi xóa dữ liệu trang web.",
+    "sensitive": "Bản sao có ảnh và âm thanh của bạn. Hãy cân nhắc khi chia sẻ.",
+    "replace": "Thay thế hoặc xóa mục hiện tại?",
+    "replaceAll": "Ghi đè mọi cài đặt, kể cả ảnh và âm thanh?",
+    "applied": "Đã áp dụng cài đặt.",
+    "temporary": "Không thể lưu. Hãy xuất trước khi thoát.",
+    "fileError": "Không đọc được. Hãy thử tệp nhỏ hơn hoặc định dạng khác.",
+    "audioError": "Kiểm tra quyền micrô và âm thanh hoặc nhập âm thanh.",
+    "personalHelp": "Nhấn bảng màu để chọn ảnh và chỉnh độ trong suốt. Trong Âm thanh, chọn phím để ghi âm hoặc nhập âm thanh.",
     "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
     "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
     "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
@@ -1077,6 +1809,39 @@ const messages = {
     "reuse": "Chạm vào kết quả trong lịch sử để dùng lại. 30 phép tính gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang."
   },
   "th": {
+    "noAudio": "เบราว์เซอร์นี้ไม่รองรับเสียงปุ่ม",
+    "personal": "ปรับแต่ง",
+    "look": "รูปแบบ",
+    "sounds": "เสียง",
+    "backup": "สำรอง",
+    "choosePhoto": "เลือกรูป",
+    "removePhoto": "ลบรูป",
+    "zoom": "ซูม",
+    "brightness": "ความสว่าง",
+    "dragTip": "ลากรูปเพื่อจัดกรอบ",
+    "transparency": "ความโปร่งใสของปุ่ม",
+    "ink": "สีตัวอักษร",
+    "autoInk": "สีเริ่มต้น",
+    "soundTip": "เลือกปุ่มเพื่อบันทึกหรือนำเข้าเสียง ใช้ 5 วินาทีแรก จุดหมายถึงปุ่มที่ตั้งเสียงแล้ว",
+    "listen": "ฟัง",
+    "removeSound": "ลบ",
+    "record": "บันทึกเสียง",
+    "stop": "หยุด",
+    "importSound": "นำเข้าเสียง",
+    "mute": "ปิดเสียงทั้งหมด",
+    "volume": "ระดับเสียง",
+    "exportSettings": "ส่งออกการตั้งค่า",
+    "importSettings": "นำเข้าการตั้งค่า",
+    "resetSettings": "คืนค่าเริ่มต้น",
+    "privateMedia": "รูปและเสียงอยู่ในเบราว์เซอร์นี้เท่านั้น สำรองก่อนล้างข้อมูลเว็บไซต์",
+    "sensitive": "ไฟล์สำรองมีรูปและเสียงของคุณ โปรดระวังเมื่อแชร์",
+    "replace": "แทนที่หรือลบรายการนี้ไหม",
+    "replaceAll": "แทนที่การตั้งค่าทั้งหมดรวมถึงรูปและเสียงไหม",
+    "applied": "ใช้การตั้งค่าแล้ว",
+    "temporary": "บันทึกไม่ได้ โปรดส่งออกก่อนออก",
+    "fileError": "อ่านไม่ได้ ลองไฟล์ที่เล็กลงหรือรูปแบบอื่น",
+    "audioError": "ตรวจสอบสิทธิ์ไมโครโฟนและเสียง หรือนำเข้าเสียง",
+    "personalHelp": "แตะจานสีเพื่อเลือกรูปและปรับความโปร่งใสของปุ่ม ในหน้าเสียง เลือกปุ่มเพื่อบันทึกหรือนำเข้าเสียง",
     "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
     "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
     "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
@@ -1539,6 +2304,430 @@ if (typeof module !== 'undefined') module.exports = { Calculator, pretty };
 <script>
 'use strict';
 
+// Media never leaves the browser. A backup contains a JPEG and 22.05 kHz mono PCM.
+// Key names come from the calculator itself, independent of the current language.
+const personalization = (() => {
+  const $ = id => document.getElementById(id);
+  const main = document.querySelector('main');
+  const studio = $('studio');
+  const keys = [...$('keys').children];
+  const names = keys.map(button => button.dataset.key);
+  const sliders = ['zoom', 'brightness', 'transparency', 'volume'];
+  const defaults = () => ({
+    format: 'calculator-1', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
+    transparency: 0, ink: '', sounds: {}, mute: false, volume: 80
+  });
+  const sampleRate = 22050;
+  const seconds = 5;
+  const label = button => button.textContent.trim() || '⌫';
+  let settings = defaults(), image, db, t;
+  let key = '7', audio, gain, recording, busy = false;
+  const buffers = new Map();
+  const supportsAudio = !!((window.AudioContext || window.webkitAudioContext) && window.OfflineAudioContext);
+  const tell = field => { $('notice').textContent = t[field] || ''; };
+  const temporary = () => { $('storageWarning').hidden = false; };
+  const clamp = n => Math.min(1, Math.max(0, n));
+  const valid = condition => { if (!condition) throw Error('Invalid media or settings'); };
+
+  function openStore() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open('calculator.personal', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('settings');
+      request.onerror = request.onblocked = reject;
+      request.onsuccess = () => {
+        db = request.result;
+        const read = db.transaction('settings').objectStore('settings').get('current');
+        read.onsuccess = () => resolve(read.result);
+        read.onerror = reject;
+      };
+    });
+  }
+
+  function save() {
+    if (!db) return temporary();
+    try {
+      const tx = db.transaction('settings', 'readwrite');
+      tx.objectStore('settings').put(settings, 'current');
+      tx.onabort = temporary;
+      tx.oncomplete = () => { $('storageWarning').hidden = true; };
+    } catch { temporary(); }
+  }
+
+  // Apply the same cover crop to the preview and the full calculator case.
+  function layout() {
+    const crop = $('crop');
+    const aspect = main.clientWidth / main.clientHeight;
+    crop.style.aspectRatio = String(aspect);
+    crop.style.maxWidth = aspect * 290 + 'px';
+    if (!image) return;
+    for (const box of [main, crop]) {
+      const paper = box.querySelector('.paper');
+      const w = box.clientWidth, h = box.clientHeight;
+      const scale = Math.max(w / image.width, h / image.height) * settings.zoom / 100;
+      paper.style.backgroundSize = image.width * scale + 'px ' + image.height * scale + 'px';
+      paper.style.backgroundPosition = settings.x * 100 + '% ' + settings.y * 100 + '%';
+      paper.style.filter = 'brightness(' + settings.brightness + '%)';
+    }
+  }
+  new ResizeObserver(layout).observe(main);
+  new ResizeObserver(layout).observe($('crop'));
+
+  let drag;
+  $('crop').onpointerdown = event => {
+    if (!image || !event.isPrimary) return;
+    const box = $('crop');
+    box.setPointerCapture(event.pointerId);
+    const scale = Math.max(box.clientWidth / image.width, box.clientHeight / image.height) * settings.zoom / 100;
+    drag = { id:event.pointerId, x:event.clientX, y:event.clientY, left:settings.x, top:settings.y,
+      dx:image.width * scale - box.clientWidth, dy:image.height * scale - box.clientHeight };
+  };
+  $('crop').onpointermove = event => {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.dx > .1) settings.x = clamp(drag.left + (drag.x - event.clientX) / drag.dx);
+    if (drag.dy > .1) settings.y = clamp(drag.top + (drag.y - event.clientY) / drag.dy);
+    layout();
+  };
+  $('crop').onlostpointercapture = () => { drag = null; save(); };
+  $('crop').onkeydown = event => {
+    const step = { ArrowLeft:[1,0], ArrowRight:[-1,0], ArrowUp:[0,1], ArrowDown:[0,-1] }[event.key];
+    if (!step || !image) return;
+    event.preventDefault();
+    settings.x = clamp(settings.x + step[0] / 20);
+    settings.y = clamp(settings.y + step[1] / 20);
+    layout();
+    save();
+  };
+
+  function paint() {
+    main.classList.toggle('photo', !!image);
+    $('crop').classList.toggle('movable', !!image);
+    $('crop').tabIndex = image ? 0 : -1;
+    $('dragTip').hidden = !image;
+    $('emptyPhoto').hidden = !!image;
+    if (image) $('crop').setAttribute('aria-describedby','dragTip');
+    else $('crop').removeAttribute('aria-describedby');
+    for (const id of ['zoom','brightness','removePhoto']) $(id).disabled = !image;
+    for (const id of sliders) {
+      $(id).value = settings[id];
+      $(id + 'Value').textContent = settings[id] + '%';
+    }
+    $('ink').value = settings.ink || '#30342f';
+    $('autoInk').disabled = !settings.ink;
+    document.body.style.setProperty('--opacity', 1 - settings.transparency / 100);
+    document.body.style.setProperty('--ink', settings.ink);
+    for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
+      const color = getComputedStyle(button).color.match(/\d+/g).map(Number);
+      const dark = color[0]*.299 + color[1]*.587 + color[2]*.114 < 145;
+      button.style.setProperty('--outline', dark ? '#fff' : '#151916');
+      button.classList.toggle('outlined', !!settings.ink || settings.transparency > 0);
+    }
+    $('mute').checked = settings.mute;
+    if (gain) gain.gain.value = settings.mute ? 0 : settings.volume / 100;
+    layout();
+  }
+  function setPhoto(next) {
+    image = next;
+    for (const paper of document.querySelectorAll('.paper')) {
+      paper.style.backgroundImage = image ? 'url("' + settings.photo + '")' : '';
+    }
+    paint();
+  }
+
+  function syncKeys() {
+    const locked = !!recording || busy;
+    for (const [i, button] of [...$('picker').children].entries()) {
+      const assigned = !!settings.sounds[names[i]];
+      button.classList.toggle('assigned', assigned);
+      button.setAttribute('aria-pressed', names[i] === key);
+      button.setAttribute('aria-label', (keys[i].title || label(keys[i])) + (assigned ? ' · ' + t.sounds : ''));
+      button.disabled = locked;
+    }
+    $('keyName').textContent = label(keys[names.indexOf(key)]);
+    $('listen').disabled = !supportsAudio || locked || !settings.sounds[key] || settings.mute || !settings.volume;
+    $('removeSound').disabled = locked || !settings.sounds[key];
+    $('record').classList.toggle('live', !!recording);
+    $('record').textContent = recording ? t.stop : t.record;
+    $('record').disabled = !supportsAudio || busy;
+    for (const id of ['importSound','choosePhoto','importSettings','resetSettings']) $(id).disabled = locked;
+    if (!supportsAudio) $('importSound').disabled = true;
+    for (const button of $('sections').children) button.disabled = locked;
+  }
+
+  function update(change) {
+    Object.assign(settings, change);
+    paint();
+    syncKeys();
+    save();
+  }
+  for (const id of [...sliders,'ink']) {
+    $(id).oninput = () => {
+      if (id === 'ink' && !/^#[a-f0-9]{6}$/i.test($('ink').value)) return;
+      settings[id] = id === 'ink' ? $(id).value.toLowerCase() : Number($(id).value);
+      paint();
+      syncKeys();
+    };
+    $(id).onchange = () => { paint(); save(); };
+  }
+  if ($('ink').type !== 'color') {
+    $('ink').className = 'hex';
+    $('ink').maxLength = 7;
+  }
+  $('autoInk').onclick = () => update({ink:''});
+  $('mute').onchange = () => update({mute:$('mute').checked});
+  $('removePhoto').onclick = () => {
+    if (!confirm(t.removePhoto + '?')) return;
+    Object.assign(settings, { photo:'', zoom:100, brightness:100, x:.5, y:.5 });
+    setPhoto(null);
+    save();
+  };
+
+  async function loadImage(url) {
+    const pic = new Image();
+    pic.setAttribute('src', url);
+    await pic.decode();
+    valid(pic.width && pic.height);
+    return pic;
+  }
+  async function photoData(file) {
+    valid(file.size <= 32 * 1024 * 1024 && !/svg/i.test(file.type));
+    const url = URL.createObjectURL(file);
+    try {
+      const source = await loadImage(url);
+      const scale = Math.min(1, 2400 / Math.max(source.width, source.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(source.width * scale));
+      canvas.height = Math.max(1, Math.round(source.height * scale));
+      canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/jpeg', .88);
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  // Resume synchronously inside the user gesture. A new source per tap allows rapid repeats.
+  function context() {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      gain = audio.createGain();
+      gain.gain.value = settings.mute ? 0 : settings.volume / 100;
+      gain.connect(audio.destination);
+    }
+    if (audio.state !== 'running') audio.resume().catch(() => tell('audioError'));
+    return audio;
+  }
+  function fromPCM(data) {
+    valid(typeof data === 'string' && data.length <= sampleRate * seconds * 3);
+    const raw = atob(data);
+    valid(raw.length > 0 && raw.length % 2 === 0 && raw.length <= 2 * sampleRate * seconds);
+    const samples = new Float32Array(raw.length / 2);
+    for (let i=0; i<samples.length; i++) {
+      const word = raw.charCodeAt(i*2) | raw.charCodeAt(i*2+1) << 8;
+      samples[i] = (word << 16 >> 16) / 32768;
+    }
+    return samples;
+  }
+  function play(name) {
+    if (!supportsAudio || !settings.sounds[name] || settings.mute || !settings.volume || recording) return;
+    try {
+      const ctx = context();
+      if (!buffers.has(name)) {
+        const samples = fromPCM(settings.sounds[name]);
+        const buffer = ctx.createBuffer(1, samples.length, sampleRate);
+        buffer.copyToChannel(samples, 0);
+        buffers.set(name, buffer);
+      }
+      const source = ctx.createBufferSource();
+      source.buffer = buffers.get(name);
+      source.connect(gain);
+      source.start();
+    } catch { tell('audioError'); }
+  }
+  async function soundData(file) {
+    valid(file.size > 0 && file.size <= 10 * 1024 * 1024);
+    const decoded = await context().decodeAudioData(await file.arrayBuffer());
+    const count = Math.floor(Math.min(decoded.duration, seconds) * sampleRate);
+    valid(count > 0);
+    const render = new OfflineAudioContext(1, count, sampleRate);
+    const source = render.createBufferSource();
+    source.buffer = decoded;
+    source.connect(render.destination);
+    source.start();
+    const samples = (await render.startRendering()).getChannelData(0);
+    let raw = '';
+    for (const n of samples) {
+      const value = Math.round(Math.min(1, Math.max(-1,n)) * 32767);
+      raw += String.fromCharCode(value & 255, (value >> 8) & 255);
+    }
+    return btoa(raw);
+  }
+
+  async function processFile(task) {
+    if (busy) return;
+    busy = true;
+    tell();
+    syncKeys();
+    try { await task(); }
+    catch { tell('fileError'); }
+    finally { busy = false; syncKeys(); }
+  }
+  function choose(button, input, handle) {
+    $(button).onclick = () => $(input).click();
+    $(input).onchange = () => {
+      const file = $(input).files[0];
+      $(input).value = '';
+      if (file) processFile(() => handle(file));
+    };
+  }
+  $('emptyPhoto').onclick = () => $('choosePhoto').click();
+  choose('choosePhoto','photoFile',async file => {
+    const photo = await photoData(file);
+    const next = await loadImage(photo);
+    if (image && !confirm(t.replace)) return;
+    Object.assign(settings, {photo, zoom:100, brightness:100, x:.5, y:.5});
+    setPhoto(next);
+    save();
+  });
+  function assignSound(name, data) {
+    if (data && settings.sounds[name] && !confirm(t.replace)) return;
+    if (data) settings.sounds[name] = data;
+    else delete settings.sounds[name];
+    buffers.delete(name);
+    syncKeys();
+    save();
+  }
+  choose('importSound','audioFile',async file => assignSound(key, await soundData(file)));
+  $('removeSound').onclick = () => { if (confirm(t.removeSound + ' · ' + $('keyName').textContent + '?')) assignSound(key, ''); };
+  $('listen').onclick = () => play(key);
+  for (const button of keys) {
+    const pick = document.createElement('button');
+    pick.textContent = label(button);
+    pick.onclick = () => { key = button.dataset.key; tell(); syncKeys(); };
+    $('picker').append(pick);
+  }
+
+  function stopRecording(discard) {
+    const session = recording;
+    if (!session) return;
+    recording = null;
+    clearTimeout(session.timer);
+    session.discard = discard;
+    if (session.recorder?.state === 'recording') session.recorder.stop();
+    session.stream?.getTracks().forEach(track => track.stop());
+    if (session.recorder && !discard) busy = true;
+    syncKeys();
+  }
+  $('record').onclick = async () => {
+    if (recording) return stopRecording(!recording.recorder);
+    tell();
+    const session = {key};
+    recording = session;
+    syncKeys();
+    try {
+      if (!window.MediaRecorder || !navigator.mediaDevices?.getUserMedia) throw Error();
+      context();
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      if (session !== recording || !studio.open || document.hidden) {
+        stream.getTracks().forEach(track => track.stop());
+        if (session === recording) stopRecording(true);
+        return;
+      }
+      session.stream = stream;
+      const recorder = session.recorder = new MediaRecorder(stream);
+      const parts = [];
+      recorder.ondataavailable = event => parts.push(event.data);
+      recorder.onstop = () => {
+        if (session.discard) return;
+        if (recording === session) stopRecording(false);
+        busy = false;
+        processFile(async () => {
+          const clip = await soundData(new Blob(parts, {type:recorder.mimeType}));
+          assignSound(session.key, clip);
+        });
+      };
+      recorder.onerror = () => { stopRecording(true); tell('audioError'); };
+      recorder.start();
+      session.timer = setTimeout(() => stopRecording(false), seconds * 1000);
+    } catch {
+      if (recording === session) { stopRecording(true); tell('audioError'); }
+    }
+  };
+  studio.addEventListener('close', () => { stopRecording(true); tell(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRecording(true); });
+  window.addEventListener('pagehide', () => stopRecording(true));
+
+  // Validate the entire backup before replacing any working media.
+  async function restore(data, ask) {
+    const next = defaults();
+    valid(data.format === next.format && typeof data.mute === 'boolean');
+    valid(typeof data.ink === 'string' && /^(#[0-9a-f]{6})?$/.test(data.ink));
+    next.ink = data.ink;
+    next.mute = data.mute;
+    for (const id of sliders) {
+      const n = data[id];
+      valid(Number.isInteger(n) && n >= Number($(id).min) && n <= Number($(id).max));
+      next[id] = n;
+    }
+    for (const axis of ['x','y']) {
+      valid(Number.isFinite(data[axis]) && clamp(data[axis]) === data[axis]);
+      next[axis] = data[axis];
+    }
+    valid(data.sounds && typeof data.sounds === 'object' && !Array.isArray(data.sounds));
+    for (const [name, sound] of Object.entries(data.sounds)) {
+      valid(names.includes(name));
+      fromPCM(sound);
+      next.sounds[name] = sound;
+    }
+    let pic;
+    if (data.photo !== '') {
+      valid(typeof data.photo === 'string' && /^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+=*$/.test(data.photo));
+      pic = await loadImage(data.photo);
+      valid(pic.width <= 2400 && pic.height <= 2400);
+      next.photo = data.photo;
+    }
+    if (ask && !confirm(t.replaceAll)) return;
+    settings = next;
+    buffers.clear();
+    setPhoto(pic);
+    syncKeys();
+    if (ask) { save(); tell('applied'); }
+  }
+  $('exportSettings').onclick = () => {
+    if (!confirm(t.sensitive + '\n' + t.exportSettings + '?')) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(settings)], {type:'application/json'}));
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.download = 'calculator-settings.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+  choose('importSettings','settingsFile',async file => {
+    valid(file.size <= 32 * 1024 * 1024);
+    await restore(JSON.parse(await file.text()), true);
+  });
+  $('resetSettings').onclick = () => processFile(() => restore(defaults(), true));
+  for (const button of $('sections').children) {
+    button.onclick = () => {
+      tell();
+      for (const item of $('sections').children) {
+        item.setAttribute('aria-pressed', item === button);
+        $(item.getAttribute('aria-controls')).hidden = item !== button;
+      }
+      if (!supportsAudio && !$('soundSettings').hidden) tell('noAudio');
+      studio.scrollTop = 0;
+      layout();
+    };
+  }
+  paint();
+  $('palette').disabled = true;
+  $('palette').onclick = () => { studio.showModal(); studio.scrollTop = 0; layout(); };
+  openStore().then(data => data && restore(data, false)).catch(temporary)
+    .finally(() => { $('palette').disabled = false; });
+  return { play, translate(text) { t = text; syncKeys(); } };
+})();
+</script>
+<script>
+'use strict';
+
 const el = id => document.getElementById(id);
 const calc = new Calculator();
 const storageKey = 'webCalculator.language';
@@ -1562,6 +2751,7 @@ function translate() {
     node.title = t[node.dataset.label];
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  personalization.translate(t);
   render();
 }
 language.onchange = () => {
@@ -1659,6 +2849,7 @@ el('keys').onclick = event => {
   if (!button) return;
   if (event.detail) button.blur();
   calc.press(button.dataset.key);
+  personalization.play(button.dataset.key);
   render();
 };
 

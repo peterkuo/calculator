@@ -15,9 +15,17 @@ A large-button calculator for iPhone, iPad, Android phones and tablets, and desk
 - Use the number keys, decimal point or comma, +, −, * and /, %, Enter or =, Backspace, F9 for ±, and Esc or Delete for AC. Tab and Space also work on buttons.
 - Exact fractions are retained between operations and in history. Results are rounded to 12 significant digits for display. Large or small results can use E notation (1E−7 means 0.0000001). The display supports exponents from −99 to 99. Division by zero and results beyond the calculation limits show an error. Start a new entry or tap AC to recover.
 
+## Personalize the calculator
+
+Tap the **palette** beside History. The calculator starts with its original colors and no sounds.
+
+- **Appearance** — Choose a photo (up to 32 MiB). Zoom, drag the preview or use the arrow keys to frame it, then set brightness. The photo fills the case as you rotate. Set key transparency from 0 to 100% and choose a text color independently.
+- **Sounds** — Select any of the 20 keys. Record with the microphone or import a browser-supported audio file (up to 10 MiB). The first five seconds are kept. A dot marks assigned keys. Listen, remove a sound, change the volume or mute all keys. Microphone access requires browser support and permission. Use the HTTPS site to record.
+- **Backup** — Export a JSON file to transfer your settings between browsers or to the offline copy. It contains your photo and sounds. Share it only with people you trust. Import or reset replaces personalization after confirmation. Neither action changes the calculation or language.
+
 ## Language and privacy
 
-Choose one of 18 languages using the globe. Automatic follows only the browser's primary language and falls back to English if unsupported. A URL such as `?lang=ja` overrides the saved choice for that visit. Only the manual language preference is saved locally. Calculations stay on this page.
+Choose one of 18 languages using the globe. Automatic follows only the browser's primary language and falls back to English if unsupported. A URL such as `?lang=ja` overrides the saved choice for that visit. The language choice and personalization are stored locally. Photos and sounds are processed on your device and never uploaded by Calculator. The offline HTML download contains no personal media. Clearing site data removes saved settings. When storage is unavailable, export your settings before leaving. Calculations stay on this page.
 
 When you open the live site online, [GoatCounter](https://www.goatcounter.com/help/privacy) counts a page view under the fixed path `/calculator/` and title `calculator`. The request excludes calculations, button presses, history and URL parameters. Local previews, offline launches and the standalone HTML skip counting. Google Search Console uses a static ownership tag. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs IP addresses for security when you visit the hosted site.
 

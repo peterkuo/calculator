@@ -134,27 +134,26 @@ output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 #keys button {
   --face: #fffefa;
   --edge: #cbc9c1;
-  background: linear-gradient(#ffffff12, #00000006), var(--face);
   border-radius: clamp(12px,2.25vmin,21px);
-  box-shadow: 0 0 0 1px #48433520, inset 0 2px 1px #ffffff70, inset 0 -1px 1px #0001,
+  --shadow: 0 0 0 1px #48433520, inset 0 2px 1px #ffffff70, inset 0 -1px 1px #0001,
               0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 1px) 1px #47443757,
               0 calc(var(--depth) + 3px) 5px #38352b22;
   font: 500 var(--size)/1 Arial, sans-serif;
 }
 #keys .utility { --face: #d8d9d3; --edge: #afb2a9; font-size: calc(var(--size) * .84) }
 #keys .utility svg { width: .99em; stroke-width: 2.25 }
-#keys .operator { --face: #53625e; --edge: #384642; color: white; font-size: calc(var(--size) * 1.1) }
-#keys .orange { --face: #d65b31; --edge: #a43d1c; color: white; font-size: calc(var(--size) * 1.1) }
+#keys .operator { --face: #53625e; --edge: #384642; --default-ink: white; font-size: calc(var(--size) * 1.1) }
+#keys .orange { --face: #d65b31; --edge: #a43d1c; --default-ink: white; font-size: calc(var(--size) * 1.1) }
 #keys [data-key="AC"] { font-size: calc(var(--size) * .72); font-weight: 600 }
 #keys [data-key="."] { font-weight: 700; padding-bottom: .16em; font-size: calc(var(--size) * 1.2) }
-#keys .selected { --face: #34403c; box-shadow: inset 0 0 0 3px #f0b492, 0 var(--depth) var(--edge) }
+#keys .selected { --face: #34403c; --shadow: inset 0 0 0 3px #f0b492, 0 var(--depth) var(--edge) }
 @media (hover:hover) {
   header button:hover, .globe:hover, dialog button:hover { background-color: #2833290d }
   #keys button:hover { filter: brightness(.96) }
 }
 #keys button:is(:active,.pressed) {
   transform: translateY(var(--depth));
-  box-shadow: inset 0 2px 4px #0002, 0 1px 0 var(--edge);
+  --shadow: inset 0 2px 4px #0002, 0 1px 0 var(--edge);
   filter: brightness(.94);
 }
 dialog {
@@ -276,12 +275,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   header { flex-wrap: nowrap }
   header .name { white-space: normal; line-height: 1.2 }
   #screen { grid-row: 2 / -1; margin-bottom: calc(-1 * var(--depth)) }
-  @container (max-width: 260px) {
+  @container (max-width: 305px) {
     header .name { font-size: 14px }
     #version { display: block; margin-left: 0 }
   }
-  /* If even the name cannot fit beside three touch targets, use two rows. */
-  @container (max-width: 235px) {
+  /* If even the name cannot fit beside four touch targets, use two rows. */
+  @container (max-width: 259px) {
     header { grid-row: 1 / 3; flex-wrap: wrap; justify-content: space-evenly; align-content: center }
     header .name { width: 100%; text-align: center }
     #version { display: inline }
@@ -335,3 +334,100 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
 #versions [hidden] { display:none }
 #versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
 #pastVersions a:active { opacity:.72 }
+
+/* Keep the key labels above the variable-opacity key faces. */
+main, #crop { position:relative; isolation:isolate }
+.paper {
+  position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background-repeat:no-repeat; pointer-events:none;
+}
+main.photo { background:var(--case) }
+.photo header {
+  position:relative; inset:auto; padding:0; height:auto; border-radius:14px;
+  background:#fffef9e6; color:#263d35;
+}
+.photo .name { padding-inline-start:6px }
+.photo #screen { background:linear-gradient(155deg,#c9d3bcde,#d5ddc9cc) }
+.photo::after { display:none }
+#keys button, .samples span { position:relative; isolation:isolate }
+#keys button::before, .samples span::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:linear-gradient(#ffffff12,#00000006),var(--face,#fffefa);
+  box-shadow:var(--shadow); opacity:var(--opacity,1);
+}
+#keys button, .samples span { color:var(--ink,var(--default-ink,#30342f)) }
+:is(#keys button,.samples span).outlined {
+  text-shadow:0 1px 2px var(--outline),0 0 4px var(--outline),0 0 1px var(--outline);
+}
+#keys .outlined svg { filter:drop-shadow(0 0 1px var(--outline)) drop-shadow(0 1px 2px var(--outline)) }
+#keys .outlined.selected { outline:3px solid #ffb68d; outline-offset:-3px }
+@media (max-width:355px) {
+  header .name { white-space:normal; line-height:1.15 }
+  #version { display:block }
+}
+#studio { width:min(94vw,29rem); max-height:90dvh; padding:0 clamp(12px,4vw,20px) 18px; accent-color:#276552 }
+#studio [hidden] { display:none }
+.studioHead { position:sticky; top:0; z-index:2; background:#fffef9; padding-bottom:12px }
+.studioHead form { position:static; padding:6px 0 }
+#sections,.pair,.composition { display:flex; align-items:center; gap:8px }
+#sections { background:#eeeee7; padding:4px; border-radius:15px; gap:2px; align-items:stretch }
+#sections button,.pair > * { flex:1; min-width:0 }
+#sections button { font-weight:600; font-size:.92rem; padding:3px }
+#sections [aria-pressed=true] { background:#fff; box-shadow:0 1px 5px #24271922; color:#245e4b }
+#studio section button,.ink,.mute {
+  background:#eaece5; border-radius:12px; padding:8px; font-weight:550;
+  line-height:1.25; min-height:44px; width:100%;
+}
+#studio section .primary,#studio #picker [aria-pressed=true] { background:#255e50; color:white }
+#studio section .danger { background:#f8e8de; color:#933515; margin-top:18px }
+#studio button:disabled,.slider:has(:disabled) { opacity:.5; cursor:default }
+#studio section button:enabled:active { transform:translateY(2px) }
+#studio p,#notice,#storageWarning { font-size:.92rem; line-height:1.45; margin:0 0 10px }
+#notice:not(:empty),#storageWarning { margin:8px 0 0; color:#93421e }
+.composition { gap:14px; margin-bottom:10px }
+.photoControls { display:grid; flex:1; min-width:0; gap:6px }
+#crop {
+  width:42%; background:var(--case-gradient); border-radius:14px;
+  box-shadow:0 0 0 1px #3332; aspect-ratio:2/3;
+  display:grid; align-items:end; padding:6px; max-height:290px;
+  overflow:hidden; user-select:none; -webkit-user-select:none;
+}
+#crop.movable { touch-action:none; cursor:move }
+.samples { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; pointer-events:none }
+.samples span {
+  border-radius:6px; text-align:center; font:600 1.1rem/1.8 Arial,sans-serif;
+  --shadow:0 2px 1px #38352b55;
+}
+.samples span:last-child { --face:#53625e; --default-ink:white }
+.slider { display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 4px; font-size:.94rem }
+.slider b { color:#245e4b; font-variant-numeric:tabular-nums }
+.slider input { grid-column:1/-1; width:100%; margin:0; height:36px; cursor:pointer }
+.pair { margin-top:10px }
+.ink,.mute { display:flex; gap:6px; align-items:center; justify-content:center; cursor:pointer }
+.ink input { width:36px; height:32px; padding:0; border:none; background:none; cursor:pointer }
+.ink:has(.hex) { flex-wrap:wrap }
+.ink .hex { font:16px monospace; width:7.5ch; text-align:center }
+.mute input { flex-shrink:0; width:19px; height:19px }
+#picker { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+#studio #picker button { position:relative; background:#f6f5ef; box-shadow:inset 0 0 0 1px #48433530; font:550 1.18rem Arial,sans-serif }
+#picker .assigned::after { content:""; position:absolute; right:6px; top:6px; background:#d65b31; width:7px; height:7px; border-radius:50% }
+#picker .assigned[aria-pressed=true]::after { background:#ffb081 }
+#keyName { text-align:center; font:600 1.35rem Arial,sans-serif; flex:.55 }
+#studio #record.live { background:#b33621 }
+#backups button { margin-top:8px }
+@media (orientation:landscape) {
+  .composition { display:block }
+  #crop { width:100%; margin-bottom:12px }
+  .photoControls { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px }
+}
+@media (max-height:500px) {
+  #studio { max-height:96dvh }
+  .studioHead { position:static }
+  .studioHead form { padding:0 }
+}
+#studio #emptyPhoto {
+  position:absolute; inset:0; padding:0; height:100%; border-radius:inherit;
+  background:linear-gradient(165deg,#dae7de,#efebdb); color:#527464;
+}
+#emptyPhoto svg { width:48%; max-width:68px; stroke-width:1.3 }
+#studio #emptyPhoto:focus-visible { outline-offset:-4px }

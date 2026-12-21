@@ -34,10 +34,12 @@ export function fixedHTML(html, version, license) {
 
   // Support the starter's storage methods. Fail closed for other persistence schemes.
   const key = 'archive:webCalculator:'+version+':';
-  const isolated = html.replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,
+  const open = "indexedDB.open('calculator.personal', 1)";
+  const scoped = html.replaceAll(open, "indexedDB.open('"+key+"calculator.personal', 1)");
+  const isolated = scoped.replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,
     (_,method)=>"localStorage."+method+"('"+key+"' + ");
   if (/\blocalStorage\b|sessionStorage|indexedDB|document\.cookie|caches\.|navigator\.storage/.test(
-      html.replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,'')))
+      html.replaceAll(open, '').replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,'')))
     throw Error('Review storage isolation for '+version);
 
   const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'";

@@ -23,6 +23,7 @@ function translate() {
     node.title = t[node.dataset.label];
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  personalization.translate(t);
   render();
 }
 language.onchange = () => {
@@ -120,6 +121,7 @@ el('keys').onclick = event => {
   if (!button) return;
   if (event.detail) button.blur();
   calc.press(button.dataset.key);
+  personalization.play(button.dataset.key);
   render();
 };
 
