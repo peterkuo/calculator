@@ -41,7 +41,12 @@ test('one portable file with same version and full license', () => {
   assert.equal(html,offlineHTML(),'Rebuild with node tools/offline.mjs');
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
-  assert.doesNotMatch(html, /(?:href|src)\s*=|goatcounter|google-site-verification/i);
+  assert.doesNotMatch(
+    html.replace(/<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer"[^>]*>/g, ''),
+    /(?:href|src)\s*=|goatcounter|google-site-verification/i
+  );
+  assert.match(html, /by TaiOne/);
+  assert.match(html, /id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/"/);
   assert.doesNotMatch(read('style.css'),/@import\b|url\(/i);
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
 });

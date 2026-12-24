@@ -68,7 +68,9 @@ header { margin-inline-end: 0; color: #515852 }
   margin-inline-end: auto;
   white-space: nowrap;
 }
-#version { font: 500 12px/1.2 Arial, sans-serif; color: #696c63; letter-spacing: 0; margin-left: 3px }
+#version, .by { font: 500 12px/1.2 Arial, sans-serif; color: #696c63; letter-spacing: 0 }
+.ver { display: inline-flex; gap: 4px; align-items: baseline; margin-left: 3px; user-select: text; -webkit-user-select: text }
+.by { opacity: .78 }
 button, select, #offline, .globe {
   touch-action: manipulation;
   font: inherit;
@@ -194,6 +196,9 @@ p { margin-top: .25rem }
 #list span { font-size: 1rem; color: #58605a }
 footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
 footer a,summary { color: #345747; cursor: pointer }
+.more-apps { margin: .9rem 0 0 }
+.more-apps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none }
+.more-apps a:hover { text-decoration: underline }
 pre { white-space: pre-wrap; overflow-wrap: anywhere }
 @media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
   body { padding: 0; background: var(--case) }
@@ -352,8 +357,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
 main, #crop { position:relative; isolation:isolate }
 .paper {
   position:absolute; inset:0; z-index:-1; border-radius:inherit;
-  background-repeat:no-repeat; pointer-events:none;
+  background-repeat:no-repeat; pointer-events:none; overflow:hidden;
 }
+.paper .scene { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none }
 main.photo { background:var(--case) }
 .photo header {
   position:relative; inset:auto; padding:0; height:auto; border-radius:14px;
@@ -444,6 +450,222 @@ main.photo { background:var(--case) }
 }
 #emptyPhoto svg { width:48%; max-width:68px; stroke-width:1.3 }
 #studio #emptyPhoto:focus-visible { outline-offset:-4px }
+
+/* Theme picker grid inside Personalize -> Appearance */
+#themeGrid {
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-bottom:12px;
+}
+@media (max-width:319px) { #themeGrid { grid-template-columns:repeat(2, minmax(0,1fr)) } }
+#studio #themeGrid .themeCard {
+  display:grid; grid-template-rows:34px auto; gap:5px; align-content:start;
+  padding:6px; border-radius:13px; background:#f2f3ed; color:#2b302c;
+  box-shadow:inset 0 0 0 1px #48433522; text-align:center; min-height:66px;
+}
+#studio #themeGrid .themeCard[aria-checked="true"] {
+  background:#e6f2ed; color:#184f3e;
+  box-shadow:inset 0 0 0 2.5px #255e50;
+}
+.themeCard .swatch {
+  display:flex; align-items:flex-end; justify-content:center; gap:4px;
+  width:100%; height:34px; padding:5px; border-radius:8px;
+  box-shadow:inset 0 0 0 1px #00000024;
+}
+.themeCard .swatch i {
+  display:block; width:11px; height:11px; border-radius:3px;
+  box-shadow:0 1px 2px #0004, inset 0 0 0 1px #ffffff40;
+}
+.themeCard .themeName {
+  font-size:.78rem; font-weight:600; line-height:1.2;
+  overflow-wrap:anywhere;
+}
+#customControls { border-top:1px solid #e1e2da; padding-top:12px; margin-top:4px }
+
+/* Shared helpers for built-in themes */
+main[class*="t-"] { background:var(--case) }
+body[class*="t-"] header { background:transparent }
+@media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
+  @media (orientation: portrait) and (min-height: 476px) {
+    body[class*="t-"] header {
+      background-color:var(--header-bg, var(--case));
+      background-image:none;
+    }
+  }
+}
+
+/* 1. Walnut */
+body.t-walnut { --case:#4c2c16; --header-bg:#5d361b; background:radial-gradient(ellipse at 30% 10%,#5e3a22,#2d1a0d) }
+main.t-walnut header { color:#f5ead6 }
+main.t-walnut #version, main.t-walnut .by { color:#dfd0b6 }
+main.t-walnut #screen { border-color:#7a5335; box-shadow:inset 0 3px 7px #23160a66, 0 1px 0 #8a624255 }
+main.t-walnut #keys button { --face:#f5ecda; --edge:#c4b698; --default-ink:#24170c }
+main.t-walnut #keys .utility { --face:#ede2cc; --edge:#b8a888; --default-ink:#24170c }
+main.t-walnut #keys .operator { --face:#4d2c15; --edge:#2e1809; --default-ink:#f9f1e2 }
+main.t-walnut #keys .orange { --face:#c96210; --edge:#8c4006; --default-ink:#fff }
+main.t-walnut #keys .selected { --face:#351c0b; --shadow:inset 0 0 0 3px #f4b678, 0 var(--depth) var(--edge) }
+main.t-walnut::after { border-color:#d8b89638; box-shadow:none }
+
+/* 2. Brushed Silver */
+body.t-silver { --case:#cfd3d8; --header-bg:#d8dce1; background:radial-gradient(ellipse at 32% 12%,#e2e5e9,#aeb4bc) }
+main.t-silver header { color:#26292e }
+main.t-silver #version, main.t-silver .by { color:#4d525a }
+main.t-silver #screen { border-color:#8d939b; box-shadow:inset 0 3px 7px #20252a45, 0 1px 0 #fff9 }
+main.t-silver #keys button { --face:#414449; --edge:#26282c; --default-ink:#f5f6f8 }
+main.t-silver #keys .utility { --face:#e4e6ea; --edge:#adb2b9; --default-ink:#222529 }
+main.t-silver #keys .operator { --face:#414449; --edge:#26282c; --default-ink:#f5f6f8 }
+main.t-silver #keys .orange { --face:#c73423; --edge:#8e1f13; --default-ink:#fff }
+main.t-silver #keys .selected { --face:#2c2f34; --shadow:inset 0 0 0 3px #f2a296, 0 var(--depth) var(--edge) }
+
+/* 3. Black & Gold Leather */
+body.t-blackgold { --case:#151517; --header-bg:#1a1a1d; background:radial-gradient(ellipse at 32% 12%,#27272b,#0a0a0c) }
+main.t-blackgold header { color:#f2e6cc }
+main.t-blackgold #version, main.t-blackgold .by { color:#c9b486 }
+main.t-blackgold #screen { border:2.5px solid #d4b46a; box-shadow:inset 0 3px 8px #1d241b5e, 0 0 0 1px #5c4920, 0 2px 6px #0008 }
+main.t-blackgold #keys button { --face:#232326; --edge:#0f0f11; --default-ink:#f5f2ea }
+main.t-blackgold #keys .utility { --face:#2a2a2e; --edge:#121215; --default-ink:#f5f2ea }
+main.t-blackgold #keys .operator, main.t-blackgold #keys [data-key="="] {
+  --face:linear-gradient(135deg,#edd593,#c2973d 55%,#e5c879);
+  --edge:#7d5e1e; --default-ink:#1c1406;
+}
+main.t-blackgold #keys [data-key="AC"] { --face:#ab3817; --edge:#6e200a; --default-ink:#fff }
+main.t-blackgold #keys .selected { --face:#b0852c; --shadow:inset 0 0 0 3px #fff1c2, 0 var(--depth) var(--edge) }
+main.t-blackgold::after { border-color:#d4b46a35; box-shadow:none }
+
+/* 4. Seigaiha Indigo */
+body.t-seigaiha { --case:#153562; --header-bg:#17396a; background:radial-gradient(ellipse at 30% 10%,#204a84,#0d2240) }
+main.t-seigaiha header { color:#f0f6ff }
+main.t-seigaiha #version, main.t-seigaiha .by { color:#b9d1ee }
+main.t-seigaiha #screen { background:linear-gradient(155deg,#ced7c3eb,#dae1d0e5); border-color:#7292b8 }
+main.t-seigaiha #keys button::before { backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px) }
+main.t-seigaiha #keys button { --face:#4e75aaab; --edge:#18335e; --default-ink:#ffffff }
+main.t-seigaiha #keys .utility { --face:#3a5f94bf; --edge:#142b52; --default-ink:#ffffff }
+main.t-seigaiha #keys .operator { --face:#1d3f74d9; --edge:#0f2345; --default-ink:#ffffff }
+main.t-seigaiha #keys .orange { --face:#c85024eb; --edge:#872e10; --default-ink:#fff }
+main.t-seigaiha #keys .selected { --face:#122a52f0; --shadow:inset 0 0 0 3px #9ec9ff, 0 var(--depth) var(--edge) }
+main.t-seigaiha::after { display:none }
+
+/* 5. Ink Wash Landscape */
+body.t-inkwash { --case:#ede8da; --header-bg:#f0ece0; background:radial-gradient(ellipse at 30% 10%,#f3efe4,#d3dbd0) }
+main.t-inkwash header { color:#27382e }
+main.t-inkwash #version, main.t-inkwash .by { color:#52695b }
+main.t-inkwash #screen { background:linear-gradient(155deg,#d2dac9e8,#dde3d5e2); border-color:#93a696 }
+main.t-inkwash #keys button::before { backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px) }
+main.t-inkwash #keys button { --face:#f9f7f0c7; --edge:#b7c2b6; --default-ink:#202b24 }
+main.t-inkwash #keys .utility { --face:#eff0e7d4; --edge:#aab7ab; --default-ink:#202b24 }
+main.t-inkwash #keys .operator { --face:#527355e6; --edge:#334d36; --default-ink:#fff }
+main.t-inkwash #keys .orange { --face:#ba442beb; --edge:#822917; --default-ink:#fff }
+main.t-inkwash #keys .selected { --face:#39543cf0; --shadow:inset 0 0 0 3px #c6e6c4, 0 var(--depth) var(--edge) }
+main.t-inkwash::after { display:none }
+
+/* 6. Starry Galaxy */
+body.t-galaxy { --case:#0b1736; --header-bg:#0a1634; background:radial-gradient(ellipse at 35% 15%,#1c2c5e,#060c1f) }
+main.t-galaxy header { color:#edf3ff }
+main.t-galaxy #version, main.t-galaxy .by { color:#adc2e8 }
+main.t-galaxy #screen { background:linear-gradient(155deg,#cbd5c2e6,#d7dfd0de); border-color:#687da8 }
+main.t-galaxy #keys button::before { backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px) }
+main.t-galaxy #keys button { --face:#2c468291; --edge:#0d1a3d; --default-ink:#f4f8ff }
+main.t-galaxy #keys .utility { --face:#243c75a6; --edge:#0b1636; --default-ink:#f4f8ff }
+main.t-galaxy #keys .operator { --face:#1e3569bf; --edge:#08122e; --default-ink:#ffffff }
+main.t-galaxy #keys .orange { --face:#6c97d8e0; --edge:#3c5f99; --default-ink:#fff }
+main.t-galaxy #keys .selected { --face:#2d4f94f0; --shadow:inset 0 0 0 3px #b7d7ff, 0 var(--depth) var(--edge) }
+main.t-galaxy::after { display:none }
+
+/* 7. Royal Gold */
+body.t-gold { --case:#cfa134; --header-bg:#e5c060; background:radial-gradient(ellipse at 30% 10%,#f0cf72,#8c6412) }
+main.t-gold header { color:#2b1e05 }
+main.t-gold #version, main.t-gold .by { color:#523b0d }
+main.t-gold #screen {
+  background:linear-gradient(155deg,#f5e8bc,#faf1d1 82%); color:#2c2108;
+  border:2.5px solid #9e7319; box-shadow:inset 0 3px 7px #4d360740, 0 1px 2px #fff9;
+}
+main.t-gold #expression { color:#5c4514 }
+main.t-gold #keys button { --face:#1f1b13; --edge:#0c0a06; --default-ink:#f7df94 }
+main.t-gold #keys .utility { --face:#2e271a; --edge:#141008; --default-ink:#fae7ad }
+main.t-gold #keys .operator {
+  --face:linear-gradient(135deg,#fae6a2,#cc9829 55%,#f2d479);
+  --edge:#855f12; --default-ink:#241803;
+}
+main.t-gold #keys .orange { --face:#a81d2c; --edge:#6b0e18; --default-ink:#fff4d4 }
+main.t-gold #keys .selected { --face:#b8861d; --shadow:inset 0 0 0 3px #fff8d6, 0 var(--depth) var(--edge) }
+main.t-gold::after { border-color:#5c410a44; box-shadow:none }
+
+/* 8. Cyber Tech */
+body.t-cyber { --case:#131922; --header-bg:#141b25; background:radial-gradient(ellipse at 30% 10%,#1f2a3a,#090d12) }
+main.t-cyber header { color:#d8f8ff }
+main.t-cyber #version, main.t-cyber .by { color:#6dd2e4 }
+main.t-cyber #screen {
+  background:linear-gradient(155deg,#0b1922,#102430 85%); color:#52f2ff;
+  border:2px solid #268ea3; box-shadow:inset 0 3px 10px #000a, 0 0 10px #38e8ff26;
+}
+main.t-cyber #expression { color:#6bc9d8 }
+main.t-cyber #keys button { --face:#212a38; --edge:#0e131b; --default-ink:#e9f4fa }
+main.t-cyber #keys .utility { --face:#2b3648; --edge:#121822; --default-ink:#bfefff }
+main.t-cyber #keys .operator { --face:#104e63; --edge:#082c38; --default-ink:#7ef4ff }
+main.t-cyber #keys .orange { --face:#d93b58; --edge:#8c1d33; --default-ink:#fff }
+main.t-cyber #keys .selected { --face:#146885; --shadow:inset 0 0 0 3px #7ef4ff, 0 var(--depth) var(--edge) }
+main.t-cyber::after { border-color:#3be8ff35; box-shadow:none }
+
+/* 9. Soul Red */
+body.t-soulred { --case:#7a0a16; --header-bg:#5c0610; background:radial-gradient(ellipse at 30% 10%,#a80f20,#2a0307) }
+main.t-soulred header { color:#ffecee }
+main.t-soulred #version, main.t-soulred .by { color:#f2b6bd }
+main.t-soulred #screen {
+  background:linear-gradient(155deg,#dce0d5,#e8ebe2 82%); color:#211c1d;
+  border:2px solid #4a0810; box-shadow:inset 0 3px 8px #26040855, 0 1px 0 #ff8c9640;
+}
+main.t-soulred #keys button { --face:#231b1d; --edge:#100b0c; --default-ink:#f7f2f3 }
+main.t-soulred #keys .utility { --face:#36282b; --edge:#1a1214; --default-ink:#ffdce0 }
+main.t-soulred #keys .operator { --face:#8f1220; --edge:#540710; --default-ink:#fff }
+main.t-soulred #keys .orange { --face:#e02430; --edge:#8f1019; --default-ink:#fff }
+main.t-soulred #keys .selected { --face:#b81829; --shadow:inset 0 0 0 3px #ffb3ba, 0 var(--depth) var(--edge) }
+main.t-soulred::after { border-color:#ff9ba435; box-shadow:none }
+
+/* 10. Obsidian Dark */
+body.t-obsidian { --case:#121315; --header-bg:#15171a; background:#090a0b }
+main.t-obsidian header { color:#cfd4d8 }
+main.t-obsidian #version, main.t-obsidian .by { color:#7f868d }
+main.t-obsidian #screen {
+  background:linear-gradient(155deg,#1b1e21,#202428 85%); color:#dce2de;
+  border:1.5px solid #2e3237; box-shadow:inset 0 3px 8px #0009;
+}
+main.t-obsidian #expression { color:#919a95 }
+main.t-obsidian #keys button { --face:#212327; --edge:#0d0e10; --default-ink:#dfe3e6 }
+main.t-obsidian #keys .utility { --face:#292c31; --edge:#121417; --default-ink:#c8cfd4 }
+main.t-obsidian #keys .operator { --face:#31363c; --edge:#17191c; --default-ink:#eef1f3 }
+main.t-obsidian #keys .orange { --face:#3a524c; --edge:#1e2c28; --default-ink:#ecf4f1 }
+main.t-obsidian #keys .selected { --face:#454c54; --shadow:inset 0 0 0 3px #9eb8b0, 0 var(--depth) var(--edge) }
+main.t-obsidian::after { border-color:#ffffff18; box-shadow:none }
+
+/* 11. Retro 1980s */
+body.t-retro80 { --case:#c4bfb0; --header-bg:#cbc6b7; background:radial-gradient(ellipse at 30% 10%,#ccc7b9,#969182) }
+main.t-retro80 header { color:#3c3932 }
+main.t-retro80 #version, main.t-retro80 .by { color:#5e5a50 }
+main.t-retro80 #screen {
+  background:linear-gradient(155deg,#99a384,#a5ae91 82%); color:#1e261b;
+  border:3px solid #6b685e; box-shadow:inset 0 4px 8px #262e2058, 0 1px 0 #ebe7dc;
+}
+main.t-retro80 #expression { color:#343f2f }
+main.t-retro80 #keys button { --face:#e2ded2; --edge:#9c9789; --default-ink:#292722 }
+main.t-retro80 #keys .utility { --face:#807c72; --edge:#524f48; --default-ink:#f7f5ef }
+main.t-retro80 #keys .operator { --face:#68655d; --edge:#42403a; --default-ink:#f7f5ef }
+main.t-retro80 #keys .orange { --face:#9e4731; --edge:#66291a; --default-ink:#fff7f0 }
+main.t-retro80 #keys .selected { --face:#4f4d47; --shadow:inset 0 0 0 3px #e3c28d, 0 var(--depth) var(--edge) }
+
+/* 12. Pastel Rainbow */
+body.t-rainbow { --case:#ffd2e4; --header-bg:#ffd0e2; background:linear-gradient(135deg,#ffd6e7,#fff3c4 35%,#cef5e2 68%,#e5d4ff) }
+main.t-rainbow header { color:#572e6b }
+main.t-rainbow #version, main.t-rainbow .by { color:#7d4d94 }
+main.t-rainbow #screen {
+  background:linear-gradient(155deg,#fff9fdde,#f4f0ffeb); color:#47255c;
+  border:2px solid #e6a8d2; box-shadow:inset 0 3px 7px #9c598c24, 0 2px 4px #ffffffaa;
+}
+main.t-rainbow #expression { color:#82539e }
+main.t-rainbow #keys button::before { backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px) }
+main.t-rainbow #keys button { --face:#ffffffd9; --edge:#d9b5e6; --default-ink:#4c2961 }
+main.t-rainbow #keys .utility { --face:#85dbc0e6; --edge:#4ca88c; --default-ink:#1d4d3e }
+main.t-rainbow #keys .operator { --face:#b388ebe8; --edge:#7a4fb8; --default-ink:#ffffff }
+main.t-rainbow #keys .orange { --face:#f05a98f0; --edge:#b8326a; --default-ink:#ffffff }
+main.t-rainbow #keys .selected { --face:#915ed9f5; --shadow:inset 0 0 0 3px #fff0a8, 0 var(--depth) var(--edge) }
+main.t-rainbow::after { display:none }
 </style>
 </head>
 <body>
@@ -451,7 +673,7 @@ main.photo { background:var(--case) }
     <div class="paper"></div>
     <div class="panel">
       <header>
-        <div class="name">Calculator <small id="version"></small></div>
+        <div class="name">Calculator <span class="ver" dir="ltr"><small id="version"></small> <small class="by">by TaiOne</small></span></div>
         <button id="recent" data-label="history" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 9.5a9 9 0 1 1 .5 6.5M12 7v5l3.5 2"/></svg>
         </button>
@@ -512,32 +734,35 @@ main.photo { background:var(--case) }
       <div id="storageWarning" hidden data-text="temporary"></div>
     </div>
     <section id="looks">
-      <div class="composition">
-        <div id="crop" dir="ltr">
-          <div class="paper"></div>
-          <button id="emptyPhoto" data-label="choosePhoto">
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <rect x="4" y="8" width="36" height="31" rx="5"/>
-              <circle cx="15" cy="18" r="3"/>
-              <path d="m5 33 9-8 6 5 9-10 11 12"/>
-              <circle cx="37" cy="36" r="9" fill="#fffef9"/><path d="M33 36h8m-4-4v8"/>
-            </svg>
-          </button>
-          <div class="samples"><span>7</span><span>8</span><span>9</span><span>×</span></div>
+      <div id="themeGrid" role="radiogroup" data-label="themes"></div>
+      <div id="customControls" hidden>
+        <div class="composition">
+          <div id="crop" dir="ltr">
+            <div class="paper"></div>
+            <button id="emptyPhoto" data-label="choosePhoto">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="4" y="8" width="36" height="31" rx="5"/>
+                <circle cx="15" cy="18" r="3"/>
+                <path d="m5 33 9-8 6 5 9-10 11 12"/>
+                <circle cx="37" cy="36" r="9" fill="#fffef9"/><path d="M33 36h8m-4-4v8"/>
+              </svg>
+            </button>
+            <div class="samples"><span>7</span><span>8</span><span>9</span><span>×</span></div>
+          </div>
+          <div class="photoControls">
+            <button id="choosePhoto" data-text="choosePhoto" class="primary"></button>
+            <input hidden type="file" accept="image/*" id="photoFile">
+            <button id="removePhoto" data-text="removePhoto"></button>
+            <label class="slider"><span data-text="zoom"></span> <b id="zoomValue" dir="ltr"></b><input type="range" id="zoom" min="100" max="300" dir="ltr"></label>
+            <label class="slider"><span data-text="brightness"></span> <b id="brightnessValue" dir="ltr"></b><input type="range" id="brightness" min="25" max="175" dir="ltr"></label>
+          </div>
         </div>
-        <div class="photoControls">
-          <button id="choosePhoto" data-text="choosePhoto" class="primary"></button>
-          <input hidden type="file" accept="image/*" id="photoFile">
-          <button id="removePhoto" data-text="removePhoto"></button>
-          <label class="slider"><span data-text="zoom"></span> <b id="zoomValue" dir="ltr"></b><input type="range" id="zoom" min="100" max="300" dir="ltr"></label>
-          <label class="slider"><span data-text="brightness"></span> <b id="brightnessValue" dir="ltr"></b><input type="range" id="brightness" min="25" max="175" dir="ltr"></label>
+        <p id="dragTip" data-text="dragTip"></p>
+        <label class="slider"><span data-text="transparency"></span> <b id="transparencyValue" dir="ltr"></b><input type="range" id="transparency" min="0" max="100" dir="ltr"></label>
+        <div class="pair">
+          <label class="ink"><span data-text="ink"></span><input type="color" id="ink"></label>
+          <button id="autoInk" data-text="autoInk"></button>
         </div>
-      </div>
-      <p id="dragTip" data-text="dragTip"></p>
-      <label class="slider"><span data-text="transparency"></span> <b id="transparencyValue" dir="ltr"></b><input type="range" id="transparency" min="0" max="100" dir="ltr"></label>
-      <div class="pair">
-        <label class="ink"><span data-text="ink"></span><input type="color" id="ink"></label>
-        <button id="autoInk" data-text="autoInk"></button>
       </div>
     </section>
     <section id="soundSettings" hidden>
@@ -609,10 +834,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
+      <p class="more-apps"><a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps" data-label="moreAppsLabel"></a></p>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v012';
+const RELEASE = 'v013';
 </script>
 <script>
 'use strict';
@@ -686,7 +912,33 @@ const messages = {
     "zero": "Cannot divide by zero",
     "range": "Number out of range",
     "usage": "Enter up to 12 digits. Operations run from left to right. Press = again to repeat the last operation. AC starts over.",
-    "reuse": "Tap a result in History to reuse it. Only the last 30 calculations are kept, until you reload or close this page."
+    "reuse": "Tap a result in History to reuse it. Only the last 30 calculations are kept, until you reload or close this page.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "themes": "Themes",
+    "themeClassic": "Classic",
+    "themeWalnut": "Walnut",
+    "themeSilver": "Brushed Silver",
+    "themeBlackgold": "Black & Gold",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Ink Wash",
+    "themeGalaxy": "Starry Galaxy",
+    "themeGold": "Royal Gold",
+    "themeCyber": "Cyber Tech",
+    "themeSoulred": "Soul Red",
+    "themeObsidian": "Obsidian Dark",
+    "themeRetro80": "Retro 1980s",
+    "themeRainbow": "Pastel Rainbow",
+    "themePhoto": "Custom Photo",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsLabel": "More apps by TaiOne (opens in a new tab)"
   },
   "zh-TW": {
     "noAudio": "這個瀏覽器不支援按鍵音效。",
@@ -756,7 +1008,33 @@ const messages = {
     "zero": "不能除以零",
     "range": "數值超出範圍",
     "usage": "最多輸入 12 位數，依按鍵順序計算。再按一次等號可重複上一步運算，按 AC 重新開始。",
-    "reuse": "點選計算紀錄中的結果就能接著算。只保留最近 30 筆，重新載入或關閉網頁就會清除。"
+    "reuse": "點選計算紀錄中的結果就能接著算。只保留最近 30 筆，重新載入或關閉網頁就會清除。",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "themes": "主題造型",
+    "themeClassic": "經典原色",
+    "themeWalnut": "胡桃木",
+    "themeSilver": "銀色金屬",
+    "themeBlackgold": "黑金皮革",
+    "themeSeigaiha": "日式青海波",
+    "themeInkwash": "水墨山水",
+    "themeGalaxy": "星空銀河",
+    "themeGold": "鎏金奢華",
+    "themeCyber": "科技拉絲",
+    "themeSoulred": "魂動烈紅",
+    "themeObsidian": "極致曜黑",
+    "themeRetro80": "懷舊老機",
+    "themeRainbow": "糖果彩虹",
+    "themePhoto": "自訂照片",
+    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
+    "moreAppsLabel": "查看 TaiOne 的其他應用程式（另開分頁）"
   },
   "zh-CN": {
     "noAudio": "此浏览器不支持按键音效。",
@@ -826,7 +1104,33 @@ const messages = {
     "zero": "不能除以零",
     "range": "数值超出范围",
     "usage": "最多输入 12 位数，按输入顺序计算。再次按等号可重复上一步运算，按 AC 重新开始。",
-    "reuse": "点击计算记录中的结果即可继续计算。只保留最近 30 条记录，刷新或关闭网页后清除。"
+    "reuse": "点击计算记录中的结果即可继续计算。只保留最近 30 条记录，刷新或关闭网页后清除。",
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "themes": "主题造型",
+    "themeClassic": "经典原色",
+    "themeWalnut": "胡桃木",
+    "themeSilver": "银色金属",
+    "themeBlackgold": "黑金皮革",
+    "themeSeigaiha": "日式青海波",
+    "themeInkwash": "水墨山水",
+    "themeGalaxy": "星空银河",
+    "themeGold": "鎏金奢华",
+    "themeCyber": "科技拉丝",
+    "themeSoulred": "魂动烈红",
+    "themeObsidian": "极致曜黑",
+    "themeRetro80": "怀旧老机",
+    "themeRainbow": "糖果彩虹",
+    "themePhoto": "自定义照片",
+    "moreApps": "查看 TaiOne 的其他应用 ↗",
+    "moreAppsLabel": "查看 TaiOne 的其他应用（在新标签页打开）"
   },
   "ja": {
     "noAudio": "このブラウザはキー音に対応していません。",
@@ -896,7 +1200,33 @@ const messages = {
     "zero": "ゼロでは割れません",
     "range": "数値が範囲外です",
     "usage": "入力は最大12桁。入力した順に計算します。＝をもう一度押すと直前の演算を繰り返します。ACでリセットします。",
-    "reuse": "履歴の結果をタップすると再利用できます。直近30件はページを再読み込みするか閉じるまで残ります。"
+    "reuse": "履歴の結果をタップすると再利用できます。直近30件はページを再読み込みするか閉じるまで残ります。",
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "themes": "テーマ",
+    "themeClassic": "クラシック",
+    "themeWalnut": "ウォールナット",
+    "themeSilver": "シルバー金属",
+    "themeBlackgold": "黒金レザー",
+    "themeSeigaiha": "青海波",
+    "themeInkwash": "水墨山水",
+    "themeGalaxy": "星空銀河",
+    "themeGold": "ロイヤルゴールド",
+    "themeCyber": "サイバーテック",
+    "themeSoulred": "ソウルレッド",
+    "themeObsidian": "漆黒ダーク",
+    "themeRetro80": "レトロ80s",
+    "themeRainbow": "パステル虹",
+    "themePhoto": "カスタム写真",
+    "moreApps": "TaiOne の他のアプリを見る ↗",
+    "moreAppsLabel": "TaiOne の他のアプリを見る（新しいタブで開く）"
   },
   "ko": {
     "noAudio": "이 브라우저는 키 소리를 지원하지 않습니다.",
@@ -966,7 +1296,33 @@ const messages = {
     "zero": "0으로 나눌 수 없습니다",
     "range": "범위를 벗어난 숫자입니다",
     "usage": "최대 12자리까지 입력할 수 있으며 입력 순서대로 계산합니다. =을 다시 누르면 마지막 연산을 반복합니다. AC로 초기화합니다.",
-    "reuse": "기록에서 결과를 누르면 다시 사용할 수 있습니다. 최근 30개가 저장되며 페이지를 새로 고치거나 닫으면 사라집니다."
+    "reuse": "기록에서 결과를 누르면 다시 사용할 수 있습니다. 최근 30개가 저장되며 페이지를 새로 고치거나 닫으면 사라집니다.",
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "themes": "테마",
+    "themeClassic": "클래식",
+    "themeWalnut": "월넛 우드",
+    "themeSilver": "브러시드 실버",
+    "themeBlackgold": "블랙 골드",
+    "themeSeigaiha": "청해파",
+    "themeInkwash": "수묵 산수",
+    "themeGalaxy": "은하수 밤하늘",
+    "themeGold": "로열 골드",
+    "themeCyber": "사이버 테크",
+    "themeSoulred": "소울 레드",
+    "themeObsidian": "옵시디언 다크",
+    "themeRetro80": "레트로 80s",
+    "themeRainbow": "파스텔 무지개",
+    "themePhoto": "사용자 사진",
+    "moreApps": "TaiOne의 다른 앱 보기 ↗",
+    "moreAppsLabel": "TaiOne의 다른 앱 보기 (새 탭에서 열림)"
   },
   "es": {
     "noAudio": "Este navegador no admite sonidos de teclas.",
@@ -1036,7 +1392,33 @@ const messages = {
     "zero": "No se puede dividir entre cero",
     "range": "Número fuera de rango",
     "usage": "Introduce hasta 12 dígitos. Se calcula de izquierda a derecha. Pulsa = de nuevo para repetir la última operación o AC para empezar de nuevo.",
-    "reuse": "Toca un resultado del historial para usarlo. Se conservan los últimos 30 cálculos hasta que recargues o cierres la página."
+    "reuse": "Toca un resultado del historial para usarlo. Se conservan los últimos 30 cálculos hasta que recargues o cierres la página.",
+    "pastTitle": "Historial de versiones",
+    "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir",
+    "savePast": "Descargar",
+    "pastAll": "Ver todas las versiones",
+    "pastLoading": "Cargando…",
+    "pastEmpty": "No hay versiones anteriores disponibles.",
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "themes": "Temas",
+    "themeClassic": "Clásico",
+    "themeWalnut": "Nogal",
+    "themeSilver": "Plata cepillada",
+    "themeBlackgold": "Negro y oro",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Tinta y paisaje",
+    "themeGalaxy": "Galaxia",
+    "themeGold": "Oro real",
+    "themeCyber": "Cibertec",
+    "themeSoulred": "Rojo intenso",
+    "themeObsidian": "Obsidiana",
+    "themeRetro80": "Retro 80s",
+    "themeRainbow": "Arcoíris pastel",
+    "themePhoto": "Foto propia",
+    "moreApps": "Más aplicaciones de TaiOne ↗",
+    "moreAppsLabel": "Más aplicaciones de TaiOne (se abre en una pestaña nueva)"
   },
   "pt": {
     "noAudio": "Este navegador não aceita sons de teclas.",
@@ -1106,7 +1488,33 @@ const messages = {
     "zero": "Não é possível dividir por zero",
     "range": "Número fora do intervalo",
     "usage": "Digite até 12 dígitos. O cálculo é feito da esquerda para a direita. Pressione = novamente para repetir a última operação ou AC para recomeçar.",
-    "reuse": "Toque em um resultado no histórico para usá-lo. Os últimos 30 cálculos ficam disponíveis até recarregar ou fechar a página."
+    "reuse": "Toque em um resultado no histórico para usá-lo. Os últimos 30 cálculos ficam disponíveis até recarregar ou fechar a página.",
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir",
+    "savePast": "Baixar",
+    "pastAll": "Ver todas as versões",
+    "pastLoading": "Carregando…",
+    "pastEmpty": "Não há versões anteriores disponíveis.",
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "themes": "Temas",
+    "themeClassic": "Clássico",
+    "themeWalnut": "Nogueira",
+    "themeSilver": "Prata escovada",
+    "themeBlackgold": "Preto e ouro",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Aquarela nanquim",
+    "themeGalaxy": "Galáxia",
+    "themeGold": "Ouro real",
+    "themeCyber": "Cyber Tech",
+    "themeSoulred": "Vermelho intenso",
+    "themeObsidian": "Obsidiana",
+    "themeRetro80": "Retrô anos 80",
+    "themeRainbow": "Arco-íris pastel",
+    "themePhoto": "Foto própria",
+    "moreApps": "Mais aplicativos de TaiOne ↗",
+    "moreAppsLabel": "Mais aplicativos de TaiOne (abre em nova aba)"
   },
   "fr": {
     "noAudio": "Ce navigateur ne prend pas en charge les sons des touches.",
@@ -1176,7 +1584,33 @@ const messages = {
     "zero": "Division par zéro impossible",
     "range": "Nombre hors limites",
     "usage": "Saisissez jusqu’à 12 chiffres. Le calcul se fait de gauche à droite. Appuyez à nouveau sur = pour répéter la dernière opération ou sur AC pour recommencer.",
-    "reuse": "Touchez un résultat de l’historique pour le réutiliser. Les 30 derniers calculs sont conservés jusqu’à la fermeture ou au rechargement de la page."
+    "reuse": "Touchez un résultat de l’historique pour le réutiliser. Les 30 derniers calculs sont conservés jusqu’à la fermeture ou au rechargement de la page.",
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "themes": "Thèmes",
+    "themeClassic": "Classique",
+    "themeWalnut": "Noyer",
+    "themeSilver": "Argent brossé",
+    "themeBlackgold": "Noir et or",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Lavis d’encre",
+    "themeGalaxy": "Voie lactée",
+    "themeGold": "Or royal",
+    "themeCyber": "Cyber Tech",
+    "themeSoulred": "Rouge ardent",
+    "themeObsidian": "Obsidienne",
+    "themeRetro80": "Rétro 80s",
+    "themeRainbow": "Arc-en-ciel pastel",
+    "themePhoto": "Photo perso",
+    "moreApps": "Autres applications de TaiOne ↗",
+    "moreAppsLabel": "Autres applications de TaiOne (ouvre un nouvel onglet)"
   },
   "de": {
     "noAudio": "Dieser Browser unterstützt keine Tastentöne.",
@@ -1246,7 +1680,33 @@ const messages = {
     "zero": "Division durch null nicht möglich",
     "range": "Zahl außerhalb des Bereichs",
     "usage": "Bis zu 12 Stellen eingeben. Die Berechnung erfolgt von links nach rechts. Erneut = drücken, um den letzten Schritt zu wiederholen. AC setzt die Eingabe zurück.",
-    "reuse": "Ein Ergebnis im Verlauf antippen, um es zu übernehmen. Die letzten 30 Berechnungen bleiben bis zum Neuladen oder Schließen der Seite erhalten."
+    "reuse": "Ein Ergebnis im Verlauf antippen, um es zu übernehmen. Die letzten 30 Berechnungen bleiben bis zum Neuladen oder Schließen der Seite erhalten.",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "themes": "Designs",
+    "themeClassic": "Klassisch",
+    "themeWalnut": "Walnuss",
+    "themeSilver": "Gebürstetes Silber",
+    "themeBlackgold": "Schwarz & Gold",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Tuschelandschaft",
+    "themeGalaxy": "Sternengalaxie",
+    "themeGold": "Königsgold",
+    "themeCyber": "Cyber-Tech",
+    "themeSoulred": "Seelenrot",
+    "themeObsidian": "Obsidian-Dunkel",
+    "themeRetro80": "Retro 80er",
+    "themeRainbow": "Pastell-Regenbogen",
+    "themePhoto": "Eigenes Foto",
+    "moreApps": "Weitere Apps von TaiOne ↗",
+    "moreAppsLabel": "Weitere Apps von TaiOne (öffnet in neuem Tab)"
   },
   "it": {
     "noAudio": "Questo browser non supporta i suoni dei tasti.",
@@ -1316,7 +1776,33 @@ const messages = {
     "zero": "Impossibile dividere per zero",
     "range": "Numero fuori intervallo",
     "usage": "Inserisci fino a 12 cifre. I calcoli procedono da sinistra a destra. Premi di nuovo = per ripetere l’ultima operazione o AC per ricominciare.",
-    "reuse": "Tocca un risultato nella cronologia per riutilizzarlo. Gli ultimi 30 calcoli restano disponibili finché non ricarichi o chiudi la pagina."
+    "reuse": "Tocca un risultato nella cronologia per riutilizzarlo. Gli ultimi 30 calcoli restano disponibili finché non ricarichi o chiudi la pagina.",
+    "pastTitle": "Cronologia versioni",
+    "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri",
+    "savePast": "Scarica",
+    "pastAll": "Mostra tutte le versioni",
+    "pastLoading": "Caricamento…",
+    "pastEmpty": "Nessuna versione precedente disponibile.",
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "themes": "Temi",
+    "themeClassic": "Classico",
+    "themeWalnut": "Noce",
+    "themeSilver": "Argento spazzolato",
+    "themeBlackgold": "Nero e oro",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Paesaggio a inchiostro",
+    "themeGalaxy": "Galassia",
+    "themeGold": "Oro reale",
+    "themeCyber": "Cyber Tech",
+    "themeSoulred": "Rosso intenso",
+    "themeObsidian": "Ossidiana",
+    "themeRetro80": "Retrò anni ’80",
+    "themeRainbow": "Arcobaleno pastello",
+    "themePhoto": "Foto personale",
+    "moreApps": "Altre app di TaiOne ↗",
+    "moreAppsLabel": "Altre app di TaiOne (si apre in una nuova scheda)"
   },
   "ru": {
     "noAudio": "Браузер не поддерживает звуки клавиш.",
@@ -1386,7 +1872,33 @@ const messages = {
     "zero": "Делить на ноль нельзя",
     "range": "Число вне диапазона",
     "usage": "Введите до 12 цифр. Действия выполняются слева направо. Ещё раз нажмите = для повтора последнего действия или AC для сброса.",
-    "reuse": "Нажмите на результат в истории, чтобы использовать его снова. Последние 30 вычислений хранятся до перезагрузки или закрытия страницы."
+    "reuse": "Нажмите на результат в истории, чтобы использовать его снова. Последние 30 вычислений хранятся до перезагрузки или закрытия страницы.",
+    "pastTitle": "История версий",
+    "pastCurrent": "Текущая версия",
+    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
+    "openPast": "Открыть",
+    "savePast": "Скачать",
+    "pastAll": "Все версии",
+    "pastLoading": "Загрузка…",
+    "pastEmpty": "Нет доступных предыдущих версий.",
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "themes": "Темы",
+    "themeClassic": "Классика",
+    "themeWalnut": "Орех",
+    "themeSilver": "Матовое серебро",
+    "themeBlackgold": "Чёрный с золотом",
+    "themeSeigaiha": "Сэйгайха",
+    "themeInkwash": "Тушь и горы",
+    "themeGalaxy": "Звёздная галактика",
+    "themeGold": "Королевское золото",
+    "themeCyber": "Кибертех",
+    "themeSoulred": "Алый металлик",
+    "themeObsidian": "Обсидиан",
+    "themeRetro80": "Ретро 80-х",
+    "themeRainbow": "Пастельная радуга",
+    "themePhoto": "Своё фото",
+    "moreApps": "Другие приложения TaiOne ↗",
+    "moreAppsLabel": "Другие приложения TaiOne (откроется в новой вкладке)"
   },
   "tr": {
     "noAudio": "Bu tarayıcı tuş seslerini desteklemiyor.",
@@ -1456,7 +1968,33 @@ const messages = {
     "zero": "Sıfıra bölünemez",
     "range": "Sayı aralık dışında",
     "usage": "En fazla 12 basamak girin. İşlemler soldan sağa yapılır. Son işlemi tekrarlamak için tekrar = tuşuna, baştan başlamak için AC tuşuna basın.",
-    "reuse": "Yeniden kullanmak için geçmişteki bir sonuca dokunun. Son 30 işlem sayfayı yenileyene veya kapatana kadar saklanır."
+    "reuse": "Yeniden kullanmak için geçmişteki bir sonuca dokunun. Son 30 işlem sayfayı yenileyene veya kapatana kadar saklanır.",
+    "pastTitle": "Sürüm geçmişi",
+    "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
+    "openPast": "Aç",
+    "savePast": "İndir",
+    "pastAll": "Tüm sürümleri göster",
+    "pastLoading": "Yükleniyor…",
+    "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
+    "themes": "Temalar",
+    "themeClassic": "Klasik",
+    "themeWalnut": "Ceviz",
+    "themeSilver": "Fırçalanmış Gümüş",
+    "themeBlackgold": "Siyah ve Altın",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Mürekkep Manzara",
+    "themeGalaxy": "Yıldızlı Galaksi",
+    "themeGold": "Kraliyet Altını",
+    "themeCyber": "Siber Teknoloji",
+    "themeSoulred": "Ateş Kırmızısı",
+    "themeObsidian": "Obsidyen Koyu",
+    "themeRetro80": "Retro 80’ler",
+    "themeRainbow": "Pastel Gökkuşağı",
+    "themePhoto": "Özel Fotoğraf",
+    "moreApps": "TaiOne’un diğer uygulamaları ↗",
+    "moreAppsLabel": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)"
   },
   "ar": {
     "noAudio": "هذا المتصفح لا يدعم أصوات الأزرار.",
@@ -1526,7 +2064,33 @@ const messages = {
     "zero": "لا يمكن القسمة على صفر",
     "range": "العدد خارج النطاق",
     "usage": "أدخل حتى 12 رقمًا. تُنفّذ العمليات حسب ترتيب الإدخال. اضغط على = مرة أخرى لتكرار العملية الأخيرة أو على AC للبدء من جديد.",
-    "reuse": "اضغط على نتيجة في السجل لاستخدامها مجددًا. تُحفظ آخر 30 عملية حتى تعيد تحميل الصفحة أو تغلقها."
+    "reuse": "اضغط على نتيجة في السجل لاستخدامها مجددًا. تُحفظ آخر 30 عملية حتى تعيد تحميل الصفحة أو تغلقها.",
+    "pastTitle": "سجل الإصدارات",
+    "pastCurrent": "الإصدار الحالي",
+    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
+    "openPast": "فتح",
+    "savePast": "تنزيل",
+    "pastAll": "عرض كل الإصدارات",
+    "pastLoading": "جارٍ التحميل…",
+    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
+    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
+    "themes": "السمات",
+    "themeClassic": "كلاسيكي",
+    "themeWalnut": "خشب الجوز",
+    "themeSilver": "فضي مصقول",
+    "themeBlackgold": "أسود وذهبي",
+    "themeSeigaiha": "موجات سيغايها",
+    "themeInkwash": "لوحة حبر",
+    "themeGalaxy": "مجرة النجوم",
+    "themeGold": "ذهب ملكي",
+    "themeCyber": "تقنية سايبر",
+    "themeSoulred": "أحمر قرمزي",
+    "themeObsidian": "أسود داكن",
+    "themeRetro80": "كلاسيكي الثمانينات",
+    "themeRainbow": "قوس قزح باستيل",
+    "themePhoto": "صورة مخصصة",
+    "moreApps": "تطبيقات أخرى من TaiOne ↗",
+    "moreAppsLabel": "تطبيقات أخرى من TaiOne (يفتح في علامة تبويب جديدة)"
   },
   "hi": {
     "noAudio": "यह ब्राउज़र बटन की ध्वनि का समर्थन नहीं करता।",
@@ -1596,7 +2160,33 @@ const messages = {
     "zero": "शून्य से भाग नहीं दे सकते",
     "range": "संख्या सीमा से बाहर है",
     "usage": "12 अंक तक दर्ज करें। गणना बाएँ से दाएँ होती है। अंतिम क्रिया दोहराने के लिए फिर से = दबाएँ। फिर से शुरू करने के लिए AC दबाएँ।",
-    "reuse": "इतिहास में किसी परिणाम को फिर इस्तेमाल करने के लिए उस पर टैप करें। पेज दोबारा लोड करने या बंद करने तक पिछली 30 गणनाएँ रहती हैं।"
+    "reuse": "इतिहास में किसी परिणाम को फिर इस्तेमाल करने के लिए उस पर टैप करें। पेज दोबारा लोड करने या बंद करने तक पिछली 30 गणनाएँ रहती हैं।",
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "मौजूदा संस्करण",
+    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड करें",
+    "pastAll": "सभी संस्करण दिखाएँ",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
+    "themes": "थीम",
+    "themeClassic": "क्लासिक",
+    "themeWalnut": "अखरोट लकड़ी",
+    "themeSilver": "ब्रश्ड सिल्वर",
+    "themeBlackgold": "ब्लैक और गोल्ड",
+    "themeSeigaiha": "सेइगाइहा लहर",
+    "themeInkwash": "स्याही चित्रकला",
+    "themeGalaxy": "तारों भरी आकाशगंगा",
+    "themeGold": "रॉयल गोल्ड",
+    "themeCyber": "साइबर टेक",
+    "themeSoulred": "सोल रेड",
+    "themeObsidian": "ओब्सीडियन डार्क",
+    "themeRetro80": "रेट्रो 1980",
+    "themeRainbow": "पेस्टल इंद्रधनुष",
+    "themePhoto": "कस्टम फ़ोटो",
+    "moreApps": "TaiOne के अन्य ऐप देखें ↗",
+    "moreAppsLabel": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)"
   },
   "bn": {
     "noAudio": "এই ব্রাউজারে বোতামের শব্দ চলে না।",
@@ -1666,7 +2256,33 @@ const messages = {
     "zero": "শূন্য দিয়ে ভাগ করা যায় না",
     "range": "সংখ্যা সীমার বাইরে",
     "usage": "সর্বোচ্চ ১২টি অঙ্ক লিখুন। বাম থেকে ডানে হিসাব হয়। শেষ কাজটি আবার করতে = চাপুন। নতুন করে শুরু করতে AC চাপুন।",
-    "reuse": "আবার ব্যবহার করতে ইতিহাসের কোনো ফলে ট্যাপ করুন। পেজ রিলোড বা বন্ধ করা পর্যন্ত শেষ ৩০টি হিসাব থাকে।"
+    "reuse": "আবার ব্যবহার করতে ইতিহাসের কোনো ফলে ট্যাপ করুন। পেজ রিলোড বা বন্ধ করা পর্যন্ত শেষ ৩০টি হিসাব থাকে।",
+    "pastTitle": "সংস্করণের ইতিহাস",
+    "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
+    "openPast": "খুলুন",
+    "savePast": "ডাউনলোড",
+    "pastAll": "সব সংস্করণ দেখুন",
+    "pastLoading": "লোড হচ্ছে…",
+    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
+    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
+    "themes": "থিম",
+    "themeClassic": "ক্লাসিক",
+    "themeWalnut": "আখরোট কাঠ",
+    "themeSilver": "ব্রাশড সিলভার",
+    "themeBlackgold": "কালো ও সোনালি",
+    "themeSeigaiha": "সেইগাইহা ঢেউ",
+    "themeInkwash": "কালির জলছবি",
+    "themeGalaxy": "তারাময় ছায়াপথ",
+    "themeGold": "রয়্যাল গোল্ড",
+    "themeCyber": "সাইবার টেক",
+    "themeSoulred": "সোল রেড",
+    "themeObsidian": "অবসিডিয়ান ডার্ক",
+    "themeRetro80": "রেট্রো ৮০-এর দশক",
+    "themeRainbow": "প্যাস্টেল রংধনু",
+    "themePhoto": "নিজের ছবি",
+    "moreApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
+    "moreAppsLabel": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)"
   },
   "id": {
     "noAudio": "Peramban ini tidak mendukung suara tombol.",
@@ -1736,7 +2352,33 @@ const messages = {
     "zero": "Tidak dapat membagi dengan nol",
     "range": "Angka di luar rentang",
     "usage": "Masukkan hingga 12 digit. Perhitungan dilakukan dari kiri ke kanan. Tekan = lagi untuk mengulangi operasi terakhir atau AC untuk memulai ulang.",
-    "reuse": "Ketuk hasil di riwayat untuk menggunakannya lagi. Sebanyak 30 perhitungan terakhir disimpan hingga halaman dimuat ulang atau ditutup."
+    "reuse": "Ketuk hasil di riwayat untuk menggunakannya lagi. Sebanyak 30 perhitungan terakhir disimpan hingga halaman dimuat ulang atau ditutup.",
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "themes": "Tema",
+    "themeClassic": "Klasik",
+    "themeWalnut": "Kayu Kenari",
+    "themeSilver": "Perak Sikat",
+    "themeBlackgold": "Hitam & Emas",
+    "themeSeigaiha": "Seigaiha",
+    "themeInkwash": "Lukisan Tinta",
+    "themeGalaxy": "Galaksi Bintang",
+    "themeGold": "Emas Mewah",
+    "themeCyber": "Cyber Tech",
+    "themeSoulred": "Merah Menyala",
+    "themeObsidian": "Obsidian Gelap",
+    "themeRetro80": "Retro 80-an",
+    "themeRainbow": "Pelangi Pastel",
+    "themePhoto": "Foto Sendiri",
+    "moreApps": "Aplikasi lain dari TaiOne ↗",
+    "moreAppsLabel": "Aplikasi lain dari TaiOne (buka di tab baru)"
   },
   "vi": {
     "noAudio": "Trình duyệt này không hỗ trợ âm thanh phím.",
@@ -1806,7 +2448,33 @@ const messages = {
     "zero": "Không thể chia cho 0",
     "range": "Số vượt quá phạm vi",
     "usage": "Nhập tối đa 12 chữ số. Phép tính được thực hiện từ trái sang phải. Nhấn = lần nữa để lặp lại phép tính cuối hoặc AC để bắt đầu lại.",
-    "reuse": "Chạm vào kết quả trong lịch sử để dùng lại. 30 phép tính gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang."
+    "reuse": "Chạm vào kết quả trong lịch sử để dùng lại. 30 phép tính gần nhất được giữ cho đến khi bạn tải lại hoặc đóng trang.",
+    "pastTitle": "Lịch sử phiên bản",
+    "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
+    "openPast": "Mở",
+    "savePast": "Tải xuống",
+    "pastAll": "Hiện tất cả phiên bản",
+    "pastLoading": "Đang tải…",
+    "pastEmpty": "Chưa có phiên bản cũ.",
+    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
+    "themes": "Chủ đề",
+    "themeClassic": "Cổ điển",
+    "themeWalnut": "Gỗ óc chó",
+    "themeSilver": "Bạc xước",
+    "themeBlackgold": "Đen & Vàng",
+    "themeSeigaiha": "Sóng Seigaiha",
+    "themeInkwash": "Thủy mặc",
+    "themeGalaxy": "Ngân hà",
+    "themeGold": "Vàng hoàng gia",
+    "themeCyber": "Công nghệ Cyber",
+    "themeSoulred": "Đỏ rực lửa",
+    "themeObsidian": "Đen tuyền",
+    "themeRetro80": "Cổ điển 80s",
+    "themeRainbow": "Cầu vồng pastel",
+    "themePhoto": "Ảnh tùy chỉnh",
+    "moreApps": "Xem thêm ứng dụng của TaiOne ↗",
+    "moreAppsLabel": "Xem thêm ứng dụng của TaiOne (mở trong tab mới)"
   },
   "th": {
     "noAudio": "เบราว์เซอร์นี้ไม่รองรับเสียงปุ่ม",
@@ -1876,7 +2544,33 @@ const messages = {
     "zero": "หารด้วยศูนย์ไม่ได้",
     "range": "ตัวเลขเกินช่วงที่รองรับ",
     "usage": "ป้อนตัวเลขได้สูงสุด 12 หลัก คำนวณจากซ้ายไปขวา กด = อีกครั้งเพื่อทำซ้ำขั้นตอนล่าสุด หรือกด AC เพื่อเริ่มใหม่",
-    "reuse": "แตะผลลัพธ์ในประวัติเพื่อใช้อีกครั้ง ระบบเก็บการคำนวณ 30 ครั้งล่าสุดไว้จนกว่าจะโหลดหน้าใหม่หรือปิดหน้า"
+    "reuse": "แตะผลลัพธ์ในประวัติเพื่อใช้อีกครั้ง ระบบเก็บการคำนวณ 30 ครั้งล่าสุดไว้จนกว่าจะโหลดหน้าใหม่หรือปิดหน้า",
+    "pastTitle": "ประวัติเวอร์ชัน",
+    "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด",
+    "savePast": "ดาวน์โหลด",
+    "pastAll": "แสดงทุกเวอร์ชัน",
+    "pastLoading": "กำลังโหลด…",
+    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "themes": "ธีม",
+    "themeClassic": "คลาสสิก",
+    "themeWalnut": "ไม้วอลนัต",
+    "themeSilver": "เงินปัดเงา",
+    "themeBlackgold": "ดำทองหนังแท้",
+    "themeSeigaiha": "คลื่นเซไกฮะ",
+    "themeInkwash": "ภาพพู่กันหมึก",
+    "themeGalaxy": "ทางช้างเผือก",
+    "themeGold": "ทองคำหรูหรา",
+    "themeCyber": "ไซเบอร์เทค",
+    "themeSoulred": "แดงเร่าร้อน",
+    "themeObsidian": "ดำออบซิเดียน",
+    "themeRetro80": "เรโทรยุค 80",
+    "themeRainbow": "สายรุ้งพาสเทล",
+    "themePhoto": "รูปภาพเอง",
+    "moreApps": "ดูแอปอื่นของ TaiOne ↗",
+    "moreAppsLabel": "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)"
   }
 };
 
@@ -2309,12 +3003,273 @@ if (typeof module !== 'undefined') module.exports = { Calculator, pretty };
 const personalization = (() => {
   const $ = id => document.getElementById(id);
   const main = document.querySelector('main');
+  const mainPaper = main.querySelector('.paper');
   const studio = $('studio');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const keys = [...$('keys').children];
   const names = keys.map(button => button.dataset.key);
   const sliders = ['zoom', 'brightness', 'transparency', 'volume'];
+
+  const THEMES = [
+    {
+      id: 'classic', label: 'themeClassic', meta: '#eeece5',
+      swatch: 'linear-gradient(135deg,#f6f5f0,#e8e6df)',
+      dots: ['#fffefa', '#53625e', '#d65b31']
+    },
+    {
+      id: 'walnut', label: 'themeWalnut', meta: '#4c2c16',
+      swatch: 'linear-gradient(135deg,#6b3e1f,#462612 55%,#5c3419)',
+      dots: ['#f5ecda', '#4a2a14', '#c96210'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-wal-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6b3e1e"/><stop offset="28%" stop-color="#4e2b14"/>
+            <stop offset="56%" stop-color="#62381c"/><stop offset="82%" stop-color="#452511"/><stop offset="100%" stop-color="#583118"/>
+          </linearGradient>
+          <filter id="t-wal-f"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.24" numOctaves="3" seed="7"/>
+            <feColorMatrix values="0.35 0 0 0 0.22  0.22 0 0 0 0.11  0.1 0 0 0 0.04  0 0 0 0.42 0"/></filter>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-wal-g)"/>
+        <rect width="400" height="720" filter="url(#t-wal-f)"/>
+        <g stroke="#291206" stroke-opacity=".22" fill="none" stroke-width="2">
+          <path d="M0 70q120-12 240 6t160-8M0 165q140 10 260-7t140 5M0 280q110-14 230 9t170-6M0 410q150 12 270-9t130 7M0 540q130-10 250 8t150-5M0 645q140 8 260-6t140 4"/>
+        </g>
+      </svg>`
+    },
+    {
+      id: 'silver', label: 'themeSilver', meta: '#cfd3d8',
+      swatch: 'linear-gradient(135deg,#e7eaee,#b8bec6 55%,#dce0e5)',
+      dots: ['#42454a', '#e4e6ea', '#c73423'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-sil-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e3e6ea"/><stop offset="30%" stop-color="#c3c8cf"/>
+            <stop offset="55%" stop-color="#eceff2"/><stop offset="80%" stop-color="#b7bdc5"/><stop offset="100%" stop-color="#d5d9df"/>
+          </linearGradient>
+          <filter id="t-sil-f"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.58" numOctaves="2" seed="3"/>
+            <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.37  0 0 0 0 0.4  0 0 0 0.16 0"/></filter>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-sil-g)"/>
+        <rect width="400" height="720" filter="url(#t-sil-f)"/>
+      </svg>`
+    },
+    {
+      id: 'blackgold', label: 'themeBlackgold', meta: '#171719',
+      swatch: 'linear-gradient(135deg,#252529,#111113)',
+      dots: ['#26262a', '#d8b45c', '#ab3817'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="t-bg-g" cx="30%" cy="18%" r="85%">
+            <stop offset="0%" stop-color="#28282c"/><stop offset="60%" stop-color="#151517"/><stop offset="100%" stop-color="#0d0d0f"/>
+          </radialGradient>
+          <filter id="t-bg-f"><feTurbulence type="fractalNoise" baseFrequency="0.52" numOctaves="3" seed="11"/>
+            <feColorMatrix values="0.2 0 0 0 0.08  0.2 0 0 0 0.08  0.2 0 0 0 0.09  0 0 0 0.28 0"/></filter>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-bg-g)"/>
+        <rect width="400" height="720" filter="url(#t-bg-f)"/>
+      </svg>`
+    },
+    {
+      id: 'seigaiha', label: 'themeSeigaiha', meta: '#163664',
+      swatch: 'linear-gradient(135deg,#25528c,#132f5a)',
+      dots: ['#5a82b5', '#1b3d70', '#c85024'],
+      svg: () => `<svg class="scene" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <pattern id="t-sei-p" width="60" height="30" patternUnits="userSpaceOnUse">
+            <rect width="60" height="30" fill="#153562"/>
+            <g fill="#1b4379" stroke="#7aa4d4" stroke-width="1.25" stroke-opacity=".58">
+              <circle cx="0" cy="30" r="28"/><circle cx="0" cy="30" r="21"/><circle cx="0" cy="30" r="14"/><circle cx="0" cy="30" r="7"/>
+              <circle cx="60" cy="30" r="28"/><circle cx="60" cy="30" r="21"/><circle cx="60" cy="30" r="14"/><circle cx="60" cy="30" r="7"/>
+              <circle cx="30" cy="15" r="28"/><circle cx="30" cy="15" r="21"/><circle cx="30" cy="15" r="14"/><circle cx="30" cy="15" r="7"/>
+              <circle cx="0" cy="0" r="28"/><circle cx="0" cy="0" r="21"/><circle cx="0" cy="0" r="14"/><circle cx="0" cy="0" r="7"/>
+              <circle cx="60" cy="0" r="28"/><circle cx="60" cy="0" r="21"/><circle cx="60" cy="0" r="14"/><circle cx="60" cy="0" r="7"/>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#t-sei-p)"/>
+      </svg>`
+    },
+    {
+      id: 'inkwash', label: 'themeInkwash', meta: '#ede8da',
+      swatch: 'linear-gradient(180deg,#f1ede0,#c7d5c6 62%,#8aa68d)',
+      dots: ['#f7f4eb', '#527355', '#ba442b'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-ink-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f2eee2"/><stop offset="55%" stop-color="#e8e6da"/><stop offset="100%" stop-color="#d8dfd4"/>
+          </linearGradient>
+          <linearGradient id="t-ink-m1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7c9a8d" stop-opacity=".55"/><stop offset="100%" stop-color="#dce4dc" stop-opacity=".1"/>
+          </linearGradient>
+          <linearGradient id="t-ink-m2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5d7f71" stop-opacity=".68"/><stop offset="100%" stop-color="#c6d5c9" stop-opacity=".15"/>
+          </linearGradient>
+          <linearGradient id="t-ink-m3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#436154" stop-opacity=".82"/><stop offset="100%" stop-color="#7c9684" stop-opacity=".4"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-ink-bg)"/>
+        <path d="M-20 130 Q70 55 155 105 T310 68 Q365 48 420 98 L420 260 L-20 260Z" fill="url(#t-ink-m1)"/>
+        <path d="M-20 250 Q95 165 190 220 T360 185 L420 215 L420 430 L-20 430Z" fill="url(#t-ink-m2)"/>
+        <path d="M-20 465 Q80 390 175 438 T340 405 Q385 390 420 420 L420 620 L-20 620Z" fill="url(#t-ink-m2)"/>
+        <path d="M-20 635 Q65 560 155 605 T295 628 Q355 595 420 635 L420 730 L-20 730Z" fill="url(#t-ink-m3)"/>
+        <g fill="#355242" opacity=".78">
+          <path d="M96 630 l-3-42 h6z"/><ellipse cx="96" cy="586" rx="22" ry="7"/><ellipse cx="86" cy="596" rx="16" ry="5"/><ellipse cx="107" cy="598" rx="14" ry="5"/>
+          <path d="M298 665 l-2.5-34 h5z"/><ellipse cx="298" cy="630" rx="18" ry="6"/><ellipse cx="288" cy="639" rx="13" ry="4.5"/><ellipse cx="309" cy="640" rx="12" ry="4"/>
+        </g>
+        <ellipse cx="200" cy="510" rx="230" ry="38" fill="#f2eee2" opacity=".42"/>
+      </svg>`
+    },
+    {
+      id: 'galaxy', label: 'themeGalaxy', meta: '#0b1736',
+      swatch: 'linear-gradient(135deg,#0d1b3f,#48377c 52%,#142854)',
+      dots: ['#324d8c', '#20366c', '#6c97d8'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-gal-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#07112b"/><stop offset="50%" stop-color="#132552"/><stop offset="100%" stop-color="#0a1636"/>
+          </linearGradient>
+          <radialGradient id="t-gal-n1" cx="72%" cy="18%" r="48%">
+            <stop offset="0%" stop-color="#9e78e8" stop-opacity=".55"/><stop offset="48%" stop-color="#4858a8" stop-opacity=".28"/><stop offset="100%" stop-color="#0a1636" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="t-gal-n2" cx="46%" cy="54%" r="52%">
+            <stop offset="0%" stop-color="#b48cf5" stop-opacity=".46"/><stop offset="45%" stop-color="#4267b8" stop-opacity=".26"/><stop offset="100%" stop-color="#0a1636" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-gal-bg)"/>
+        <rect width="400" height="720" fill="url(#t-gal-n1)"/>
+        <rect width="400" height="720" fill="url(#t-gal-n2)"/>
+        <g fill="#ffffff">
+          <circle cx="42" cy="48" r="1.4" opacity=".85"/><circle cx="118" cy="34" r="1" opacity=".7"/><circle cx="215" cy="52" r="1.6" opacity=".9"/>
+          <circle cx="288" cy="28" r="1.8" opacity=".95"/><circle cx="348" cy="64" r="1.2" opacity=".8"/><circle cx="312" cy="112" r="1.4" opacity=".85"/>
+          <circle cx="76" cy="128" r="1.1" opacity=".65"/><circle cx="164" cy="155" r="1.5" opacity=".8"/><circle cx="256" cy="188" r="1.9" opacity=".95"/>
+          <circle cx="332" cy="235" r="1.3" opacity=".8"/><circle cx="52" cy="245" r="1.5" opacity=".75"/><circle cx="188" cy="295" r="1.7" opacity=".9"/>
+          <circle cx="242" cy="342" r="1.2" opacity=".85"/><circle cx="94" cy="382" r="1.4" opacity=".7"/><circle cx="310" cy="415" r="1.6" opacity=".85"/>
+          <circle cx="152" cy="448" r="1.8" opacity=".9"/><circle cx="206" cy="495" r="1.3" opacity=".8"/><circle cx="64" cy="520" r="1.5" opacity=".85"/>
+          <circle cx="352" cy="535" r="1.4" opacity=".75"/><circle cx="128" cy="575" r="1.2" opacity=".8"/><circle cx="268" cy="590" r="1.5" opacity=".85"/>
+          <circle cx="222" cy="240" r="2.3" opacity=".95"/><circle cx="176" cy="396" r="2.2" opacity=".9"/>
+        </g>
+        <path d="M0 720 V660 L14 676 L26 638 L42 674 L58 646 L76 682 L94 654 L112 686 L132 664 L152 690 L176 672 L198 692 L222 666 L246 686 L268 646 L288 678 L308 634 L328 672 L348 644 L368 676 L386 648 L400 672 V720Z" fill="#050b1c"/>
+      </svg>`
+    },
+    {
+      id: 'gold', label: 'themeGold', meta: '#cfa134',
+      swatch: 'linear-gradient(135deg,#fae7a6,#c79222 50%,#f5da82)',
+      dots: ['#1f1b13', '#e6be56', '#a81d2c'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-gld-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7e29a"/><stop offset="28%" stop-color="#c99527"/>
+            <stop offset="52%" stop-color="#fbe9ad"/><stop offset="78%" stop-color="#b57f18"/><stop offset="100%" stop-color="#e8c35f"/>
+          </linearGradient>
+          <filter id="t-gld-f"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.5" numOctaves="2" seed="9"/>
+            <feColorMatrix values="0.3 0 0 0 0.25  0.22 0 0 0 0.16  0.05 0 0 0 0  0 0 0 0.16 0"/></filter>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-gld-g)"/>
+        <rect width="400" height="720" filter="url(#t-gld-f)"/>
+        <g fill="#fffbe6" opacity=".6">
+          <path d="M72 68l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+          <path d="M332 146l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+          <path d="M348 625l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/>
+        </g>
+      </svg>`
+    },
+    {
+      id: 'cyber', label: 'themeCyber', meta: '#131922',
+      swatch: 'linear-gradient(135deg,#1d2635,#0e131b)',
+      dots: ['#242d3b', '#125369', '#d93b58'],
+      svg: () => `<svg class="scene" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <pattern id="t-cyb-p" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect width="12" height="12" fill="#131922"/>
+            <rect width="5" height="12" fill="#1c2533"/>
+            <line x1="5" y1="0" x2="5" y2="12" stroke="#3be8ff" stroke-opacity=".08" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#t-cyb-p)"/>
+      </svg>`
+    },
+    {
+      id: 'soulred', label: 'themeSoulred', meta: '#7a0a16',
+      swatch: 'linear-gradient(135deg,#c91628,#630711 65%,#9e0e1e)',
+      dots: ['#241b1d', '#961220', '#e02430'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-red-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3c040b"/><stop offset="36%" stop-color="#9e0c1d"/>
+            <stop offset="60%" stop-color="#cc182b"/><stop offset="85%" stop-color="#6e0713"/><stop offset="100%" stop-color="#360309"/>
+          </linearGradient>
+          <radialGradient id="t-red-s" cx="28%" cy="22%" r="65%">
+            <stop offset="0%" stop-color="#ff6b78" stop-opacity=".35"/><stop offset="55%" stop-color="#c81428" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-red-g)"/>
+        <rect width="400" height="720" fill="url(#t-red-s)"/>
+      </svg>`
+    },
+    {
+      id: 'obsidian', label: 'themeObsidian', meta: '#121315',
+      swatch: 'linear-gradient(135deg,#202226,#0e0f11)',
+      dots: ['#222428', '#31353b', '#3b514c'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-obs-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1c1f"/><stop offset="50%" stop-color="#121315"/><stop offset="100%" stop-color="#0c0d0f"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-obs-g)"/>
+      </svg>`
+    },
+    {
+      id: 'retro80', label: 'themeRetro80', meta: '#c4bfb0',
+      swatch: 'linear-gradient(135deg,#d1ccbe,#b0aa99)',
+      dots: ['#e0dcd0', '#6d6a62', '#9e4731'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-ret-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cfc9ba"/><stop offset="50%" stop-color="#c2bdb0"/><stop offset="100%" stop-color="#b4afa0"/>
+          </linearGradient>
+          <filter id="t-ret-f"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="17"/>
+            <feColorMatrix values="0.2 0 0 0 0.25  0.2 0 0 0 0.24  0.18 0 0 0 0.2  0 0 0 0.14 0"/></filter>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-ret-g)"/>
+        <rect width="400" height="720" filter="url(#t-ret-f)"/>
+      </svg>`
+    },
+    {
+      id: 'rainbow', label: 'themeRainbow', meta: '#ffd2e4',
+      swatch: 'linear-gradient(135deg,#ffc8dc,#fff0b3 32%,#bff0d8 64%,#d8c4ff)',
+      dots: ['#fff7fc', '#b388eb', '#f05a98'],
+      svg: () => `<svg class="scene" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="t-rbw-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffc9df"/><stop offset="25%" stop-color="#fff1b8"/>
+            <stop offset="50%" stop-color="#c4f2db"/><stop offset="75%" stop-color="#c4e4ff"/><stop offset="100%" stop-color="#e2c8ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="720" fill="url(#t-rbw-g)"/>
+        <g fill="#ffffff" opacity=".68">
+          <circle cx="58" cy="76" r="14" opacity=".28"/><circle cx="344" cy="112" r="20" opacity=".25"/>
+          <circle cx="88" cy="430" r="18" opacity=".24"/><circle cx="326" cy="590" r="22" opacity=".26"/>
+          <path d="M52 54l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path d="M342 78l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/>
+          <path d="M362 340l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+          <path d="M44 585l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path d="M210 660l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </g>
+      </svg>`
+    },
+    {
+      id: 'photo', label: 'themePhoto', meta: '#eeece5',
+      swatch: 'linear-gradient(135deg,#c9dfd2,#efe9d6)',
+      dots: ['#fffefa', '#53625e', '#d65b31']
+    }
+  ];
+  const THEME_MAP = new Map(THEMES.map(item => [item.id, item]));
+  const THEME_CLASSES = THEMES.map(item => 't-' + item.id);
+
   const defaults = () => ({
-    format: 'calculator-1', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
+    format: 'calculator-1', theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
     transparency: 0, ink: '', sounds: {}, mute: false, volume: 80
   });
   const sampleRate = 22050;
@@ -2322,12 +3277,46 @@ const personalization = (() => {
   const label = button => button.textContent.trim() || '⌫';
   let settings = defaults(), image, db, t;
   let key = '7', audio, gain, recording, busy = false;
+  let renderedTheme = '';
   const buffers = new Map();
   const supportsAudio = !!((window.AudioContext || window.webkitAudioContext) && window.OfflineAudioContext);
   const tell = field => { $('notice').textContent = t[field] || ''; };
   const temporary = () => { $('storageWarning').hidden = false; };
   const clamp = n => Math.min(1, Math.max(0, n));
   const valid = condition => { if (!condition) throw Error('Invalid media or settings'); };
+
+  // Build the 14 appearance cards (Classic + 12 built-in themes + Custom Photo).
+  const themeButtons = new Map();
+  const grid = $('themeGrid');
+  for (const item of THEMES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'themeCard';
+    btn.dataset.theme = item.id;
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', 'false');
+    const preview = document.createElement('span');
+    preview.className = 'swatch';
+    preview.style.background = item.swatch;
+    for (const dotColor of item.dots) {
+      const dot = document.createElement('i');
+      dot.style.background = dotColor;
+      preview.append(dot);
+    }
+    const caption = document.createElement('span');
+    caption.className = 'themeName';
+    caption.dataset.text = item.label;
+    btn.append(preview, caption);
+    btn.onclick = () => {
+      if (settings.theme === item.id) return;
+      settings.theme = item.id;
+      paint();
+      syncKeys();
+      save();
+    };
+    grid.append(btn);
+    themeButtons.set(item.id, btn);
+  }
 
   function openStore() {
     return new Promise((resolve, reject) => {
@@ -2353,16 +3342,18 @@ const personalization = (() => {
     } catch { temporary(); }
   }
 
-  // Apply the same cover crop to the preview and the full calculator case.
+  // Apply the same cover crop to the preview and the full calculator case when using Custom Photo.
   function layout() {
     const crop = $('crop');
     const aspect = main.clientWidth / main.clientHeight;
     crop.style.aspectRatio = String(aspect);
     crop.style.maxWidth = aspect * 290 + 'px';
     if (!image) return;
-    for (const box of [main, crop]) {
+    const boxes = settings.theme === 'photo' ? [main, crop] : [crop];
+    for (const box of boxes) {
       const paper = box.querySelector('.paper');
       const w = box.clientWidth, h = box.clientHeight;
+      if (!w || !h) continue;
       const scale = Math.max(w / image.width, h / image.height) * settings.zoom / 100;
       paper.style.backgroundSize = image.width * scale + 'px ' + image.height * scale + 'px';
       paper.style.backgroundPosition = settings.x * 100 + '% ' + settings.y * 100 + '%';
@@ -2399,7 +3390,22 @@ const personalization = (() => {
   };
 
   function paint() {
-    main.classList.toggle('photo', !!image);
+    const theme = THEME_MAP.get(settings.theme) || THEMES[0];
+    const isPhoto = theme.id === 'photo';
+    const isBuiltIn = !isPhoto && theme.id !== 'classic';
+
+    main.classList.remove(...THEME_CLASSES);
+    document.body.classList.remove(...THEME_CLASSES);
+    if (isBuiltIn) {
+      main.classList.add('t-' + theme.id);
+      document.body.classList.add('t-' + theme.id);
+    }
+    if (themeMeta) themeMeta.content = theme.meta;
+
+    for (const [id, btn] of themeButtons) btn.setAttribute('aria-checked', String(id === theme.id));
+    $('customControls').hidden = !isPhoto;
+
+    main.classList.toggle('photo', isPhoto && !!image);
     $('crop').classList.toggle('movable', !!image);
     $('crop').tabIndex = image ? 0 : -1;
     $('dragTip').hidden = !image;
@@ -2413,22 +3419,46 @@ const personalization = (() => {
     }
     $('ink').value = settings.ink || '#30342f';
     $('autoInk').disabled = !settings.ink;
-    document.body.style.setProperty('--opacity', 1 - settings.transparency / 100);
-    document.body.style.setProperty('--ink', settings.ink);
-    for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
-      const color = getComputedStyle(button).color.match(/\d+/g).map(Number);
-      const dark = color[0]*.299 + color[1]*.587 + color[2]*.114 < 145;
-      button.style.setProperty('--outline', dark ? '#fff' : '#151916');
-      button.classList.toggle('outlined', !!settings.ink || settings.transparency > 0);
+
+    if (renderedTheme !== theme.id) {
+      mainPaper.innerHTML = theme.svg ? theme.svg() : '';
+      renderedTheme = theme.id;
     }
+    if (isPhoto) {
+      mainPaper.style.backgroundImage = image ? 'url("' + settings.photo + '")' : '';
+      document.body.style.setProperty('--opacity', 1 - settings.transparency / 100);
+      document.body.style.setProperty('--ink', settings.ink);
+      for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
+        const color = getComputedStyle(button).color.match(/\d+/g).map(Number);
+        const dark = color[0]*.299 + color[1]*.587 + color[2]*.114 < 145;
+        button.style.setProperty('--outline', dark ? '#fff' : '#151916');
+        button.classList.toggle('outlined', !!settings.ink || settings.transparency > 0);
+      }
+    } else {
+      mainPaper.style.backgroundImage = '';
+      mainPaper.style.backgroundSize = '';
+      mainPaper.style.backgroundPosition = '';
+      mainPaper.style.filter = '';
+      document.body.style.removeProperty('--opacity');
+      document.body.style.removeProperty('--ink');
+      for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
+        button.style.removeProperty('--outline');
+        button.classList.remove('outlined');
+      }
+    }
+
     $('mute').checked = settings.mute;
     if (gain) gain.gain.value = settings.mute ? 0 : settings.volume / 100;
     layout();
   }
   function setPhoto(next) {
     image = next;
-    for (const paper of document.querySelectorAll('.paper')) {
-      paper.style.backgroundImage = image ? 'url("' + settings.photo + '")' : '';
+    const cropPaper = $('crop').querySelector('.paper');
+    cropPaper.style.backgroundImage = image ? 'url("' + settings.photo + '")' : '';
+    if (!image) {
+      cropPaper.style.backgroundSize = '';
+      cropPaper.style.backgroundPosition = '';
+      cropPaper.style.filter = '';
     }
     paint();
   }
@@ -2451,6 +3481,7 @@ const personalization = (() => {
     for (const id of ['importSound','choosePhoto','importSettings','resetSettings']) $(id).disabled = locked;
     if (!supportsAudio) $('importSound').disabled = true;
     for (const button of $('sections').children) button.disabled = locked;
+    for (const btn of themeButtons.values()) btn.disabled = locked;
   }
 
   function update(change) {
@@ -2581,7 +3612,7 @@ const personalization = (() => {
     const photo = await photoData(file);
     const next = await loadImage(photo);
     if (image && !confirm(t.replace)) return;
-    Object.assign(settings, {photo, zoom:100, brightness:100, x:.5, y:.5});
+    Object.assign(settings, {theme:'photo', photo, zoom:100, brightness:100, x:.5, y:.5});
     setPhoto(next);
     save();
   });
@@ -2681,6 +3712,12 @@ const personalization = (() => {
       pic = await loadImage(data.photo);
       valid(pic.width <= 2400 && pic.height <= 2400);
       next.photo = data.photo;
+    }
+    if (data.theme === undefined) {
+      next.theme = (next.photo || next.transparency > 0 || next.ink) ? 'photo' : 'classic';
+    } else {
+      valid(typeof data.theme === 'string' && THEME_MAP.has(data.theme));
+      next.theme = data.theme;
     }
     if (ask && !confirm(t.replaceAll)) return;
     settings = next;

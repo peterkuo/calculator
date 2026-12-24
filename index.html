@@ -51,7 +51,7 @@
     <div class="paper"></div>
     <div class="panel">
       <header>
-        <div class="name">Calculator <small id="version"></small></div>
+        <div class="name">Calculator <span class="ver" dir="ltr"><small id="version"></small> <small class="by">by TaiOne</small></span></div>
         <button id="recent" data-label="history" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 9.5a9 9 0 1 1 .5 6.5M12 7v5l3.5 2"/></svg>
         </button>
@@ -112,32 +112,35 @@
       <div id="storageWarning" hidden data-text="temporary"></div>
     </div>
     <section id="looks">
-      <div class="composition">
-        <div id="crop" dir="ltr">
-          <div class="paper"></div>
-          <button id="emptyPhoto" data-label="choosePhoto">
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <rect x="4" y="8" width="36" height="31" rx="5"/>
-              <circle cx="15" cy="18" r="3"/>
-              <path d="m5 33 9-8 6 5 9-10 11 12"/>
-              <circle cx="37" cy="36" r="9" fill="#fffef9"/><path d="M33 36h8m-4-4v8"/>
-            </svg>
-          </button>
-          <div class="samples"><span>7</span><span>8</span><span>9</span><span>×</span></div>
+      <div id="themeGrid" role="radiogroup" data-label="themes"></div>
+      <div id="customControls" hidden>
+        <div class="composition">
+          <div id="crop" dir="ltr">
+            <div class="paper"></div>
+            <button id="emptyPhoto" data-label="choosePhoto">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="4" y="8" width="36" height="31" rx="5"/>
+                <circle cx="15" cy="18" r="3"/>
+                <path d="m5 33 9-8 6 5 9-10 11 12"/>
+                <circle cx="37" cy="36" r="9" fill="#fffef9"/><path d="M33 36h8m-4-4v8"/>
+              </svg>
+            </button>
+            <div class="samples"><span>7</span><span>8</span><span>9</span><span>×</span></div>
+          </div>
+          <div class="photoControls">
+            <button id="choosePhoto" data-text="choosePhoto" class="primary"></button>
+            <input hidden type="file" accept="image/*" id="photoFile">
+            <button id="removePhoto" data-text="removePhoto"></button>
+            <label class="slider"><span data-text="zoom"></span> <b id="zoomValue" dir="ltr"></b><input type="range" id="zoom" min="100" max="300" dir="ltr"></label>
+            <label class="slider"><span data-text="brightness"></span> <b id="brightnessValue" dir="ltr"></b><input type="range" id="brightness" min="25" max="175" dir="ltr"></label>
+          </div>
         </div>
-        <div class="photoControls">
-          <button id="choosePhoto" data-text="choosePhoto" class="primary"></button>
-          <input hidden type="file" accept="image/*" id="photoFile">
-          <button id="removePhoto" data-text="removePhoto"></button>
-          <label class="slider"><span data-text="zoom"></span> <b id="zoomValue" dir="ltr"></b><input type="range" id="zoom" min="100" max="300" dir="ltr"></label>
-          <label class="slider"><span data-text="brightness"></span> <b id="brightnessValue" dir="ltr"></b><input type="range" id="brightness" min="25" max="175" dir="ltr"></label>
+        <p id="dragTip" data-text="dragTip"></p>
+        <label class="slider"><span data-text="transparency"></span> <b id="transparencyValue" dir="ltr"></b><input type="range" id="transparency" min="0" max="100" dir="ltr"></label>
+        <div class="pair">
+          <label class="ink"><span data-text="ink"></span><input type="color" id="ink"></label>
+          <button id="autoInk" data-text="autoInk"></button>
         </div>
-      </div>
-      <p id="dragTip" data-text="dragTip"></p>
-      <label class="slider"><span data-text="transparency"></span> <b id="transparencyValue" dir="ltr"></b><input type="range" id="transparency" min="0" max="100" dir="ltr"></label>
-      <div class="pair">
-        <label class="ink"><span data-text="ink"></span><input type="color" id="ink"></label>
-        <button id="autoInk" data-text="autoInk"></button>
       </div>
     </section>
     <section id="soundSettings" hidden>
@@ -209,6 +212,7 @@
     <footer>
       <p data-text="author"></p>
       <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <p class="more-apps"><a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps" data-label="moreAppsLabel"></a></p>
     </footer>
   </dialog>
 </body>

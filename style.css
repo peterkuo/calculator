@@ -55,7 +55,9 @@ header { margin-inline-end: 0; color: #515852 }
   margin-inline-end: auto;
   white-space: nowrap;
 }
-#version { font: 500 12px/1.2 Arial, sans-serif; color: #696c63; letter-spacing: 0; margin-left: 3px }
+#version, .by { font: 500 12px/1.2 Arial, sans-serif; color: #696c63; letter-spacing: 0 }
+.ver { display: inline-flex; gap: 4px; align-items: baseline; margin-left: 3px; user-select: text; -webkit-user-select: text }
+.by { opacity: .78 }
 button, select, #offline, .globe {
   touch-action: manipulation;
   font: inherit;
@@ -181,6 +183,9 @@ p { margin-top: .25rem }
 #list span { font-size: 1rem; color: #58605a }
 footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
 footer a,summary { color: #345747; cursor: pointer }
+.more-apps { margin: .9rem 0 0 }
+.more-apps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none }
+.more-apps a:hover { text-decoration: underline }
 pre { white-space: pre-wrap; overflow-wrap: anywhere }
 @media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
   body { padding: 0; background: var(--case) }
@@ -339,8 +344,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
 main, #crop { position:relative; isolation:isolate }
 .paper {
   position:absolute; inset:0; z-index:-1; border-radius:inherit;
-  background-repeat:no-repeat; pointer-events:none;
+  background-repeat:no-repeat; pointer-events:none; overflow:hidden;
 }
+.paper .scene { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none }
 main.photo { background:var(--case) }
 .photo header {
   position:relative; inset:auto; padding:0; height:auto; border-radius:14px;
@@ -431,3 +437,219 @@ main.photo { background:var(--case) }
 }
 #emptyPhoto svg { width:48%; max-width:68px; stroke-width:1.3 }
 #studio #emptyPhoto:focus-visible { outline-offset:-4px }
+
+/* Theme picker grid inside Personalize -> Appearance */
+#themeGrid {
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-bottom:12px;
+}
+@media (max-width:319px) { #themeGrid { grid-template-columns:repeat(2, minmax(0,1fr)) } }
+#studio #themeGrid .themeCard {
+  display:grid; grid-template-rows:34px auto; gap:5px; align-content:start;
+  padding:6px; border-radius:13px; background:#f2f3ed; color:#2b302c;
+  box-shadow:inset 0 0 0 1px #48433522; text-align:center; min-height:66px;
+}
+#studio #themeGrid .themeCard[aria-checked="true"] {
+  background:#e6f2ed; color:#184f3e;
+  box-shadow:inset 0 0 0 2.5px #255e50;
+}
+.themeCard .swatch {
+  display:flex; align-items:flex-end; justify-content:center; gap:4px;
+  width:100%; height:34px; padding:5px; border-radius:8px;
+  box-shadow:inset 0 0 0 1px #00000024;
+}
+.themeCard .swatch i {
+  display:block; width:11px; height:11px; border-radius:3px;
+  box-shadow:0 1px 2px #0004, inset 0 0 0 1px #ffffff40;
+}
+.themeCard .themeName {
+  font-size:.78rem; font-weight:600; line-height:1.2;
+  overflow-wrap:anywhere;
+}
+#customControls { border-top:1px solid #e1e2da; padding-top:12px; margin-top:4px }
+
+/* Shared helpers for built-in themes */
+main[class*="t-"] { background:var(--case) }
+body[class*="t-"] header { background:transparent }
+@media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
+  @media (orientation: portrait) and (min-height: 476px) {
+    body[class*="t-"] header {
+      background-color:var(--header-bg, var(--case));
+      background-image:none;
+    }
+  }
+}
+
+/* 1. Walnut */
+body.t-walnut { --case:#4c2c16; --header-bg:#5d361b; background:radial-gradient(ellipse at 30% 10%,#5e3a22,#2d1a0d) }
+main.t-walnut header { color:#f5ead6 }
+main.t-walnut #version, main.t-walnut .by { color:#dfd0b6 }
+main.t-walnut #screen { border-color:#7a5335; box-shadow:inset 0 3px 7px #23160a66, 0 1px 0 #8a624255 }
+main.t-walnut #keys button { --face:#f5ecda; --edge:#c4b698; --default-ink:#24170c }
+main.t-walnut #keys .utility { --face:#ede2cc; --edge:#b8a888; --default-ink:#24170c }
+main.t-walnut #keys .operator { --face:#4d2c15; --edge:#2e1809; --default-ink:#f9f1e2 }
+main.t-walnut #keys .orange { --face:#c96210; --edge:#8c4006; --default-ink:#fff }
+main.t-walnut #keys .selected { --face:#351c0b; --shadow:inset 0 0 0 3px #f4b678, 0 var(--depth) var(--edge) }
+main.t-walnut::after { border-color:#d8b89638; box-shadow:none }
+
+/* 2. Brushed Silver */
+body.t-silver { --case:#cfd3d8; --header-bg:#d8dce1; background:radial-gradient(ellipse at 32% 12%,#e2e5e9,#aeb4bc) }
+main.t-silver header { color:#26292e }
+main.t-silver #version, main.t-silver .by { color:#4d525a }
+main.t-silver #screen { border-color:#8d939b; box-shadow:inset 0 3px 7px #20252a45, 0 1px 0 #fff9 }
+main.t-silver #keys button { --face:#414449; --edge:#26282c; --default-ink:#f5f6f8 }
+main.t-silver #keys .utility { --face:#e4e6ea; --edge:#adb2b9; --default-ink:#222529 }
+main.t-silver #keys .operator { --face:#414449; --edge:#26282c; --default-ink:#f5f6f8 }
+main.t-silver #keys .orange { --face:#c73423; --edge:#8e1f13; --default-ink:#fff }
+main.t-silver #keys .selected { --face:#2c2f34; --shadow:inset 0 0 0 3px #f2a296, 0 var(--depth) var(--edge) }
+
+/* 3. Black & Gold Leather */
+body.t-blackgold { --case:#151517; --header-bg:#1a1a1d; background:radial-gradient(ellipse at 32% 12%,#27272b,#0a0a0c) }
+main.t-blackgold header { color:#f2e6cc }
+main.t-blackgold #version, main.t-blackgold .by { color:#c9b486 }
+main.t-blackgold #screen { border:2.5px solid #d4b46a; box-shadow:inset 0 3px 8px #1d241b5e, 0 0 0 1px #5c4920, 0 2px 6px #0008 }
+main.t-blackgold #keys button { --face:#232326; --edge:#0f0f11; --default-ink:#f5f2ea }
+main.t-blackgold #keys .utility { --face:#2a2a2e; --edge:#121215; --default-ink:#f5f2ea }
+main.t-blackgold #keys .operator, main.t-blackgold #keys [data-key="="] {
+  --face:linear-gradient(135deg,#edd593,#c2973d 55%,#e5c879);
+  --edge:#7d5e1e; --default-ink:#1c1406;
+}
+main.t-blackgold #keys [data-key="AC"] { --face:#ab3817; --edge:#6e200a; --default-ink:#fff }
+main.t-blackgold #keys .selected { --face:#b0852c; --shadow:inset 0 0 0 3px #fff1c2, 0 var(--depth) var(--edge) }
+main.t-blackgold::after { border-color:#d4b46a35; box-shadow:none }
+
+/* 4. Seigaiha Indigo */
+body.t-seigaiha { --case:#153562; --header-bg:#17396a; background:radial-gradient(ellipse at 30% 10%,#204a84,#0d2240) }
+main.t-seigaiha header { color:#f0f6ff }
+main.t-seigaiha #version, main.t-seigaiha .by { color:#b9d1ee }
+main.t-seigaiha #screen { background:linear-gradient(155deg,#ced7c3eb,#dae1d0e5); border-color:#7292b8 }
+main.t-seigaiha #keys button::before { backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px) }
+main.t-seigaiha #keys button { --face:#4e75aaab; --edge:#18335e; --default-ink:#ffffff }
+main.t-seigaiha #keys .utility { --face:#3a5f94bf; --edge:#142b52; --default-ink:#ffffff }
+main.t-seigaiha #keys .operator { --face:#1d3f74d9; --edge:#0f2345; --default-ink:#ffffff }
+main.t-seigaiha #keys .orange { --face:#c85024eb; --edge:#872e10; --default-ink:#fff }
+main.t-seigaiha #keys .selected { --face:#122a52f0; --shadow:inset 0 0 0 3px #9ec9ff, 0 var(--depth) var(--edge) }
+main.t-seigaiha::after { display:none }
+
+/* 5. Ink Wash Landscape */
+body.t-inkwash { --case:#ede8da; --header-bg:#f0ece0; background:radial-gradient(ellipse at 30% 10%,#f3efe4,#d3dbd0) }
+main.t-inkwash header { color:#27382e }
+main.t-inkwash #version, main.t-inkwash .by { color:#52695b }
+main.t-inkwash #screen { background:linear-gradient(155deg,#d2dac9e8,#dde3d5e2); border-color:#93a696 }
+main.t-inkwash #keys button::before { backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px) }
+main.t-inkwash #keys button { --face:#f9f7f0c7; --edge:#b7c2b6; --default-ink:#202b24 }
+main.t-inkwash #keys .utility { --face:#eff0e7d4; --edge:#aab7ab; --default-ink:#202b24 }
+main.t-inkwash #keys .operator { --face:#527355e6; --edge:#334d36; --default-ink:#fff }
+main.t-inkwash #keys .orange { --face:#ba442beb; --edge:#822917; --default-ink:#fff }
+main.t-inkwash #keys .selected { --face:#39543cf0; --shadow:inset 0 0 0 3px #c6e6c4, 0 var(--depth) var(--edge) }
+main.t-inkwash::after { display:none }
+
+/* 6. Starry Galaxy */
+body.t-galaxy { --case:#0b1736; --header-bg:#0a1634; background:radial-gradient(ellipse at 35% 15%,#1c2c5e,#060c1f) }
+main.t-galaxy header { color:#edf3ff }
+main.t-galaxy #version, main.t-galaxy .by { color:#adc2e8 }
+main.t-galaxy #screen { background:linear-gradient(155deg,#cbd5c2e6,#d7dfd0de); border-color:#687da8 }
+main.t-galaxy #keys button::before { backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px) }
+main.t-galaxy #keys button { --face:#2c468291; --edge:#0d1a3d; --default-ink:#f4f8ff }
+main.t-galaxy #keys .utility { --face:#243c75a6; --edge:#0b1636; --default-ink:#f4f8ff }
+main.t-galaxy #keys .operator { --face:#1e3569bf; --edge:#08122e; --default-ink:#ffffff }
+main.t-galaxy #keys .orange { --face:#6c97d8e0; --edge:#3c5f99; --default-ink:#fff }
+main.t-galaxy #keys .selected { --face:#2d4f94f0; --shadow:inset 0 0 0 3px #b7d7ff, 0 var(--depth) var(--edge) }
+main.t-galaxy::after { display:none }
+
+/* 7. Royal Gold */
+body.t-gold { --case:#cfa134; --header-bg:#e5c060; background:radial-gradient(ellipse at 30% 10%,#f0cf72,#8c6412) }
+main.t-gold header { color:#2b1e05 }
+main.t-gold #version, main.t-gold .by { color:#523b0d }
+main.t-gold #screen {
+  background:linear-gradient(155deg,#f5e8bc,#faf1d1 82%); color:#2c2108;
+  border:2.5px solid #9e7319; box-shadow:inset 0 3px 7px #4d360740, 0 1px 2px #fff9;
+}
+main.t-gold #expression { color:#5c4514 }
+main.t-gold #keys button { --face:#1f1b13; --edge:#0c0a06; --default-ink:#f7df94 }
+main.t-gold #keys .utility { --face:#2e271a; --edge:#141008; --default-ink:#fae7ad }
+main.t-gold #keys .operator {
+  --face:linear-gradient(135deg,#fae6a2,#cc9829 55%,#f2d479);
+  --edge:#855f12; --default-ink:#241803;
+}
+main.t-gold #keys .orange { --face:#a81d2c; --edge:#6b0e18; --default-ink:#fff4d4 }
+main.t-gold #keys .selected { --face:#b8861d; --shadow:inset 0 0 0 3px #fff8d6, 0 var(--depth) var(--edge) }
+main.t-gold::after { border-color:#5c410a44; box-shadow:none }
+
+/* 8. Cyber Tech */
+body.t-cyber { --case:#131922; --header-bg:#141b25; background:radial-gradient(ellipse at 30% 10%,#1f2a3a,#090d12) }
+main.t-cyber header { color:#d8f8ff }
+main.t-cyber #version, main.t-cyber .by { color:#6dd2e4 }
+main.t-cyber #screen {
+  background:linear-gradient(155deg,#0b1922,#102430 85%); color:#52f2ff;
+  border:2px solid #268ea3; box-shadow:inset 0 3px 10px #000a, 0 0 10px #38e8ff26;
+}
+main.t-cyber #expression { color:#6bc9d8 }
+main.t-cyber #keys button { --face:#212a38; --edge:#0e131b; --default-ink:#e9f4fa }
+main.t-cyber #keys .utility { --face:#2b3648; --edge:#121822; --default-ink:#bfefff }
+main.t-cyber #keys .operator { --face:#104e63; --edge:#082c38; --default-ink:#7ef4ff }
+main.t-cyber #keys .orange { --face:#d93b58; --edge:#8c1d33; --default-ink:#fff }
+main.t-cyber #keys .selected { --face:#146885; --shadow:inset 0 0 0 3px #7ef4ff, 0 var(--depth) var(--edge) }
+main.t-cyber::after { border-color:#3be8ff35; box-shadow:none }
+
+/* 9. Soul Red */
+body.t-soulred { --case:#7a0a16; --header-bg:#5c0610; background:radial-gradient(ellipse at 30% 10%,#a80f20,#2a0307) }
+main.t-soulred header { color:#ffecee }
+main.t-soulred #version, main.t-soulred .by { color:#f2b6bd }
+main.t-soulred #screen {
+  background:linear-gradient(155deg,#dce0d5,#e8ebe2 82%); color:#211c1d;
+  border:2px solid #4a0810; box-shadow:inset 0 3px 8px #26040855, 0 1px 0 #ff8c9640;
+}
+main.t-soulred #keys button { --face:#231b1d; --edge:#100b0c; --default-ink:#f7f2f3 }
+main.t-soulred #keys .utility { --face:#36282b; --edge:#1a1214; --default-ink:#ffdce0 }
+main.t-soulred #keys .operator { --face:#8f1220; --edge:#540710; --default-ink:#fff }
+main.t-soulred #keys .orange { --face:#e02430; --edge:#8f1019; --default-ink:#fff }
+main.t-soulred #keys .selected { --face:#b81829; --shadow:inset 0 0 0 3px #ffb3ba, 0 var(--depth) var(--edge) }
+main.t-soulred::after { border-color:#ff9ba435; box-shadow:none }
+
+/* 10. Obsidian Dark */
+body.t-obsidian { --case:#121315; --header-bg:#15171a; background:#090a0b }
+main.t-obsidian header { color:#cfd4d8 }
+main.t-obsidian #version, main.t-obsidian .by { color:#7f868d }
+main.t-obsidian #screen {
+  background:linear-gradient(155deg,#1b1e21,#202428 85%); color:#dce2de;
+  border:1.5px solid #2e3237; box-shadow:inset 0 3px 8px #0009;
+}
+main.t-obsidian #expression { color:#919a95 }
+main.t-obsidian #keys button { --face:#212327; --edge:#0d0e10; --default-ink:#dfe3e6 }
+main.t-obsidian #keys .utility { --face:#292c31; --edge:#121417; --default-ink:#c8cfd4 }
+main.t-obsidian #keys .operator { --face:#31363c; --edge:#17191c; --default-ink:#eef1f3 }
+main.t-obsidian #keys .orange { --face:#3a524c; --edge:#1e2c28; --default-ink:#ecf4f1 }
+main.t-obsidian #keys .selected { --face:#454c54; --shadow:inset 0 0 0 3px #9eb8b0, 0 var(--depth) var(--edge) }
+main.t-obsidian::after { border-color:#ffffff18; box-shadow:none }
+
+/* 11. Retro 1980s */
+body.t-retro80 { --case:#c4bfb0; --header-bg:#cbc6b7; background:radial-gradient(ellipse at 30% 10%,#ccc7b9,#969182) }
+main.t-retro80 header { color:#3c3932 }
+main.t-retro80 #version, main.t-retro80 .by { color:#5e5a50 }
+main.t-retro80 #screen {
+  background:linear-gradient(155deg,#99a384,#a5ae91 82%); color:#1e261b;
+  border:3px solid #6b685e; box-shadow:inset 0 4px 8px #262e2058, 0 1px 0 #ebe7dc;
+}
+main.t-retro80 #expression { color:#343f2f }
+main.t-retro80 #keys button { --face:#e2ded2; --edge:#9c9789; --default-ink:#292722 }
+main.t-retro80 #keys .utility { --face:#807c72; --edge:#524f48; --default-ink:#f7f5ef }
+main.t-retro80 #keys .operator { --face:#68655d; --edge:#42403a; --default-ink:#f7f5ef }
+main.t-retro80 #keys .orange { --face:#9e4731; --edge:#66291a; --default-ink:#fff7f0 }
+main.t-retro80 #keys .selected { --face:#4f4d47; --shadow:inset 0 0 0 3px #e3c28d, 0 var(--depth) var(--edge) }
+
+/* 12. Pastel Rainbow */
+body.t-rainbow { --case:#ffd2e4; --header-bg:#ffd0e2; background:linear-gradient(135deg,#ffd6e7,#fff3c4 35%,#cef5e2 68%,#e5d4ff) }
+main.t-rainbow header { color:#572e6b }
+main.t-rainbow #version, main.t-rainbow .by { color:#7d4d94 }
+main.t-rainbow #screen {
+  background:linear-gradient(155deg,#fff9fdde,#f4f0ffeb); color:#47255c;
+  border:2px solid #e6a8d2; box-shadow:inset 0 3px 7px #9c598c24, 0 2px 4px #ffffffaa;
+}
+main.t-rainbow #expression { color:#82539e }
+main.t-rainbow #keys button::before { backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px) }
+main.t-rainbow #keys button { --face:#ffffffd9; --edge:#d9b5e6; --default-ink:#4c2961 }
+main.t-rainbow #keys .utility { --face:#85dbc0e6; --edge:#4ca88c; --default-ink:#1d4d3e }
+main.t-rainbow #keys .operator { --face:#b388ebe8; --edge:#7a4fb8; --default-ink:#ffffff }
+main.t-rainbow #keys .orange { --face:#f05a98f0; --edge:#b8326a; --default-ink:#ffffff }
+main.t-rainbow #keys .selected { --face:#915ed9f5; --shadow:inset 0 0 0 3px #fff0a8, 0 var(--depth) var(--edge) }
+main.t-rainbow::after { display:none }

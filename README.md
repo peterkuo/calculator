@@ -19,7 +19,7 @@ A large-button calculator for iPhone, iPad, Android phones and tablets, and desk
 
 Tap the **palette** beside History. The calculator starts with its original colors and no sounds.
 
-- **Appearance** — Choose a photo (up to 32 MiB). Zoom, drag the preview or use the arrow keys to frame it, then set brightness. The photo fills the case as you rotate. Set key transparency from 0 to 100% and choose a text color independently.
+- **Appearance** — Switch between Classic, 12 built-in themes (Walnut, Brushed Silver, Black & Gold, Seigaiha, Ink Wash, Starry Galaxy, Royal Gold, Cyber Tech, Soul Red, Obsidian Dark, Retro 1980s, and Pastel Rainbow), or Custom Photo (up to 32 MiB). Zoom, drag the preview or use the arrow keys to frame a custom photo, then set brightness, key transparency (0–100%), and text color independently.
 - **Sounds** — Select any of the 20 keys. Record with the microphone or import a browser-supported audio file (up to 10 MiB). The first five seconds are kept. A dot marks assigned keys. Listen, remove a sound, change the volume or mute all keys. Microphone access requires browser support and permission. Use the HTTPS site to record.
 - **Backup** — Export a JSON file to transfer your settings between browsers or to the offline copy. It contains your photo and sounds. Share it only with people you trust. Import or reset replaces personalization after confirmation. Neither action changes the calculation or language.
 
