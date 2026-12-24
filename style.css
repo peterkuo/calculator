@@ -378,7 +378,7 @@ main.photo { background:var(--case) }
 #sections,.pair,.composition { display:flex; align-items:center; gap:8px }
 #sections { background:#eeeee7; padding:4px; border-radius:15px; gap:2px; align-items:stretch }
 #sections button,.pair > * { flex:1; min-width:0 }
-#sections button { font-weight:600; font-size:.92rem; padding:3px }
+#sections button { font-weight:600; font-size:.88rem; padding:3px 2px }
 #sections [aria-pressed=true] { background:#fff; box-shadow:0 1px 5px #24271922; color:#245e4b }
 #studio section button,.ink,.mute {
   background:#eaece5; border-radius:12px; padding:8px; font-weight:550;
@@ -399,6 +399,7 @@ main.photo { background:var(--case) }
   overflow:hidden; user-select:none; -webkit-user-select:none;
 }
 #crop.movable { touch-action:none; cursor:move }
+#crop:not(.movable) .samples { display:none }
 .samples { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; pointer-events:none }
 .samples span {
   border-radius:6px; text-align:center; font:600 1.1rem/1.8 Arial,sans-serif;
@@ -465,16 +466,24 @@ main.photo { background:var(--case) }
   font-size:.78rem; font-weight:600; line-height:1.2;
   overflow-wrap:anywhere;
 }
-#customControls { border-top:1px solid #e1e2da; padding-top:12px; margin-top:4px }
+#usePhotoMode { margin-bottom:12px }
 
-/* Shared helpers for built-in themes */
+/* Shared helpers for photorealistic built-in themes + physical 3D keycap lighting */
 main[class*="t-"] { background:var(--case) }
-body[class*="t-"] header { background:transparent }
+main[class*="t-"] #keys button {
+  --shadow: 0 0 0 1px #00000038, inset 0 1.5px 1px #ffffff5c, inset 0 -2px 2px #0000002e,
+            0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 2px) 4px #00000052,
+            0 calc(var(--depth) + 5px) 10px #0000002e;
+}
+body[class*="t-"] header { background:transparent; text-shadow:0 1px 3px #00000040 }
+body.t-silver header, body.t-inkwash header, body.t-gold header, body.t-retro80 header, body.t-rainbow header {
+  text-shadow:0 1px 2px #ffffff75;
+}
 @media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
   @media (orientation: portrait) and (min-height: 476px) {
     body[class*="t-"] header {
-      background-color:var(--header-bg, var(--case));
-      background-image:none;
+      background:linear-gradient(180deg, var(--header-bg, #0000004d), transparent);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     }
   }
 }
@@ -503,18 +512,20 @@ main.t-silver #keys .orange { --face:#c73423; --edge:#8e1f13; --default-ink:#fff
 main.t-silver #keys .selected { --face:#2c2f34; --shadow:inset 0 0 0 3px #f2a296, 0 var(--depth) var(--edge) }
 
 /* 3. Black & Gold Leather */
-body.t-blackgold { --case:#151517; --header-bg:#1a1a1d; background:radial-gradient(ellipse at 32% 12%,#27272b,#0a0a0c) }
-main.t-blackgold header { color:#f2e6cc }
-main.t-blackgold #version, main.t-blackgold .by { color:#c9b486 }
-main.t-blackgold #screen { border:2.5px solid #d4b46a; box-shadow:inset 0 3px 8px #1d241b5e, 0 0 0 1px #5c4920, 0 2px 6px #0008 }
-main.t-blackgold #keys button { --face:#232326; --edge:#0f0f11; --default-ink:#f5f2ea }
-main.t-blackgold #keys .utility { --face:#2a2a2e; --edge:#121215; --default-ink:#f5f2ea }
+body.t-blackgold { --case:#151517; --header-bg:#0d0d0fb8; background:radial-gradient(ellipse at 32% 12%,#27272b,#0a0a0c) }
+main.t-blackgold header { color:#f6ecd4 }
+main.t-blackgold #version, main.t-blackgold .by { color:#d6bf8b }
+main.t-blackgold #screen { border:2.5px solid #dfc073; box-shadow:inset 0 3px 8px #1d241b5e, 0 0 0 1px #6e5520, 0 3px 8px #0009 }
+main.t-blackgold #keys button { --face:linear-gradient(165deg,#333338,#1c1c20 58%,#151518); --edge:#09090b; --default-ink:#f6f3eb }
+main.t-blackgold #keys .utility { --face:linear-gradient(165deg,#3b3b42,#232328 60%,#1a1a1e); --edge:#0d0d10; --default-ink:#f6f3eb }
 main.t-blackgold #keys .operator, main.t-blackgold #keys [data-key="="] {
-  --face:linear-gradient(135deg,#edd593,#c2973d 55%,#e5c879);
-  --edge:#7d5e1e; --default-ink:#1c1406;
+  --face:linear-gradient(135deg,#fff4c2 0%,#e7c46a 24%,#b3801e 52%,#f6de8c 78%,#c8952c 100%);
+  --edge:#6e4f12; --default-ink:#1c1304;
+  --shadow:0 0 0 1px #5e441066, inset 0 1.5px 1.5px #fffbe6cc, inset 0 -2px 2px #5c3d0780,
+           0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 2px) 5px #00000066;
 }
-main.t-blackgold #keys [data-key="AC"] { --face:#ab3817; --edge:#6e200a; --default-ink:#fff }
-main.t-blackgold #keys .selected { --face:#b0852c; --shadow:inset 0 0 0 3px #fff1c2, 0 var(--depth) var(--edge) }
+main.t-blackgold #keys [data-key="AC"] { --face:linear-gradient(160deg,#c94720,#9c2c0e); --edge:#5e1907; --default-ink:#fff }
+main.t-blackgold #keys .selected { --face:#c2942f; --shadow:inset 0 0 0 3px #fff5cc, 0 var(--depth) var(--edge) }
 main.t-blackgold::after { border-color:#d4b46a35; box-shadow:none }
 
 /* 4. Seigaiha Indigo */
@@ -557,22 +568,34 @@ main.t-galaxy #keys .selected { --face:#2d4f94f0; --shadow:inset 0 0 0 3px #b7d7
 main.t-galaxy::after { display:none }
 
 /* 7. Royal Gold */
-body.t-gold { --case:#cfa134; --header-bg:#e5c060; background:radial-gradient(ellipse at 30% 10%,#f0cf72,#8c6412) }
-main.t-gold header { color:#2b1e05 }
-main.t-gold #version, main.t-gold .by { color:#523b0d }
+body.t-gold { --case:#cfa134; --header-bg:#f5de9699; background:radial-gradient(ellipse at 30% 10%,#f3d77f,#7a550d) }
+main.t-gold header { color:#261903 }
+main.t-gold #version, main.t-gold .by { color:#4a3309 }
 main.t-gold #screen {
-  background:linear-gradient(155deg,#f5e8bc,#faf1d1 82%); color:#2c2108;
-  border:2.5px solid #9e7319; box-shadow:inset 0 3px 7px #4d360740, 0 1px 2px #fff9;
+  background:linear-gradient(155deg,#f8ecc4,#fdf5db 82%); color:#261b05;
+  border:2.5px solid #a87b1a; box-shadow:inset 0 3px 7px #4d360740, 0 0 0 1px #fff4cc80, 0 3px 8px #4a330945;
 }
-main.t-gold #expression { color:#5c4514 }
-main.t-gold #keys button { --face:#1f1b13; --edge:#0c0a06; --default-ink:#f7df94 }
-main.t-gold #keys .utility { --face:#2e271a; --edge:#141008; --default-ink:#fae7ad }
+main.t-gold #expression { color:#594010 }
+main.t-gold #keys button {
+  --face:linear-gradient(165deg,#2e281d,#17130c 60%,#100d07);
+  --edge:#080603; --default-ink:#fae39b;
+  --shadow:0 0 0 1px #e7c56b66, inset 0 1.5px 1px #fff3c440, inset 0 -2px 2px #00000070,
+           0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 2px) 5px #38260566;
+}
+main.t-gold #keys .utility { --face:linear-gradient(165deg,#3d3423,#211b11 65%); --edge:#0f0c06; --default-ink:#fff0bd }
 main.t-gold #keys .operator {
-  --face:linear-gradient(135deg,#fae6a2,#cc9829 55%,#f2d479);
-  --edge:#855f12; --default-ink:#241803;
+  --face:linear-gradient(135deg,#fff6c8 0%,#ebd07a 24%,#b5811c 52%,#f8e396 78%,#cc972b 100%);
+  --edge:#73510d; --default-ink:#211502;
+  --shadow:0 0 0 1px #70500e66, inset 0 1.5px 1.5px #fffbe8d9, inset 0 -2px 2px #5c3d0780,
+           0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 2px) 5px #3d2a0666;
 }
-main.t-gold #keys .orange { --face:#a81d2c; --edge:#6b0e18; --default-ink:#fff4d4 }
-main.t-gold #keys .selected { --face:#b8861d; --shadow:inset 0 0 0 3px #fff8d6, 0 var(--depth) var(--edge) }
+main.t-gold #keys .orange {
+  --face:linear-gradient(155deg,#cf2739,#8f1320 62%,#6e0c16);
+  --edge:#4d0810; --default-ink:#fff5d6;
+  --shadow:0 0 0 1px #e7c56b55, inset 0 1.5px 1.5px #ffb8c070, inset 0 -2px 2px #3b050b80,
+           0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 2px) 5px #3d2a0666;
+}
+main.t-gold #keys .selected { --face:#c28e20; --shadow:inset 0 0 0 3px #fff8d6, 0 var(--depth) var(--edge) }
 main.t-gold::after { border-color:#5c410a44; box-shadow:none }
 
 /* 8. Cyber Tech */

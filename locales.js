@@ -95,7 +95,9 @@ const messages = {
     "themeRainbow": "Pastel Rainbow",
     "themePhoto": "Custom Photo",
     "moreApps": "More apps by TaiOne ↗",
-    "moreAppsLabel": "More apps by TaiOne (opens in a new tab)"
+    "moreAppsLabel": "More apps by TaiOne (opens in a new tab)",
+    "photoTab": "Photo",
+    "usePhotoMode": "Use custom photo"
   },
   "zh-TW": {
     "noAudio": "這個瀏覽器不支援按鍵音效。",
@@ -191,7 +193,9 @@ const messages = {
     "themeRainbow": "糖果彩虹",
     "themePhoto": "自訂照片",
     "moreApps": "查看 TaiOne 的其他應用程式 ↗",
-    "moreAppsLabel": "查看 TaiOne 的其他應用程式（另開分頁）"
+    "moreAppsLabel": "查看 TaiOne 的其他應用程式（另開分頁）",
+    "photoTab": "照片",
+    "usePhotoMode": "套用自訂照片"
   },
   "zh-CN": {
     "noAudio": "此浏览器不支持按键音效。",
@@ -287,7 +291,9 @@ const messages = {
     "themeRainbow": "糖果彩虹",
     "themePhoto": "自定义照片",
     "moreApps": "查看 TaiOne 的其他应用 ↗",
-    "moreAppsLabel": "查看 TaiOne 的其他应用（在新标签页打开）"
+    "moreAppsLabel": "查看 TaiOne 的其他应用（在新标签页打开）",
+    "photoTab": "照片",
+    "usePhotoMode": "应用自定义照片"
   },
   "ja": {
     "noAudio": "このブラウザはキー音に対応していません。",
@@ -383,7 +389,9 @@ const messages = {
     "themeRainbow": "パステル虹",
     "themePhoto": "カスタム写真",
     "moreApps": "TaiOne の他のアプリを見る ↗",
-    "moreAppsLabel": "TaiOne の他のアプリを見る（新しいタブで開く）"
+    "moreAppsLabel": "TaiOne の他のアプリを見る（新しいタブで開く）",
+    "photoTab": "写真",
+    "usePhotoMode": "カスタム写真を適用"
   },
   "ko": {
     "noAudio": "이 브라우저는 키 소리를 지원하지 않습니다.",
@@ -479,7 +487,9 @@ const messages = {
     "themeRainbow": "파스텔 무지개",
     "themePhoto": "사용자 사진",
     "moreApps": "TaiOne의 다른 앱 보기 ↗",
-    "moreAppsLabel": "TaiOne의 다른 앱 보기 (새 탭에서 열림)"
+    "moreAppsLabel": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
+    "photoTab": "사진",
+    "usePhotoMode": "사용자 사진 적용"
   },
   "es": {
     "noAudio": "Este navegador no admite sonidos de teclas.",
@@ -575,7 +585,9 @@ const messages = {
     "themeRainbow": "Arcoíris pastel",
     "themePhoto": "Foto propia",
     "moreApps": "Más aplicaciones de TaiOne ↗",
-    "moreAppsLabel": "Más aplicaciones de TaiOne (se abre en una pestaña nueva)"
+    "moreAppsLabel": "Más aplicaciones de TaiOne (se abre en una pestaña nueva)",
+    "photoTab": "Foto",
+    "usePhotoMode": "Usar foto propia"
   },
   "pt": {
     "noAudio": "Este navegador não aceita sons de teclas.",
@@ -671,7 +683,9 @@ const messages = {
     "themeRainbow": "Arco-íris pastel",
     "themePhoto": "Foto própria",
     "moreApps": "Mais aplicativos de TaiOne ↗",
-    "moreAppsLabel": "Mais aplicativos de TaiOne (abre em nova aba)"
+    "moreAppsLabel": "Mais aplicativos de TaiOne (abre em nova aba)",
+    "photoTab": "Foto",
+    "usePhotoMode": "Usar foto própria"
   },
   "fr": {
     "noAudio": "Ce navigateur ne prend pas en charge les sons des touches.",
@@ -767,7 +781,9 @@ const messages = {
     "themeRainbow": "Arc-en-ciel pastel",
     "themePhoto": "Photo perso",
     "moreApps": "Autres applications de TaiOne ↗",
-    "moreAppsLabel": "Autres applications de TaiOne (ouvre un nouvel onglet)"
+    "moreAppsLabel": "Autres applications de TaiOne (ouvre un nouvel onglet)",
+    "photoTab": "Photo",
+    "usePhotoMode": "Utiliser ma photo"
   },
   "de": {
     "noAudio": "Dieser Browser unterstützt keine Tastentöne.",
@@ -863,7 +879,9 @@ const messages = {
     "themeRainbow": "Pastell-Regenbogen",
     "themePhoto": "Eigenes Foto",
     "moreApps": "Weitere Apps von TaiOne ↗",
-    "moreAppsLabel": "Weitere Apps von TaiOne (öffnet in neuem Tab)"
+    "moreAppsLabel": "Weitere Apps von TaiOne (öffnet in neuem Tab)",
+    "photoTab": "Foto",
+    "usePhotoMode": "Eigenes Foto verwenden"
   },
   "it": {
     "noAudio": "Questo browser non supporta i suoni dei tasti.",
@@ -959,7 +977,9 @@ const messages = {
     "themeRainbow": "Arcobaleno pastello",
     "themePhoto": "Foto personale",
     "moreApps": "Altre app di TaiOne ↗",
-    "moreAppsLabel": "Altre app di TaiOne (si apre in una nuova scheda)"
+    "moreAppsLabel": "Altre app di TaiOne (si apre in una nuova scheda)",
+    "photoTab": "Foto",
+    "usePhotoMode": "Usa foto personale"
   },
   "ru": {
     "noAudio": "Браузер не поддерживает звуки клавиш.",
@@ -1055,7 +1075,9 @@ const messages = {
     "themeRainbow": "Пастельная радуга",
     "themePhoto": "Своё фото",
     "moreApps": "Другие приложения TaiOne ↗",
-    "moreAppsLabel": "Другие приложения TaiOne (откроется в новой вкладке)"
+    "moreAppsLabel": "Другие приложения TaiOne (откроется в новой вкладке)",
+    "photoTab": "Фото",
+    "usePhotoMode": "Применить своё фото"
   },
   "tr": {
     "noAudio": "Bu tarayıcı tuş seslerini desteklemiyor.",
@@ -1151,7 +1173,9 @@ const messages = {
     "themeRainbow": "Pastel Gökkuşağı",
     "themePhoto": "Özel Fotoğraf",
     "moreApps": "TaiOne’un diğer uygulamaları ↗",
-    "moreAppsLabel": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)"
+    "moreAppsLabel": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
+    "photoTab": "Fotoğraf",
+    "usePhotoMode": "Özel fotoğrafı kullan"
   },
   "ar": {
     "noAudio": "هذا المتصفح لا يدعم أصوات الأزرار.",
@@ -1247,7 +1271,9 @@ const messages = {
     "themeRainbow": "قوس قزح باستيل",
     "themePhoto": "صورة مخصصة",
     "moreApps": "تطبيقات أخرى من TaiOne ↗",
-    "moreAppsLabel": "تطبيقات أخرى من TaiOne (يفتح في علامة تبويب جديدة)"
+    "moreAppsLabel": "تطبيقات أخرى من TaiOne (يفتح في علامة تبويب جديدة)",
+    "photoTab": "صورة",
+    "usePhotoMode": "استخدام الصورة المخصصة"
   },
   "hi": {
     "noAudio": "यह ब्राउज़र बटन की ध्वनि का समर्थन नहीं करता।",
@@ -1343,7 +1369,9 @@ const messages = {
     "themeRainbow": "पेस्टल इंद्रधनुष",
     "themePhoto": "कस्टम फ़ोटो",
     "moreApps": "TaiOne के अन्य ऐप देखें ↗",
-    "moreAppsLabel": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)"
+    "moreAppsLabel": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)",
+    "photoTab": "फ़ोटो",
+    "usePhotoMode": "कस्टम फ़ोटो लागू करें"
   },
   "bn": {
     "noAudio": "এই ব্রাউজারে বোতামের শব্দ চলে না।",
@@ -1439,7 +1467,9 @@ const messages = {
     "themeRainbow": "প্যাস্টেল রংধনু",
     "themePhoto": "নিজের ছবি",
     "moreApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
-    "moreAppsLabel": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)"
+    "moreAppsLabel": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)",
+    "photoTab": "ছবি",
+    "usePhotoMode": "নিজের ছবি ব্যবহার করুন"
   },
   "id": {
     "noAudio": "Peramban ini tidak mendukung suara tombol.",
@@ -1535,7 +1565,9 @@ const messages = {
     "themeRainbow": "Pelangi Pastel",
     "themePhoto": "Foto Sendiri",
     "moreApps": "Aplikasi lain dari TaiOne ↗",
-    "moreAppsLabel": "Aplikasi lain dari TaiOne (buka di tab baru)"
+    "moreAppsLabel": "Aplikasi lain dari TaiOne (buka di tab baru)",
+    "photoTab": "Foto",
+    "usePhotoMode": "Gunakan foto sendiri"
   },
   "vi": {
     "noAudio": "Trình duyệt này không hỗ trợ âm thanh phím.",
@@ -1631,7 +1663,9 @@ const messages = {
     "themeRainbow": "Cầu vồng pastel",
     "themePhoto": "Ảnh tùy chỉnh",
     "moreApps": "Xem thêm ứng dụng của TaiOne ↗",
-    "moreAppsLabel": "Xem thêm ứng dụng của TaiOne (mở trong tab mới)"
+    "moreAppsLabel": "Xem thêm ứng dụng của TaiOne (mở trong tab mới)",
+    "photoTab": "Ảnh",
+    "usePhotoMode": "Dùng ảnh tùy chỉnh"
   },
   "th": {
     "noAudio": "เบราว์เซอร์นี้ไม่รองรับเสียงปุ่ม",
@@ -1727,7 +1761,9 @@ const messages = {
     "themeRainbow": "สายรุ้งพาสเทล",
     "themePhoto": "รูปภาพเอง",
     "moreApps": "ดูแอปอื่นของ TaiOne ↗",
-    "moreAppsLabel": "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)"
+    "moreAppsLabel": "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)",
+    "photoTab": "รูปภาพ",
+    "usePhotoMode": "ใช้รูปภาพเอง"
   }
 };
 
