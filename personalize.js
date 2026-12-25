@@ -38,7 +38,7 @@ const personalization = (() => {
   const THEME_CLASSES = THEMES.map(item => 't-' + item.id);
 
   const defaults = () => ({
-    format: 'calculator-1', theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
+    format: 'calculator-1', schemaVersion: 1, theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
     transparency: 0, ink: '', sounds: {}, mute: false, volume: 80
   });
   const sampleRate = 22050;
@@ -199,7 +199,7 @@ const personalization = (() => {
     if (isPhoto) {
       mainPaper.style.backgroundImage = image ? 'url("' + settings.photo + '")' : '';
       document.body.style.setProperty('--opacity', 1 - settings.transparency / 100);
-      document.body.style.setProperty('--ink', settings.ink);
+      document.body.style.setProperty('--key-ink', settings.ink);
       for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
         const color = getComputedStyle(button).color.match(/\d+/g).map(Number);
         const dark = color[0]*.299 + color[1]*.587 + color[2]*.114 < 145;
@@ -212,7 +212,7 @@ const personalization = (() => {
       mainPaper.style.backgroundPosition = theme.pos || 'center center';
       mainPaper.style.filter = '';
       document.body.style.removeProperty('--opacity');
-      document.body.style.removeProperty('--ink');
+      document.body.style.removeProperty('--key-ink');
       for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
         button.style.removeProperty('--outline');
         button.classList.remove('outlined');
@@ -223,7 +223,7 @@ const personalization = (() => {
       mainPaper.style.backgroundPosition = '';
       mainPaper.style.filter = '';
       document.body.style.removeProperty('--opacity');
-      document.body.style.removeProperty('--ink');
+      document.body.style.removeProperty('--key-ink');
       for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
         button.style.removeProperty('--outline');
         button.classList.remove('outlined');
@@ -472,7 +472,8 @@ const personalization = (() => {
   // Validate the entire backup before replacing any working media.
   async function restore(data, ask) {
     const next = defaults();
-    valid(data.format === next.format && typeof data.mute === 'boolean');
+    valid(data && typeof data === 'object' && data.format === next.format && typeof data.mute === 'boolean');
+    valid(data.schemaVersion === undefined || data.schemaVersion === 1);
     valid(typeof data.ink === 'string' && /^(#[0-9a-f]{6})?$/.test(data.ink));
     next.ink = data.ink;
     next.mute = data.mute;

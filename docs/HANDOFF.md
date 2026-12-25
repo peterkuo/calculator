@@ -1,5 +1,23 @@
 # calculator 接手紀錄
 
+## v015 R2 規範升級、R053 分享、UI 打磨與 CI（基準 v014 `b57206d`）
+
+- **目前進度**：`v015` 已完成 R2 規範升級（對齊 `webapp-kit` `d6540e5`）、封存 `v014` 至 `history/v014.html`、重整 `offline.html`、通過全部自動化驗證與無頭 Edge CDP 煙霧測試，並準備提交推送至 `peterkuo/calculator` `main`（`webApps` 公開目錄交由協調者批次同步）。
+- **本輪重點（`v015`）**：
+  - **四層 `docs/KNOWLEDGE.md`**：對齊 `webapp-kit/template/docs/KNOWLEDGE.md`，保留既有憲法原則、技術真相、決策與踩坑（≤ 150 行）。
+  - **防禦性前端**：`app.js` 語言偏好升級 `webCalculator.prefs`（`schemaVersion: 1`，雙寫相容舊鍵 `webCalculator.language`，損毀 JSON 安全降級不白屏）；`personalize.js` 補 `schemaVersion: 1` 驗證（相容 v012–v014 舊備份）；加入全域 `error` / `unhandledrejection` 逃生自救列 `#recovery`（忽略 `ResizeObserver loop`，提供重新載入／重設語言設定／關閉）；確認零外部執行期 CDN 依賴。
+  - **系列一致性與 UI 打磨**：`:root` 補齊 `--bg`、`--surface`、`--ink`、`--accent`、`--line`、`--radius`、`--tap-min: 44px`（鍵帽文字獨立為 `--key-ink` 防碰撞）；支援 `@media (prefers-reduced-motion: reduce)`；強化 `#version` / `.by`（`#575a52`）與 `#keys .orange`（`#c44c24`）達 WCAG AA ≥ 4.5:1；深色／材質主題 `:focus-visible` 改用高對比 `currentColor`；對話框加柔和陰影、按鈕微過渡與 hover/active 回饋；`#offline` 支援窄螢幕自動換行。
+  - **R053 分享按鈕（`help-top`）**：歸類為純個人即時工具，置於「？」說明頁頂端顯眼處（守住主頁 80/20 四鈕極簡）。優先呼叫 `navigator.share`，不支援時複製乾淨正式網址（不含查詢參數）並顯示 Top-Layer `popover="manual"` Toast（1.8 秒自動淡出、不擠動版面），補齊 18 語系翻譯（共 7 個新鍵：`shareApp`、`shareText`、`shareCopied`、`shareFailed`、`errorBanner`、`reloadApp`、`resetApp`）。
+  - **快捷鍵與 Open Graph**：補上 `?` 開啟說明彈窗（與 `/` 除號不衝突；`Esc` 關彈窗、`Ctrl/⌘+S` 存離線單檔）；`<!-- web:head -->` 補齊 `og:type`、`og:title`、`og:description`、`og:url`、`og:image`（不污染 `offline.html`）。
+  - **CI**：新增 `.github/workflows/verify.yml` 與 `tools/smoke.mjs`（靜態測試＋Playwright 桌機/手機煙霧測試＋Pages 部署後檢查）。
+- **怎麼測試**：
+  1. 靜態與單元測試（須於專案根目錄）：`node tools/offline.mjs` → `node --test tools/verify.mjs`（21/21 PASS，含新增 R2 合規測試）。
+  2. 無頭瀏覽器煙霧測試：`node tools/smoke.mjs`（CI 使用 Playwright；本機已用 Edge CDP 驗證桌面 `1280×800`、手機直向 `390×844`、手機橫向 `844×390` 及 `offline.html` `file://`：0 錯誤、0 溢出、20 鍵與頁首按鈕均 ≥ 44px、`200 - 15 % = 170`、`?` 開說明、分享 Toast 顯示與淡出無抖動、6 款代表主題鍵帽字色無碰撞、`v014` 歷史載入、`schemaVersion` 重整還原與損毀降級、`#recovery` 自救列開關皆 PASS）。
+- **已知限制與待辦**：
+  - `webApps` 公開目錄版號同步待協調者統一批次處理（本輪未動 `webApps`）。
+  - 待 iPhone、iPad、Android 實機測試 `navigator.share`、Toast Top-Layer、麥克風錄音、安全區與主畫面安裝更新。
+  - GitHub Actions 首次執行結果待推送後於 Actions 頁確認。
+
 ## v014 四分頁個人化 ＋ 12 款照片質感實體材質（已發布 `b57206d`，基準 v013 `4f39132`）
 
 - **目前進度**：`v014` 已完成實作、測試、Git 提交與推送至 `peterkuo/calculator` `main`（發版提交 `b57206d`，已封存 `v013`），GitHub Pages API 確認 `status: built`（2026-12-24 16:21:50Z）。Local 測試清單 `webApps.html` 已刷新為 `v014`。

@@ -3,12 +3,140 @@
 const el = id => document.getElementById(id);
 const calc = new Calculator();
 const storageKey = 'webCalculator.language';
+const prefsKey = 'webCalculator.prefs';
+const PREFS_SCHEMA = 1;
+const CANONICAL_SHARE_URL = 'https://peterkuo.github.io/calculator/';
+
+function readPrefs() {
+  try {
+    const raw = localStorage.getItem(prefsKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA) {
+        return { schemaVersion: PREFS_SCHEMA, language: matchLanguage(parsed.language) || '' };
+      }
+    }
+  } catch {}
+  try {
+    const legacy = matchLanguage(localStorage.getItem(storageKey));
+    if (legacy) return { schemaVersion: PREFS_SCHEMA, language: legacy };
+  } catch {}
+  return { schemaVersion: PREFS_SCHEMA, language: '' };
+}
+
+function writePrefs(lang) {
+  const value = matchLanguage(lang) || '';
+  try {
+    if (value) {
+      localStorage.setItem(prefsKey, JSON.stringify({ schemaVersion: PREFS_SCHEMA, language: value }));
+      localStorage.setItem(storageKey, value);
+    } else {
+      localStorage.removeItem(prefsKey);
+      localStorage.removeItem(storageKey);
+    }
+  } catch {}
+}
+
+function clearPrefs() {
+  try {
+    localStorage.removeItem(prefsKey);
+    localStorage.removeItem(storageKey);
+  } catch {}
+}
+
 const language = el('language');
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang')) || readPrefs().language || null;
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+let toastTimer;
+let toastFadeTimer;
+function showToast(text) {
+  const toast = el('toast');
+  if (!toast || !text) return;
+  clearTimeout(toastTimer);
+  clearTimeout(toastFadeTimer);
+  toast.textContent = text;
+  const openDialog = document.querySelector('dialog[open]');
+  if (typeof toast.showPopover === 'function') {
+    try { if (!toast.matches(':popover-open')) toast.showPopover(); } catch {
+      (openDialog || document.body).append(toast);
+    }
+  } else {
+    (openDialog || document.body).append(toast);
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    toastFadeTimer = setTimeout(() => {
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+      if (toast.parentElement !== document.body) document.body.append(toast);
+    }, 240);
+  }, 1800);
+}
+
+function shareUrl() {
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    if (location.origin === 'https://peterkuo.github.io') return CANONICAL_SHARE_URL;
+    return location.origin + location.pathname;
+  }
+  return CANONICAL_SHARE_URL;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none;left:-9999px';
+    const host = document.querySelector('dialog[open]') || document.body;
+    host.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function showRecovery() {
+  const bar = el('recovery');
+  if (!bar) return;
+  const openDialog = document.querySelector('dialog[open]');
+  if (openDialog && bar.parentElement !== openDialog) openDialog.append(bar);
+  bar.hidden = false;
+}
+function isBenignError(detail) {
+  return /ResizeObserver loop/i.test(String(detail || ''));
+}
+window.addEventListener('error', event => {
+  if (isBenignError(event.message || event.error?.message)) return;
+  showRecovery();
+});
+window.addEventListener('unhandledrejection', event => {
+  if (isBenignError(event.reason?.message || event.reason)) return;
+  showRecovery();
+});
+el('recoveryReload').onclick = () => location.reload();
+el('recoveryReset').onclick = () => {
+  clearPrefs();
+  location.reload();
+};
+el('recoveryClose').onclick = () => {
+  const bar = el('recovery');
+  bar.hidden = true;
+  if (bar.parentElement !== document.body) document.body.append(bar);
+};
 
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
@@ -28,10 +156,7 @@ function translate() {
 }
 language.onchange = () => {
   choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
+  writePrefs(choice);
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
     url.searchParams.delete('lang');
@@ -42,6 +167,19 @@ language.onchange = () => {
 };
 window.addEventListener('languagechange', () => { if (!choice) translate(); });
 el('help').onclick = () => el('info').showModal();
+el('shareApp').onclick = async () => {
+  const t = messages[document.documentElement.lang] || messages.en;
+  const url = shareUrl();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: document.title, text: t.shareText, url });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  showToast((await copyText(url)) ? t.shareCopied : t.shareFailed);
+};
 
 function showHistory() {
   const list = el('list');
@@ -128,14 +266,20 @@ el('keys').onclick = event => {
 const shortcuts = { Enter:'=', Escape:'AC', Delete:'AC', Backspace:'back', ',':'.', x:'*', X:'*', F9:'sign' };
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
-      event.target === language || document.querySelector('dialog[open]')) return;
-  if (event.key === 'Enter' && event.target.matches('button:focus-visible')) return;
+      event.target === language || (event.target instanceof Element && event.target.matches('input, select, textarea')) ||
+      document.querySelector('dialog[open]')) return;
+  if (event.key === '?') {
+    event.preventDefault();
+    el('info').showModal();
+    return;
+  }
+  if (event.key === 'Enter' && event.target instanceof Element && event.target.matches('button:focus-visible')) return;
   const key = shortcuts[event.key] || event.key;
   const button = Array.from(el('keys').children).find(node => node.dataset.key === key);
   if (!button) return;
   event.preventDefault();
   if (event.repeat && key !== 'back') return;
-  if (event.target.matches('button')) event.target.blur();
+  if (event.target instanceof Element && event.target.matches('button')) event.target.blur();
   button.click();
   button.classList.add('pressed');
   setTimeout(() => button.classList.remove('pressed'), 95);

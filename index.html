@@ -31,6 +31,11 @@
   <link rel="alternate" hreflang="id" href="https://peterkuo.github.io/calculator/?lang=id">
   <link rel="alternate" hreflang="vi" href="https://peterkuo.github.io/calculator/?lang=vi">
   <link rel="alternate" hreflang="th" href="https://peterkuo.github.io/calculator/?lang=th">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculator">
+  <meta property="og:description" content="A large-button calculator for phones, tablets and desktops. Choose a photo background, adjust key transparency and record or import sounds for each key. Works offline with percentages and history.">
+  <meta property="og:url" content="https://peterkuo.github.io/calculator/">
+  <meta property="og:image" content="https://peterkuo.github.io/calculator/icons/app-512.png">
   <link id="installManifest" rel="manifest">
   <link rel="icon" href="./icons/app-192.png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
@@ -185,6 +190,10 @@
       <h2 id="guide" data-text="help">Help</h2>
       <button data-label="close" autofocus>×</button>
     </form>
+    <button id="shareApp" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+      <span data-text="shareApp">Share this app</span>
+    </button>
     <p data-text="usage"></p>
     <p dir="ltr" class="examples">200 + 10% = 220　·　200 × 10% = 20</p>
     <p data-text="reuse"></p>
@@ -218,5 +227,14 @@
       <p class="more-apps"><a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps" data-label="moreAppsLabel"></a></p>
     </footer>
   </dialog>
+  <div id="toast" role="status" aria-live="polite" popover="manual"></div>
+  <div id="recovery" role="alert" hidden>
+    <span data-text="errorBanner">Something went wrong.</span>
+    <div class="recovery-actions">
+      <button id="recoveryReload" type="button" data-text="reloadApp">Reload</button>
+      <button id="recoveryReset" type="button" data-text="resetApp">Reset settings</button>
+      <button id="recoveryClose" type="button" data-label="close">×</button>
+    </div>
+  </div>
 </body>
 </html>

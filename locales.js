@@ -97,7 +97,14 @@ const messages = {
     "moreApps": "More apps by TaiOne ↗",
     "moreAppsLabel": "More apps by TaiOne (opens in a new tab)",
     "photoTab": "Photo",
-    "usePhotoMode": "Use custom photo"
+    "usePhotoMode": "Use custom photo",
+    "shareApp": "Share this app",
+    "shareText": "Calculator — a large-button offline calculator.",
+    "shareCopied": "Link copied",
+    "shareFailed": "Could not copy link",
+    "errorBanner": "Something went wrong.",
+    "reloadApp": "Reload",
+    "resetApp": "Reset settings"
   },
   "zh-TW": {
     "noAudio": "這個瀏覽器不支援按鍵音效。",
@@ -195,7 +202,14 @@ const messages = {
     "moreApps": "查看 TaiOne 的其他應用程式 ↗",
     "moreAppsLabel": "查看 TaiOne 的其他應用程式（另開分頁）",
     "photoTab": "照片",
-    "usePhotoMode": "套用自訂照片"
+    "usePhotoMode": "套用自訂照片",
+    "shareApp": "分享這個工具",
+    "shareText": "計算機 — 支援離線的大按鍵計算機。",
+    "shareCopied": "已複製連結",
+    "shareFailed": "無法複製連結",
+    "errorBanner": "發生預期外的錯誤。",
+    "reloadApp": "重新載入",
+    "resetApp": "重設設定"
   },
   "zh-CN": {
     "noAudio": "此浏览器不支持按键音效。",
@@ -293,7 +307,14 @@ const messages = {
     "moreApps": "查看 TaiOne 的其他应用 ↗",
     "moreAppsLabel": "查看 TaiOne 的其他应用（在新标签页打开）",
     "photoTab": "照片",
-    "usePhotoMode": "应用自定义照片"
+    "usePhotoMode": "应用自定义照片",
+    "shareApp": "分享这个工具",
+    "shareText": "计算器 — 支持离线的大按键计算器。",
+    "shareCopied": "已复制链接",
+    "shareFailed": "无法复制链接",
+    "errorBanner": "发生意外错误。",
+    "reloadApp": "重新加载",
+    "resetApp": "重置设置"
   },
   "ja": {
     "noAudio": "このブラウザはキー音に対応していません。",
@@ -391,7 +412,14 @@ const messages = {
     "moreApps": "TaiOne の他のアプリを見る ↗",
     "moreAppsLabel": "TaiOne の他のアプリを見る（新しいタブで開く）",
     "photoTab": "写真",
-    "usePhotoMode": "カスタム写真を適用"
+    "usePhotoMode": "カスタム写真を適用",
+    "shareApp": "このアプリを共有",
+    "shareText": "電卓 — オフライン対応の大きなボタンの電卓。",
+    "shareCopied": "リンクをコピーしました",
+    "shareFailed": "リンクをコピーできませんでした",
+    "errorBanner": "予期しないエラーが発生しました。",
+    "reloadApp": "再読み込み",
+    "resetApp": "設定をリセット"
   },
   "ko": {
     "noAudio": "이 브라우저는 키 소리를 지원하지 않습니다.",
@@ -489,7 +517,14 @@ const messages = {
     "moreApps": "TaiOne의 다른 앱 보기 ↗",
     "moreAppsLabel": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
     "photoTab": "사진",
-    "usePhotoMode": "사용자 사진 적용"
+    "usePhotoMode": "사용자 사진 적용",
+    "shareApp": "이 앱 공유",
+    "shareText": "계산기 — 오프라인을 지원하는 큰 버튼 계산기.",
+    "shareCopied": "링크를 복사했습니다",
+    "shareFailed": "링크를 복사할 수 없습니다",
+    "errorBanner": "예기치 않은 오류가 발생했습니다.",
+    "reloadApp": "새로고침",
+    "resetApp": "설정 초기화"
   },
   "es": {
     "noAudio": "Este navegador no admite sonidos de teclas.",
@@ -587,7 +622,14 @@ const messages = {
     "moreApps": "Más aplicaciones de TaiOne ↗",
     "moreAppsLabel": "Más aplicaciones de TaiOne (se abre en una pestaña nueva)",
     "photoTab": "Foto",
-    "usePhotoMode": "Usar foto propia"
+    "usePhotoMode": "Usar foto propia",
+    "shareApp": "Compartir esta app",
+    "shareText": "Calculadora — calculadora de botones grandes sin conexión.",
+    "shareCopied": "Enlace copiado",
+    "shareFailed": "No se pudo copiar el enlace",
+    "errorBanner": "Algo salió mal.",
+    "reloadApp": "Recargar",
+    "resetApp": "Restablecer ajustes"
   },
   "pt": {
     "noAudio": "Este navegador não aceita sons de teclas.",
@@ -685,7 +727,14 @@ const messages = {
     "moreApps": "Mais aplicativos de TaiOne ↗",
     "moreAppsLabel": "Mais aplicativos de TaiOne (abre em nova aba)",
     "photoTab": "Foto",
-    "usePhotoMode": "Usar foto própria"
+    "usePhotoMode": "Usar foto própria",
+    "shareApp": "Compartilhar este app",
+    "shareText": "Calculadora — calculadora de botões grandes offline.",
+    "shareCopied": "Link copiado",
+    "shareFailed": "Não foi possível copiar o link",
+    "errorBanner": "Algo deu errado.",
+    "reloadApp": "Recarregar",
+    "resetApp": "Redefinir ajustes"
   },
   "fr": {
     "noAudio": "Ce navigateur ne prend pas en charge les sons des touches.",
@@ -783,7 +832,14 @@ const messages = {
     "moreApps": "Autres applications de TaiOne ↗",
     "moreAppsLabel": "Autres applications de TaiOne (ouvre un nouvel onglet)",
     "photoTab": "Photo",
-    "usePhotoMode": "Utiliser ma photo"
+    "usePhotoMode": "Utiliser ma photo",
+    "shareApp": "Partager cette appli",
+    "shareText": "Calculatrice — calculatrice à grandes touches hors ligne.",
+    "shareCopied": "Lien copié",
+    "shareFailed": "Impossible de copier le lien",
+    "errorBanner": "Une erreur est survenue.",
+    "reloadApp": "Recharger",
+    "resetApp": "Réinitialiser"
   },
   "de": {
     "noAudio": "Dieser Browser unterstützt keine Tastentöne.",
@@ -881,7 +937,14 @@ const messages = {
     "moreApps": "Weitere Apps von TaiOne ↗",
     "moreAppsLabel": "Weitere Apps von TaiOne (öffnet in neuem Tab)",
     "photoTab": "Foto",
-    "usePhotoMode": "Eigenes Foto verwenden"
+    "usePhotoMode": "Eigenes Foto verwenden",
+    "shareApp": "Diese App teilen",
+    "shareText": "Rechner — Offline-Rechner mit großen Tasten.",
+    "shareCopied": "Link kopiert",
+    "shareFailed": "Link konnte nicht kopiert werden",
+    "errorBanner": "Etwas ist schiefgelaufen.",
+    "reloadApp": "Neu laden",
+    "resetApp": "Zurücksetzen"
   },
   "it": {
     "noAudio": "Questo browser non supporta i suoni dei tasti.",
@@ -979,7 +1042,14 @@ const messages = {
     "moreApps": "Altre app di TaiOne ↗",
     "moreAppsLabel": "Altre app di TaiOne (si apre in una nuova scheda)",
     "photoTab": "Foto",
-    "usePhotoMode": "Usa foto personale"
+    "usePhotoMode": "Usa foto personale",
+    "shareApp": "Condividi questa app",
+    "shareText": "Calcolatrice — calcolatrice offline con tasti grandi.",
+    "shareCopied": "Link copiato",
+    "shareFailed": "Impossibile copiare il link",
+    "errorBanner": "Si è verificato un errore.",
+    "reloadApp": "Ricarica",
+    "resetApp": "Ripristina"
   },
   "ru": {
     "noAudio": "Браузер не поддерживает звуки клавиш.",
@@ -1077,7 +1147,14 @@ const messages = {
     "moreApps": "Другие приложения TaiOne ↗",
     "moreAppsLabel": "Другие приложения TaiOne (откроется в новой вкладке)",
     "photoTab": "Фото",
-    "usePhotoMode": "Применить своё фото"
+    "usePhotoMode": "Применить своё фото",
+    "shareApp": "Поделиться приложением",
+    "shareText": "Калькулятор — офлайн-калькулятор с крупными кнопками.",
+    "shareCopied": "Ссылка скопирована",
+    "shareFailed": "Не удалось скопировать ссылку",
+    "errorBanner": "Произошла ошибка.",
+    "reloadApp": "Перезагрузить",
+    "resetApp": "Сбросить настройки"
   },
   "tr": {
     "noAudio": "Bu tarayıcı tuş seslerini desteklemiyor.",
@@ -1175,7 +1252,14 @@ const messages = {
     "moreApps": "TaiOne’un diğer uygulamaları ↗",
     "moreAppsLabel": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
     "photoTab": "Fotoğraf",
-    "usePhotoMode": "Özel fotoğrafı kullan"
+    "usePhotoMode": "Özel fotoğrafı kullan",
+    "shareApp": "Bu uygulamayı paylaş",
+    "shareText": "Hesap makinesi — çevrimdışı büyük tuşlu hesap makinesi.",
+    "shareCopied": "Bağlantı kopyalandı",
+    "shareFailed": "Bağlantı kopyalanamadı",
+    "errorBanner": "Bir sorun oluştu.",
+    "reloadApp": "Yeniden yükle",
+    "resetApp": "Ayarları sıfırla"
   },
   "ar": {
     "noAudio": "هذا المتصفح لا يدعم أصوات الأزرار.",
@@ -1273,7 +1357,14 @@ const messages = {
     "moreApps": "تطبيقات أخرى من TaiOne ↗",
     "moreAppsLabel": "تطبيقات أخرى من TaiOne (يفتح في علامة تبويب جديدة)",
     "photoTab": "صورة",
-    "usePhotoMode": "استخدام الصورة المخصصة"
+    "usePhotoMode": "استخدام الصورة المخصصة",
+    "shareApp": "مشاركة هذا التطبيق",
+    "shareText": "الحاسبة — حاسبة بأزرار كبيرة تعمل دون إنترنت.",
+    "shareCopied": "تم نسخ الرابط",
+    "shareFailed": "تعذّر نسخ الرابط",
+    "errorBanner": "حدث خطأ غير متوقع.",
+    "reloadApp": "إعادة التحميل",
+    "resetApp": "إعادة ضبط الإعدادات"
   },
   "hi": {
     "noAudio": "यह ब्राउज़र बटन की ध्वनि का समर्थन नहीं करता।",
@@ -1371,7 +1462,14 @@ const messages = {
     "moreApps": "TaiOne के अन्य ऐप देखें ↗",
     "moreAppsLabel": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)",
     "photoTab": "फ़ोटो",
-    "usePhotoMode": "कस्टम फ़ोटो लागू करें"
+    "usePhotoMode": "कस्टम फ़ोटो लागू करें",
+    "shareApp": "यह ऐप साझा करें",
+    "shareText": "कैलकुलेटर — ऑफ़लाइन चलने वाला बड़े बटन वाला कैलकुलेटर।",
+    "shareCopied": "लिंक कॉपी हो गया",
+    "shareFailed": "लिंक कॉपी नहीं हो सका",
+    "errorBanner": "कुछ गड़बड़ हो गई।",
+    "reloadApp": "पुनः लोड करें",
+    "resetApp": "सेटिंग रीसेट करें"
   },
   "bn": {
     "noAudio": "এই ব্রাউজারে বোতামের শব্দ চলে না।",
@@ -1469,7 +1567,14 @@ const messages = {
     "moreApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
     "moreAppsLabel": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)",
     "photoTab": "ছবি",
-    "usePhotoMode": "নিজের ছবি ব্যবহার করুন"
+    "usePhotoMode": "নিজের ছবি ব্যবহার করুন",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন",
+    "shareText": "ক্যালকুলেটর — অফলাইনে চলা বড় বোতামের ক্যালকুলেটর।",
+    "shareCopied": "লিঙ্ক কপি হয়েছে",
+    "shareFailed": "লিঙ্ক কপি করা যায়নি",
+    "errorBanner": "কিছু ভুল হয়েছে।",
+    "reloadApp": "পুনরায় লোড করুন",
+    "resetApp": "সেটিংস রিসেট করুন"
   },
   "id": {
     "noAudio": "Peramban ini tidak mendukung suara tombol.",
@@ -1567,7 +1672,14 @@ const messages = {
     "moreApps": "Aplikasi lain dari TaiOne ↗",
     "moreAppsLabel": "Aplikasi lain dari TaiOne (buka di tab baru)",
     "photoTab": "Foto",
-    "usePhotoMode": "Gunakan foto sendiri"
+    "usePhotoMode": "Gunakan foto sendiri",
+    "shareApp": "Bagikan aplikasi ini",
+    "shareText": "Kalkulator — kalkulator tombol besar luring.",
+    "shareCopied": "Tautan disalin",
+    "shareFailed": "Tidak dapat menyalin tautan",
+    "errorBanner": "Terjadi kesalahan.",
+    "reloadApp": "Muat ulang",
+    "resetApp": "Setel ulang"
   },
   "vi": {
     "noAudio": "Trình duyệt này không hỗ trợ âm thanh phím.",
@@ -1665,7 +1777,14 @@ const messages = {
     "moreApps": "Xem thêm ứng dụng của TaiOne ↗",
     "moreAppsLabel": "Xem thêm ứng dụng của TaiOne (mở trong tab mới)",
     "photoTab": "Ảnh",
-    "usePhotoMode": "Dùng ảnh tùy chỉnh"
+    "usePhotoMode": "Dùng ảnh tùy chỉnh",
+    "shareApp": "Chia sẻ ứng dụng này",
+    "shareText": "Máy tính — máy tính nút lớn dùng ngoại tuyến.",
+    "shareCopied": "Đã sao chép liên kết",
+    "shareFailed": "Không thể sao chép liên kết",
+    "errorBanner": "Đã xảy ra lỗi.",
+    "reloadApp": "Tải lại",
+    "resetApp": "Đặt lại cài đặt"
   },
   "th": {
     "noAudio": "เบราว์เซอร์นี้ไม่รองรับเสียงปุ่ม",
@@ -1763,7 +1882,14 @@ const messages = {
     "moreApps": "ดูแอปอื่นของ TaiOne ↗",
     "moreAppsLabel": "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)",
     "photoTab": "รูปภาพ",
-    "usePhotoMode": "ใช้รูปภาพเอง"
+    "usePhotoMode": "ใช้รูปภาพเอง",
+    "shareApp": "แชร์แอปนี้",
+    "shareText": "เครื่องคิดเลข — เครื่องคิดเลขปุ่มใหญ่ใช้งานออฟไลน์ได้",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "shareFailed": "ไม่สามารถคัดลอกลิงก์ได้",
+    "errorBanner": "เกิดข้อผิดพลาดบางอย่าง",
+    "reloadApp": "โหลดใหม่",
+    "resetApp": "รีเซ็ตการตั้งค่า"
   }
 };
 

@@ -271,3 +271,47 @@ test('browser launches advance independently from installed windows, including o
   assert.match(await open('?__launch=browser'),/__assets=browser.*3$/);
   assert.deepEqual(state,{manual:1,browser:3});
 });
+
+test('R2 compliance: OG tags, design tokens, reduced motion, R053 share, toast, recovery and schema prefs', () => {
+  const index = read('index.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  const offline = read('offline.html');
+
+  for (const prop of ['og:type', 'og:title', 'og:description']) {
+    assert.match(index, new RegExp(`<meta\\s+property="${prop}"\\s+content="[^"]+"`));
+  }
+  assert.doesNotMatch(offline, /property="og:/);
+
+  for (const token of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min:']) {
+    assert.ok(css.includes(token), 'Missing token ' + token);
+  }
+  assert.doesNotMatch(css, /#keys button[^{]*\{[^}]*var\(--ink\b/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+
+  const helpDialog = index.match(/<dialog id="info"[\s\S]*?<\/dialog>/)?.[0] || '';
+  const sharePos = helpDialog.indexOf('id="shareApp"');
+  const usagePos = helpDialog.indexOf('data-text="usage"');
+  assert.ok(sharePos > 0 && usagePos > sharePos, 'R053 share button must be at top of Help dialog');
+  assert.ok(index.includes('id="toast"') && index.includes('id="recovery"'));
+  assert.ok(offline.includes('id="shareApp"') && offline.includes('id="toast"') && offline.includes('id="recovery"'));
+
+  assert.match(app, /schemaVersion/);
+  assert.match(app, /addEventListener\('error'/);
+  assert.match(app, /addEventListener\('unhandledrejection'/);
+  assert.match(app, /navigator\.share/);
+  assert.match(app, /event\.key === '\?'/);
+  assert.doesNotMatch(index, /https?:\/\/(?:cdn|unpkg|jsdelivr|fonts\.googleapis|fonts\.gstatic)/i);
+
+  const lum = hex => {
+    const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const ratio = (a, b) => {
+    const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (l1 + 0.05) / (l2 + 0.05);
+  };
+  assert.ok(ratio('#575a52', '#eeece5') >= 4.5, 'Header version contrast');
+  assert.ok(ratio('#ffffff', '#c44c24') >= 4.5, 'Orange key contrast');
+});

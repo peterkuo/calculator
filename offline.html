@@ -19,9 +19,16 @@
   :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5.5svh, 52px)) }
 }
 :root {
+  --bg: #dad9d3;
+  --surface: #fffef9;
+  --ink: #30342f;
+  --accent: #255e50;
+  --line: #d3d3c9;
+  --radius: 12px;
+  --tap-min: 44px;
   font: 100%/1.5 system-ui, sans-serif;
   background: #deddd7;
-  color: #30342f;
+  color: var(--ink);
   --case: #eeece5;
   --case-gradient: linear-gradient(125deg, #f6f5f0, var(--case) 60%, #e8e6df);
   --toolbar-height: 48px;
@@ -41,7 +48,7 @@ body {
   place-items: center;
   padding: max(20px,var(--clear-top)) max(16px,env(safe-area-inset-right))
            max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-  background: radial-gradient(ellipse at 32% 12%, #eeede8, transparent 80%), #dad9d3;
+  background: radial-gradient(ellipse at 32% 12%, #eeede8, transparent 80%), var(--bg);
 }
 main {
   --key-rows: repeat(5, minmax(44px, 1fr));
@@ -68,9 +75,8 @@ header { margin-inline-end: 0; color: #515852 }
   margin-inline-end: auto;
   white-space: nowrap;
 }
-#version, .by { font: 500 12px/1.2 Arial, sans-serif; color: #696c63; letter-spacing: 0 }
+#version, .by { font: 500 12px/1.2 Arial, sans-serif; color: #575a52; letter-spacing: 0 }
 .ver { display: inline-flex; gap: 4px; align-items: baseline; margin-left: 3px; user-select: text; -webkit-user-select: text }
-.by { opacity: .78 }
 button, select, #offline, .globe {
   touch-action: manipulation;
   font: inherit;
@@ -86,14 +92,16 @@ button, select, #offline, .globe {
 button, .globe {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 12px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius);
 }
-header button, .globe { width: clamp(44px,6.3vmin,54px); height: 44px }
+header button, .globe { width: clamp(44px,6.3vmin,54px); height: var(--tap-min); transition: background-color .15s ease }
 .globe { position: relative }
 select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px }
-:focus-visible, .globe:focus-within { outline: 3px solid #186851; outline-offset: 2px }
+:focus-visible, .globe:focus-within { outline: 3px solid var(--accent); outline-offset: 2px }
+body[class*="t-"] main :focus-visible,
+body[class*="t-"] main .globe:focus-within { outline-color: currentColor }
 button svg, .globe svg {
   width: clamp(22px,3.2vmin,26px);
   fill: none;
@@ -154,11 +162,12 @@ output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
               0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 1px) 1px #47443757,
               0 calc(var(--depth) + 3px) 5px #38352b22;
   font: 500 var(--size)/1 Arial, sans-serif;
+  transition: transform .08s ease, filter .12s ease;
 }
 #keys .utility { --face: #d8d9d3; --edge: #afb2a9; font-size: calc(var(--size) * .84) }
 #keys .utility svg { width: .99em; stroke-width: 2.25 }
 #keys .operator { --face: #53625e; --edge: #384642; --default-ink: white; font-size: calc(var(--size) * 1.1) }
-#keys .orange { --face: #d65b31; --edge: #a43d1c; --default-ink: white; font-size: calc(var(--size) * 1.1) }
+#keys .orange { --face: #c44c24; --edge: #923213; --default-ink: white; font-size: calc(var(--size) * 1.1) }
 #keys [data-key="AC"] { font-size: calc(var(--size) * .72); font-weight: 600 }
 #keys [data-key="."] { font-weight: 700; padding-bottom: .16em; font-size: calc(var(--size) * 1.2) }
 #keys .selected { --face: #34403c; --shadow: inset 0 0 0 3px #f0b492, 0 var(--depth) var(--edge) }
@@ -179,26 +188,120 @@ dialog {
   overscroll-behavior: contain;
   border: 0;
   border-radius: 20px;
-  background: #fffef9;
+  background: var(--surface);
   padding: 0 20px 20px;
+  box-shadow: 0 24px 56px -12px #1c221e42, 0 0 0 1px #00000010;
   overflow-wrap: anywhere;
 }
 dialog::backdrop { background: #262d295c }
-form { justify-content: space-between; position: sticky; top: 0; padding-block: 12px; background: inherit }
+form { justify-content: space-between; position: sticky; top: 0; padding-block: 12px; background: inherit; z-index: 1 }
 form button { font-size: 1.8rem }
 h2 { margin: 0; font-size: 1.3rem }
-h3 { margin-bottom: .25rem }
+h3 { margin: 1rem 0 .25rem }
 p { margin-top: .25rem }
 .examples { font-size: .9rem; font-weight: 600 }
-#offline, #erase { display: block; width: 100%; border-radius: 12px; margin-top: 1rem; text-align: center; padding: 12px; background: #e5e5dc }
+#shareApp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px 14px;
+  margin: 4px 0 14px;
+  border-radius: var(--radius);
+  background: #e6f2ed;
+  color: #184f3e;
+  border: 1px solid #255e5033;
+  font-weight: 600;
+  transition: background-color .15s ease, transform .08s ease;
+}
+#shareApp svg { width: 19px; height: 19px; flex-shrink: 0 }
+@media (hover:hover) {
+  #shareApp:hover { background: #d6ebe2 }
+  #offline:hover, #erase:hover { background: #dcdcd2 }
+  #update:not(:disabled):hover { filter: brightness(1.06) }
+}
+#shareApp:active { transform: translateY(1px) }
+#offline, #erase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--tap-min);
+  border-radius: var(--radius);
+  margin-top: 1rem;
+  text-align: center;
+  padding: 10px 12px;
+  background: #e5e5dc;
+  text-decoration: none;
+  font-weight: 550;
+  transition: background-color .15s ease;
+}
+#offline small { font-weight: 500; opacity: .78 }
 #erase[hidden] { display: none }
 #list button { width: 100%; padding: .65rem; justify-items: end; font-size: 1.46rem; border-bottom: 1px solid #deddd6; border-radius: 0 }
 #list span { font-size: 1rem; color: #58605a }
-footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
+footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
 footer a,summary { color: #345747; cursor: pointer }
 .more-apps { margin: .9rem 0 0 }
-.more-apps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none }
+.more-apps a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 600; text-decoration: none }
 .more-apps a:hover { text-decoration: underline }
+#toast {
+  position: fixed;
+  inset: auto auto max(22px, env(safe-area-inset-bottom)) 50%;
+  margin: 0;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #202723f2;
+  color: #f7f9f7;
+  font: 600 .92rem/1.3 system-ui, sans-serif;
+  max-width: min(90vw, 24rem);
+  text-align: center;
+  box-shadow: 0 8px 24px #00000038;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 25;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#toast:is(.show, :popover-open) { opacity: 1; transform: translate(-50%, 0) }
+#toast:not(.show):popover-open { opacity: 0; transform: translate(-50%, 8px) }
+#recovery[hidden] { display: none }
+#recovery {
+  position: fixed;
+  inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
+  z-index: 30;
+  max-width: 34rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 14px;
+  background: #232925f5;
+  color: #f7f9f7;
+  box-shadow: 0 10px 30px #00000048;
+  font-size: .92rem;
+}
+.recovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-inline-start: auto }
+#recovery button {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #ffffff1f;
+  color: #fff;
+  font-weight: 600;
+  font-size: .88rem;
+}
+#recovery #recoveryReset { background: #b84222 }
+#recovery #recoveryClose { padding: 0; font-size: 1.4rem; background: transparent }
 pre { white-space: pre-wrap; overflow-wrap: anywhere }
 @media (max-width: 600px), (max-height: 550px), (display-mode: standalone) and (max-width: 700px) {
   body { padding: 0; background: var(--case) }
@@ -374,7 +477,7 @@ main.photo { background:var(--case) }
   background:linear-gradient(#ffffff12,#00000006),var(--face,#fffefa);
   box-shadow:var(--shadow); opacity:var(--opacity,1);
 }
-#keys button, .samples span { color:var(--ink,var(--default-ink,#30342f)) }
+#keys button, .samples span { color:var(--key-ink,var(--default-ink,#30342f)) }
 :is(#keys button,.samples span).outlined {
   text-shadow:0 1px 2px var(--outline),0 0 4px var(--outline),0 0 1px var(--outline);
 }
@@ -689,6 +792,15 @@ main.t-rainbow #keys .operator { --face:#b388ebe8; --edge:#7a4fb8; --default-ink
 main.t-rainbow #keys .orange { --face:#f05a98f0; --edge:#b8326a; --default-ink:#ffffff }
 main.t-rainbow #keys .selected { --face:#915ed9f5; --shadow:inset 0 0 0 3px #fff0a8, 0 var(--depth) var(--edge) }
 main.t-rainbow::after { display:none }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -829,6 +941,10 @@ main.t-rainbow::after { display:none }
       <h2 id="guide" data-text="help">Help</h2>
       <button data-label="close" autofocus>×</button>
     </form>
+    <button id="shareApp" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+      <span data-text="shareApp">Share this app</span>
+    </button>
     <p data-text="usage"></p>
     <p dir="ltr" class="examples">200 + 10% = 220　·　200 × 10% = 20</p>
     <p data-text="reuse"></p>
@@ -862,8 +978,17 @@ SOFTWARE.</pre></details>
       <p class="more-apps"><a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps" data-label="moreAppsLabel"></a></p>
     </footer>
   </dialog>
+  <div id="toast" role="status" aria-live="polite" popover="manual"></div>
+  <div id="recovery" role="alert" hidden>
+    <span data-text="errorBanner">Something went wrong.</span>
+    <div class="recovery-actions">
+      <button id="recoveryReload" type="button" data-text="reloadApp">Reload</button>
+      <button id="recoveryReset" type="button" data-text="resetApp">Reset settings</button>
+      <button id="recoveryClose" type="button" data-label="close">×</button>
+    </div>
+  </div>
 <script>
-const RELEASE = 'v014';
+const RELEASE = 'v015';
 </script>
 <script>
 'use strict';
@@ -965,7 +1090,14 @@ const messages = {
     "moreApps": "More apps by TaiOne ↗",
     "moreAppsLabel": "More apps by TaiOne (opens in a new tab)",
     "photoTab": "Photo",
-    "usePhotoMode": "Use custom photo"
+    "usePhotoMode": "Use custom photo",
+    "shareApp": "Share this app",
+    "shareText": "Calculator — a large-button offline calculator.",
+    "shareCopied": "Link copied",
+    "shareFailed": "Could not copy link",
+    "errorBanner": "Something went wrong.",
+    "reloadApp": "Reload",
+    "resetApp": "Reset settings"
   },
   "zh-TW": {
     "noAudio": "這個瀏覽器不支援按鍵音效。",
@@ -1063,7 +1195,14 @@ const messages = {
     "moreApps": "查看 TaiOne 的其他應用程式 ↗",
     "moreAppsLabel": "查看 TaiOne 的其他應用程式（另開分頁）",
     "photoTab": "照片",
-    "usePhotoMode": "套用自訂照片"
+    "usePhotoMode": "套用自訂照片",
+    "shareApp": "分享這個工具",
+    "shareText": "計算機 — 支援離線的大按鍵計算機。",
+    "shareCopied": "已複製連結",
+    "shareFailed": "無法複製連結",
+    "errorBanner": "發生預期外的錯誤。",
+    "reloadApp": "重新載入",
+    "resetApp": "重設設定"
   },
   "zh-CN": {
     "noAudio": "此浏览器不支持按键音效。",
@@ -1161,7 +1300,14 @@ const messages = {
     "moreApps": "查看 TaiOne 的其他应用 ↗",
     "moreAppsLabel": "查看 TaiOne 的其他应用（在新标签页打开）",
     "photoTab": "照片",
-    "usePhotoMode": "应用自定义照片"
+    "usePhotoMode": "应用自定义照片",
+    "shareApp": "分享这个工具",
+    "shareText": "计算器 — 支持离线的大按键计算器。",
+    "shareCopied": "已复制链接",
+    "shareFailed": "无法复制链接",
+    "errorBanner": "发生意外错误。",
+    "reloadApp": "重新加载",
+    "resetApp": "重置设置"
   },
   "ja": {
     "noAudio": "このブラウザはキー音に対応していません。",
@@ -1259,7 +1405,14 @@ const messages = {
     "moreApps": "TaiOne の他のアプリを見る ↗",
     "moreAppsLabel": "TaiOne の他のアプリを見る（新しいタブで開く）",
     "photoTab": "写真",
-    "usePhotoMode": "カスタム写真を適用"
+    "usePhotoMode": "カスタム写真を適用",
+    "shareApp": "このアプリを共有",
+    "shareText": "電卓 — オフライン対応の大きなボタンの電卓。",
+    "shareCopied": "リンクをコピーしました",
+    "shareFailed": "リンクをコピーできませんでした",
+    "errorBanner": "予期しないエラーが発生しました。",
+    "reloadApp": "再読み込み",
+    "resetApp": "設定をリセット"
   },
   "ko": {
     "noAudio": "이 브라우저는 키 소리를 지원하지 않습니다.",
@@ -1357,7 +1510,14 @@ const messages = {
     "moreApps": "TaiOne의 다른 앱 보기 ↗",
     "moreAppsLabel": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
     "photoTab": "사진",
-    "usePhotoMode": "사용자 사진 적용"
+    "usePhotoMode": "사용자 사진 적용",
+    "shareApp": "이 앱 공유",
+    "shareText": "계산기 — 오프라인을 지원하는 큰 버튼 계산기.",
+    "shareCopied": "링크를 복사했습니다",
+    "shareFailed": "링크를 복사할 수 없습니다",
+    "errorBanner": "예기치 않은 오류가 발생했습니다.",
+    "reloadApp": "새로고침",
+    "resetApp": "설정 초기화"
   },
   "es": {
     "noAudio": "Este navegador no admite sonidos de teclas.",
@@ -1455,7 +1615,14 @@ const messages = {
     "moreApps": "Más aplicaciones de TaiOne ↗",
     "moreAppsLabel": "Más aplicaciones de TaiOne (se abre en una pestaña nueva)",
     "photoTab": "Foto",
-    "usePhotoMode": "Usar foto propia"
+    "usePhotoMode": "Usar foto propia",
+    "shareApp": "Compartir esta app",
+    "shareText": "Calculadora — calculadora de botones grandes sin conexión.",
+    "shareCopied": "Enlace copiado",
+    "shareFailed": "No se pudo copiar el enlace",
+    "errorBanner": "Algo salió mal.",
+    "reloadApp": "Recargar",
+    "resetApp": "Restablecer ajustes"
   },
   "pt": {
     "noAudio": "Este navegador não aceita sons de teclas.",
@@ -1553,7 +1720,14 @@ const messages = {
     "moreApps": "Mais aplicativos de TaiOne ↗",
     "moreAppsLabel": "Mais aplicativos de TaiOne (abre em nova aba)",
     "photoTab": "Foto",
-    "usePhotoMode": "Usar foto própria"
+    "usePhotoMode": "Usar foto própria",
+    "shareApp": "Compartilhar este app",
+    "shareText": "Calculadora — calculadora de botões grandes offline.",
+    "shareCopied": "Link copiado",
+    "shareFailed": "Não foi possível copiar o link",
+    "errorBanner": "Algo deu errado.",
+    "reloadApp": "Recarregar",
+    "resetApp": "Redefinir ajustes"
   },
   "fr": {
     "noAudio": "Ce navigateur ne prend pas en charge les sons des touches.",
@@ -1651,7 +1825,14 @@ const messages = {
     "moreApps": "Autres applications de TaiOne ↗",
     "moreAppsLabel": "Autres applications de TaiOne (ouvre un nouvel onglet)",
     "photoTab": "Photo",
-    "usePhotoMode": "Utiliser ma photo"
+    "usePhotoMode": "Utiliser ma photo",
+    "shareApp": "Partager cette appli",
+    "shareText": "Calculatrice — calculatrice à grandes touches hors ligne.",
+    "shareCopied": "Lien copié",
+    "shareFailed": "Impossible de copier le lien",
+    "errorBanner": "Une erreur est survenue.",
+    "reloadApp": "Recharger",
+    "resetApp": "Réinitialiser"
   },
   "de": {
     "noAudio": "Dieser Browser unterstützt keine Tastentöne.",
@@ -1749,7 +1930,14 @@ const messages = {
     "moreApps": "Weitere Apps von TaiOne ↗",
     "moreAppsLabel": "Weitere Apps von TaiOne (öffnet in neuem Tab)",
     "photoTab": "Foto",
-    "usePhotoMode": "Eigenes Foto verwenden"
+    "usePhotoMode": "Eigenes Foto verwenden",
+    "shareApp": "Diese App teilen",
+    "shareText": "Rechner — Offline-Rechner mit großen Tasten.",
+    "shareCopied": "Link kopiert",
+    "shareFailed": "Link konnte nicht kopiert werden",
+    "errorBanner": "Etwas ist schiefgelaufen.",
+    "reloadApp": "Neu laden",
+    "resetApp": "Zurücksetzen"
   },
   "it": {
     "noAudio": "Questo browser non supporta i suoni dei tasti.",
@@ -1847,7 +2035,14 @@ const messages = {
     "moreApps": "Altre app di TaiOne ↗",
     "moreAppsLabel": "Altre app di TaiOne (si apre in una nuova scheda)",
     "photoTab": "Foto",
-    "usePhotoMode": "Usa foto personale"
+    "usePhotoMode": "Usa foto personale",
+    "shareApp": "Condividi questa app",
+    "shareText": "Calcolatrice — calcolatrice offline con tasti grandi.",
+    "shareCopied": "Link copiato",
+    "shareFailed": "Impossibile copiare il link",
+    "errorBanner": "Si è verificato un errore.",
+    "reloadApp": "Ricarica",
+    "resetApp": "Ripristina"
   },
   "ru": {
     "noAudio": "Браузер не поддерживает звуки клавиш.",
@@ -1945,7 +2140,14 @@ const messages = {
     "moreApps": "Другие приложения TaiOne ↗",
     "moreAppsLabel": "Другие приложения TaiOne (откроется в новой вкладке)",
     "photoTab": "Фото",
-    "usePhotoMode": "Применить своё фото"
+    "usePhotoMode": "Применить своё фото",
+    "shareApp": "Поделиться приложением",
+    "shareText": "Калькулятор — офлайн-калькулятор с крупными кнопками.",
+    "shareCopied": "Ссылка скопирована",
+    "shareFailed": "Не удалось скопировать ссылку",
+    "errorBanner": "Произошла ошибка.",
+    "reloadApp": "Перезагрузить",
+    "resetApp": "Сбросить настройки"
   },
   "tr": {
     "noAudio": "Bu tarayıcı tuş seslerini desteklemiyor.",
@@ -2043,7 +2245,14 @@ const messages = {
     "moreApps": "TaiOne’un diğer uygulamaları ↗",
     "moreAppsLabel": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
     "photoTab": "Fotoğraf",
-    "usePhotoMode": "Özel fotoğrafı kullan"
+    "usePhotoMode": "Özel fotoğrafı kullan",
+    "shareApp": "Bu uygulamayı paylaş",
+    "shareText": "Hesap makinesi — çevrimdışı büyük tuşlu hesap makinesi.",
+    "shareCopied": "Bağlantı kopyalandı",
+    "shareFailed": "Bağlantı kopyalanamadı",
+    "errorBanner": "Bir sorun oluştu.",
+    "reloadApp": "Yeniden yükle",
+    "resetApp": "Ayarları sıfırla"
   },
   "ar": {
     "noAudio": "هذا المتصفح لا يدعم أصوات الأزرار.",
@@ -2141,7 +2350,14 @@ const messages = {
     "moreApps": "تطبيقات أخرى من TaiOne ↗",
     "moreAppsLabel": "تطبيقات أخرى من TaiOne (يفتح في علامة تبويب جديدة)",
     "photoTab": "صورة",
-    "usePhotoMode": "استخدام الصورة المخصصة"
+    "usePhotoMode": "استخدام الصورة المخصصة",
+    "shareApp": "مشاركة هذا التطبيق",
+    "shareText": "الحاسبة — حاسبة بأزرار كبيرة تعمل دون إنترنت.",
+    "shareCopied": "تم نسخ الرابط",
+    "shareFailed": "تعذّر نسخ الرابط",
+    "errorBanner": "حدث خطأ غير متوقع.",
+    "reloadApp": "إعادة التحميل",
+    "resetApp": "إعادة ضبط الإعدادات"
   },
   "hi": {
     "noAudio": "यह ब्राउज़र बटन की ध्वनि का समर्थन नहीं करता।",
@@ -2239,7 +2455,14 @@ const messages = {
     "moreApps": "TaiOne के अन्य ऐप देखें ↗",
     "moreAppsLabel": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)",
     "photoTab": "फ़ोटो",
-    "usePhotoMode": "कस्टम फ़ोटो लागू करें"
+    "usePhotoMode": "कस्टम फ़ोटो लागू करें",
+    "shareApp": "यह ऐप साझा करें",
+    "shareText": "कैलकुलेटर — ऑफ़लाइन चलने वाला बड़े बटन वाला कैलकुलेटर।",
+    "shareCopied": "लिंक कॉपी हो गया",
+    "shareFailed": "लिंक कॉपी नहीं हो सका",
+    "errorBanner": "कुछ गड़बड़ हो गई।",
+    "reloadApp": "पुनः लोड करें",
+    "resetApp": "सेटिंग रीसेट करें"
   },
   "bn": {
     "noAudio": "এই ব্রাউজারে বোতামের শব্দ চলে না।",
@@ -2337,7 +2560,14 @@ const messages = {
     "moreApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
     "moreAppsLabel": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)",
     "photoTab": "ছবি",
-    "usePhotoMode": "নিজের ছবি ব্যবহার করুন"
+    "usePhotoMode": "নিজের ছবি ব্যবহার করুন",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন",
+    "shareText": "ক্যালকুলেটর — অফলাইনে চলা বড় বোতামের ক্যালকুলেটর।",
+    "shareCopied": "লিঙ্ক কপি হয়েছে",
+    "shareFailed": "লিঙ্ক কপি করা যায়নি",
+    "errorBanner": "কিছু ভুল হয়েছে।",
+    "reloadApp": "পুনরায় লোড করুন",
+    "resetApp": "সেটিংস রিসেট করুন"
   },
   "id": {
     "noAudio": "Peramban ini tidak mendukung suara tombol.",
@@ -2435,7 +2665,14 @@ const messages = {
     "moreApps": "Aplikasi lain dari TaiOne ↗",
     "moreAppsLabel": "Aplikasi lain dari TaiOne (buka di tab baru)",
     "photoTab": "Foto",
-    "usePhotoMode": "Gunakan foto sendiri"
+    "usePhotoMode": "Gunakan foto sendiri",
+    "shareApp": "Bagikan aplikasi ini",
+    "shareText": "Kalkulator — kalkulator tombol besar luring.",
+    "shareCopied": "Tautan disalin",
+    "shareFailed": "Tidak dapat menyalin tautan",
+    "errorBanner": "Terjadi kesalahan.",
+    "reloadApp": "Muat ulang",
+    "resetApp": "Setel ulang"
   },
   "vi": {
     "noAudio": "Trình duyệt này không hỗ trợ âm thanh phím.",
@@ -2533,7 +2770,14 @@ const messages = {
     "moreApps": "Xem thêm ứng dụng của TaiOne ↗",
     "moreAppsLabel": "Xem thêm ứng dụng của TaiOne (mở trong tab mới)",
     "photoTab": "Ảnh",
-    "usePhotoMode": "Dùng ảnh tùy chỉnh"
+    "usePhotoMode": "Dùng ảnh tùy chỉnh",
+    "shareApp": "Chia sẻ ứng dụng này",
+    "shareText": "Máy tính — máy tính nút lớn dùng ngoại tuyến.",
+    "shareCopied": "Đã sao chép liên kết",
+    "shareFailed": "Không thể sao chép liên kết",
+    "errorBanner": "Đã xảy ra lỗi.",
+    "reloadApp": "Tải lại",
+    "resetApp": "Đặt lại cài đặt"
   },
   "th": {
     "noAudio": "เบราว์เซอร์นี้ไม่รองรับเสียงปุ่ม",
@@ -2631,7 +2875,14 @@ const messages = {
     "moreApps": "ดูแอปอื่นของ TaiOne ↗",
     "moreAppsLabel": "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)",
     "photoTab": "รูปภาพ",
-    "usePhotoMode": "ใช้รูปภาพเอง"
+    "usePhotoMode": "ใช้รูปภาพเอง",
+    "shareApp": "แชร์แอปนี้",
+    "shareText": "เครื่องคิดเลข — เครื่องคิดเลขปุ่มใหญ่ใช้งานออฟไลน์ได้",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "shareFailed": "ไม่สามารถคัดลอกลิงก์ได้",
+    "errorBanner": "เกิดข้อผิดพลาดบางอย่าง",
+    "reloadApp": "โหลดใหม่",
+    "resetApp": "รีเซ็ตการตั้งค่า"
   }
 };
 
@@ -3101,7 +3352,7 @@ const personalization = (() => {
   const THEME_CLASSES = THEMES.map(item => 't-' + item.id);
 
   const defaults = () => ({
-    format: 'calculator-1', theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
+    format: 'calculator-1', schemaVersion: 1, theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
     transparency: 0, ink: '', sounds: {}, mute: false, volume: 80
   });
   const sampleRate = 22050;
@@ -3262,7 +3513,7 @@ const personalization = (() => {
     if (isPhoto) {
       mainPaper.style.backgroundImage = image ? 'url("' + settings.photo + '")' : '';
       document.body.style.setProperty('--opacity', 1 - settings.transparency / 100);
-      document.body.style.setProperty('--ink', settings.ink);
+      document.body.style.setProperty('--key-ink', settings.ink);
       for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
         const color = getComputedStyle(button).color.match(/\d+/g).map(Number);
         const dark = color[0]*.299 + color[1]*.587 + color[2]*.114 < 145;
@@ -3275,7 +3526,7 @@ const personalization = (() => {
       mainPaper.style.backgroundPosition = theme.pos || 'center center';
       mainPaper.style.filter = '';
       document.body.style.removeProperty('--opacity');
-      document.body.style.removeProperty('--ink');
+      document.body.style.removeProperty('--key-ink');
       for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
         button.style.removeProperty('--outline');
         button.classList.remove('outlined');
@@ -3286,7 +3537,7 @@ const personalization = (() => {
       mainPaper.style.backgroundPosition = '';
       mainPaper.style.filter = '';
       document.body.style.removeProperty('--opacity');
-      document.body.style.removeProperty('--ink');
+      document.body.style.removeProperty('--key-ink');
       for (const button of [...keys,...document.querySelectorAll('.samples span')]) {
         button.style.removeProperty('--outline');
         button.classList.remove('outlined');
@@ -3535,7 +3786,8 @@ const personalization = (() => {
   // Validate the entire backup before replacing any working media.
   async function restore(data, ask) {
     const next = defaults();
-    valid(data.format === next.format && typeof data.mute === 'boolean');
+    valid(data && typeof data === 'object' && data.format === next.format && typeof data.mute === 'boolean');
+    valid(data.schemaVersion === undefined || data.schemaVersion === 1);
     valid(typeof data.ink === 'string' && /^(#[0-9a-f]{6})?$/.test(data.ink));
     next.ink = data.ink;
     next.mute = data.mute;
@@ -3621,12 +3873,140 @@ const personalization = (() => {
 const el = id => document.getElementById(id);
 const calc = new Calculator();
 const storageKey = 'webCalculator.language';
+const prefsKey = 'webCalculator.prefs';
+const PREFS_SCHEMA = 1;
+const CANONICAL_SHARE_URL = 'https://peterkuo.github.io/calculator/';
+
+function readPrefs() {
+  try {
+    const raw = localStorage.getItem(prefsKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA) {
+        return { schemaVersion: PREFS_SCHEMA, language: matchLanguage(parsed.language) || '' };
+      }
+    }
+  } catch {}
+  try {
+    const legacy = matchLanguage(localStorage.getItem(storageKey));
+    if (legacy) return { schemaVersion: PREFS_SCHEMA, language: legacy };
+  } catch {}
+  return { schemaVersion: PREFS_SCHEMA, language: '' };
+}
+
+function writePrefs(lang) {
+  const value = matchLanguage(lang) || '';
+  try {
+    if (value) {
+      localStorage.setItem(prefsKey, JSON.stringify({ schemaVersion: PREFS_SCHEMA, language: value }));
+      localStorage.setItem(storageKey, value);
+    } else {
+      localStorage.removeItem(prefsKey);
+      localStorage.removeItem(storageKey);
+    }
+  } catch {}
+}
+
+function clearPrefs() {
+  try {
+    localStorage.removeItem(prefsKey);
+    localStorage.removeItem(storageKey);
+  } catch {}
+}
+
 const language = el('language');
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang')) || readPrefs().language || null;
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+let toastTimer;
+let toastFadeTimer;
+function showToast(text) {
+  const toast = el('toast');
+  if (!toast || !text) return;
+  clearTimeout(toastTimer);
+  clearTimeout(toastFadeTimer);
+  toast.textContent = text;
+  const openDialog = document.querySelector('dialog[open]');
+  if (typeof toast.showPopover === 'function') {
+    try { if (!toast.matches(':popover-open')) toast.showPopover(); } catch {
+      (openDialog || document.body).append(toast);
+    }
+  } else {
+    (openDialog || document.body).append(toast);
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    toastFadeTimer = setTimeout(() => {
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+      if (toast.parentElement !== document.body) document.body.append(toast);
+    }, 240);
+  }, 1800);
+}
+
+function shareUrl() {
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    if (location.origin === 'https://peterkuo.github.io') return CANONICAL_SHARE_URL;
+    return location.origin + location.pathname;
+  }
+  return CANONICAL_SHARE_URL;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none;left:-9999px';
+    const host = document.querySelector('dialog[open]') || document.body;
+    host.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function showRecovery() {
+  const bar = el('recovery');
+  if (!bar) return;
+  const openDialog = document.querySelector('dialog[open]');
+  if (openDialog && bar.parentElement !== openDialog) openDialog.append(bar);
+  bar.hidden = false;
+}
+function isBenignError(detail) {
+  return /ResizeObserver loop/i.test(String(detail || ''));
+}
+window.addEventListener('error', event => {
+  if (isBenignError(event.message || event.error?.message)) return;
+  showRecovery();
+});
+window.addEventListener('unhandledrejection', event => {
+  if (isBenignError(event.reason?.message || event.reason)) return;
+  showRecovery();
+});
+el('recoveryReload').onclick = () => location.reload();
+el('recoveryReset').onclick = () => {
+  clearPrefs();
+  location.reload();
+};
+el('recoveryClose').onclick = () => {
+  const bar = el('recovery');
+  bar.hidden = true;
+  if (bar.parentElement !== document.body) document.body.append(bar);
+};
 
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
@@ -3646,10 +4026,7 @@ function translate() {
 }
 language.onchange = () => {
   choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
+  writePrefs(choice);
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
     url.searchParams.delete('lang');
@@ -3660,6 +4037,19 @@ language.onchange = () => {
 };
 window.addEventListener('languagechange', () => { if (!choice) translate(); });
 el('help').onclick = () => el('info').showModal();
+el('shareApp').onclick = async () => {
+  const t = messages[document.documentElement.lang] || messages.en;
+  const url = shareUrl();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: document.title, text: t.shareText, url });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  showToast((await copyText(url)) ? t.shareCopied : t.shareFailed);
+};
 
 function showHistory() {
   const list = el('list');
@@ -3746,14 +4136,20 @@ el('keys').onclick = event => {
 const shortcuts = { Enter:'=', Escape:'AC', Delete:'AC', Backspace:'back', ',':'.', x:'*', X:'*', F9:'sign' };
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
-      event.target === language || document.querySelector('dialog[open]')) return;
-  if (event.key === 'Enter' && event.target.matches('button:focus-visible')) return;
+      event.target === language || (event.target instanceof Element && event.target.matches('input, select, textarea')) ||
+      document.querySelector('dialog[open]')) return;
+  if (event.key === '?') {
+    event.preventDefault();
+    el('info').showModal();
+    return;
+  }
+  if (event.key === 'Enter' && event.target instanceof Element && event.target.matches('button:focus-visible')) return;
   const key = shortcuts[event.key] || event.key;
   const button = Array.from(el('keys').children).find(node => node.dataset.key === key);
   if (!button) return;
   event.preventDefault();
   if (event.repeat && key !== 'back') return;
-  if (event.target.matches('button')) event.target.blur();
+  if (event.target instanceof Element && event.target.matches('button')) event.target.blur();
   button.click();
   button.classList.add('pressed');
   setTimeout(() => button.classList.remove('pressed'), 95);
