@@ -99,13 +99,24 @@ async function runBrowserSmoke() {
         }
         const out = await page.textContent('#value');
         if (out !== '170') failures.push(`[desktop] calc 200-15%= got ${out}`);
+        await page.click('#screen');
+        const toastText = await page.textContent('#toast');
+        if (!toastText || !toastText.includes('170')) failures.push(`[desktop] click #screen toast got ${toastText}`);
+        await page.click('#recent');
+        await page.click('#erase');
+        const eraseStillPending = await page.evaluate(() => document.getElementById('erase').dataset.confirm === '1');
+        if (!eraseStillPending) failures.push('[desktop] #erase should require second click confirmation');
+        await page.click('#erase');
+        const emptyVisible = await page.isVisible('#empty');
+        if (!emptyVisible) failures.push('[desktop] #erase second click did not clear history');
+        await page.keyboard.press('Escape');
         await page.keyboard.press('?');
         const helpOpen = await page.evaluate(() => document.getElementById('info').open);
         if (!helpOpen) failures.push('[desktop] ? shortcut did not open Help');
         const shareVisible = await page.isVisible('#shareApp');
         if (!shareVisible) failures.push('[desktop] #shareApp not visible');
-        await page.keyboard.press('Escape');
         await page.selectOption('#language', 'ja');
+        await page.keyboard.press('Escape');
         await page.reload({ waitUntil: 'networkidle' });
         const lang = await page.evaluate(() => document.documentElement.lang);
         if (lang !== 'ja') failures.push(`[desktop] language reload expected ja got ${lang}`);

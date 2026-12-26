@@ -315,3 +315,25 @@ test('R2 compliance: OG tags, design tokens, reduced motion, R053 share, toast, 
   assert.ok(ratio('#575a52', '#eeece5') >= 4.5, 'Header version contrast');
   assert.ok(ratio('#ffffff', '#c44c24') >= 4.5, 'Orange key contrast');
 });
+
+test('v016 review polish: screen copy, Ctrl+C, erase confirm, public ?theme share, language in Help', () => {
+  const index = read('index.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  const personalize = read('personalize.js');
+
+  assert.match(index, /<div id="screen"[^>]*role="button"[^>]*tabindex="0"[^>]*data-label="copyResult"/);
+  assert.match(app, /async function copyResult\(/);
+  assert.match(app, /event\.key === 'c' \|\| event\.key === 'C'/);
+  assert.match(app, /eraseConfirm/);
+  assert.match(css, /#erase\.confirming/);
+  assert.match(css, /#studio #themeGrid \.themeCard\[data-theme="classic"\]/);
+  assert.match(personalize, /getPublicTheme\(/);
+  assert.match(personalize, /get\('theme'\)/);
+  assert.doesNotMatch(personalize, /confirm\(t\.sensitive/);
+  const header = index.match(/<header>[\s\S]*?<\/header>/)?.[0] || '';
+  assert.doesNotMatch(header, /id="language"/);
+  const helpDialog = index.match(/<dialog id="info"[\s\S]*?<\/dialog>/)?.[0] || '';
+  assert.match(helpDialog, /id="language"/);
+  assert.match(helpDialog, /data-text="shortcuts"/);
+});

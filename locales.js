@@ -2112,3 +2112,114 @@ for (const [code, labels] of Object.entries({
     "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง"
   }
 })) Object.assign(messages[code],labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "copyResult": "Tap to copy result",
+    "resultCopied": "Result copied",
+    "eraseConfirm": "Tap again to clear history",
+    "shortcuts": "Tap the display or press Ctrl/⌘+C to copy. Keyboard: F9 for ±, Esc or Del for AC, x for ×, ? for Help, Ctrl/⌘+S to save offline."
+  },
+  "zh-TW": {
+    "copyResult": "點擊複製結果",
+    "resultCopied": "已複製結果",
+    "eraseConfirm": "再按一次確認清空",
+    "shortcuts": "點擊螢幕或按 Ctrl/⌘+C 可複製結果。鍵盤：F9 切換 ±、Esc/Del 清空、x 為 ×、? 開啟說明、Ctrl/⌘+S 儲存離線版。"
+  },
+  "zh-CN": {
+    "copyResult": "点击复制结果",
+    "resultCopied": "已复制结果",
+    "eraseConfirm": "再按一次确认清空",
+    "shortcuts": "点击屏幕或按 Ctrl/⌘+C 可复制结果。键盘：F9 切换 ±、Esc/Del 清空、x 为 ×、? 打开帮助、Ctrl/⌘+S 保存离线版。"
+  },
+  "ja": {
+    "copyResult": "タップして結果をコピー",
+    "resultCopied": "結果をコピーしました",
+    "eraseConfirm": "もう一度押して履歴を消去",
+    "shortcuts": "画面タップまたは Ctrl/⌘+C で結果をコピー。キーボード：F9 で ±、Esc/Del で AC、x で ×、? でヘルプ、Ctrl/⌘+S でオフライン保存。"
+  },
+  "ko": {
+    "copyResult": "탭하여 결과 복사",
+    "resultCopied": "결과를 복사했습니다",
+    "eraseConfirm": "한 번 더 눌러 기록 지우기",
+    "shortcuts": "화면을 탭하거나 Ctrl/⌘+C로 결과를 복사합니다. 키보드: F9(±), Esc/Del(AC), x(×), ?(도움말), Ctrl/⌘+S(오프라인 저장)."
+  },
+  "es": {
+    "copyResult": "Toca para copiar el resultado",
+    "resultCopied": "Resultado copiado",
+    "eraseConfirm": "Toca de nuevo para borrar",
+    "shortcuts": "Toca la pantalla o pulsa Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ayuda, Ctrl/⌘+S para guardar sin conexión."
+  },
+  "pt": {
+    "copyResult": "Toque para copiar o resultado",
+    "resultCopied": "Resultado copiado",
+    "eraseConfirm": "Toque novamente para limpar",
+    "shortcuts": "Toque no visor ou pressione Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ajuda, Ctrl/⌘+S para salvar offline."
+  },
+  "fr": {
+    "copyResult": "Touchez pour copier le résultat",
+    "resultCopied": "Résultat copié",
+    "eraseConfirm": "Touchez encore pour effacer",
+    "shortcuts": "Touchez l’écran ou faites Ctrl/⌘+C pour copier. Clavier : F9 pour ±, Échap/Suppr pour AC, x pour ×, ? pour l’aide, Ctrl/⌘+S pour enregistrer hors ligne."
+  },
+  "de": {
+    "copyResult": "Tippen zum Kopieren des Ergebnisses",
+    "resultCopied": "Ergebnis kopiert",
+    "eraseConfirm": "Erneut tippen zum Löschen",
+    "shortcuts": "Anzeige antippen oder Strg/⌘+C zum Kopieren. Tastatur: F9 für ±, Esc/Entf für AC, x für ×, ? für Hilfe, Strg/⌘+S zum Offline-Speichern."
+  },
+  "it": {
+    "copyResult": "Tocca per copiare il risultato",
+    "resultCopied": "Risultato copiato",
+    "eraseConfirm": "Tocca di nuovo per cancellare",
+    "shortcuts": "Tocca il display o premi Ctrl/⌘+C per copiare. Tastiera: F9 per ±, Esc/Canc per AC, x per ×, ? per guida, Ctrl/⌘+S per salvare offline."
+  },
+  "ru": {
+    "copyResult": "Нажмите, чтобы скопировать результат",
+    "resultCopied": "Результат скопирован",
+    "eraseConfirm": "Нажмите ещё раз для очистки",
+    "shortcuts": "Нажмите на экран или Ctrl/⌘+C, чтобы скопировать. Клавиши: F9 (±), Esc/Del (AC), x (×), ? (справка), Ctrl/⌘+S (сохранить офлайн)."
+  },
+  "tr": {
+    "copyResult": "Sonucu kopyalamak için dokunun",
+    "resultCopied": "Sonuç kopyalandı",
+    "eraseConfirm": "Temizlemek için tekrar dokunun",
+    "shortcuts": "Kopyalamak için ekrana dokunun veya Ctrl/⌘+C basın. Klavye: ± için F9, AC için Esc/Del, × için x, Yardım için ?, çevrimdışı kaydetmek için Ctrl/⌘+S."
+  },
+  "ar": {
+    "copyResult": "انقر لنسخ النتيجة",
+    "resultCopied": "تم نسخ النتيجة",
+    "eraseConfirm": "انقر مرة أخرى لمسح السجل",
+    "shortcuts": "انقر على الشاشة أو اضغط Ctrl/⌘+C للنسخ. لوحة المفاتيح: F9 لـ ±، Esc/Del لـ AC، x لـ ×، ? للمساعدة، Ctrl/⌘+S للحفظ دون إنترنت."
+  },
+  "hi": {
+    "copyResult": "परिणाम कॉपी करने के लिए टैप करें",
+    "resultCopied": "परिणाम कॉपी हो गया",
+    "eraseConfirm": "इतिहास मिटाने के लिए फिर टैप करें",
+    "shortcuts": "कॉपी करने के लिए स्क्रीन टैप करें या Ctrl/⌘+C दबाएँ। कीबोर्ड: ± के लिए F9, AC के लिए Esc/Del, × के लिए x, सहायता के लिए ?, ऑफ़लाइन सहेजने के लिए Ctrl/⌘+S।"
+  },
+  "bn": {
+    "copyResult": "ফলাফল কপি করতে ট্যাপ করুন",
+    "resultCopied": "ফলাফল কপি হয়েছে",
+    "eraseConfirm": "ইতিহাস মুছতে আবার ট্যাপ করুন",
+    "shortcuts": "কপি করতে স্ক্রিনে ট্যাপ করুন বা Ctrl/⌘+C চাপুন। কীবোর্ড: ± এর জন্য F9, AC এর জন্য Esc/Del, × এর জন্য x, সাহায্যের জন্য ?, অফলাইনে সেভ করতে Ctrl/⌘+S।"
+  },
+  "id": {
+    "copyResult": "Ketuk untuk menyalin hasil",
+    "resultCopied": "Hasil disalin",
+    "eraseConfirm": "Ketuk lagi untuk menghapus riwayat",
+    "shortcuts": "Ketuk layar atau tekan Ctrl/⌘+C untuk menyalin. Papan ketik: F9 untuk ±, Esc/Del untuk AC, x untuk ×, ? untuk bantuan, Ctrl/⌘+S untuk simpan luring."
+  },
+  "vi": {
+    "copyResult": "Chạm để sao chép kết quả",
+    "resultCopied": "Đã sao chép kết quả",
+    "eraseConfirm": "Chạm lần nữa để xóa lịch sử",
+    "shortcuts": "Chạm màn hình hoặc nhấn Ctrl/⌘+C để sao chép. Phím tắt: F9 (±), Esc/Del (AC), x (×), ? (trợ giúp), Ctrl/⌘+S (lưu ngoại tuyến)."
+  },
+  "th": {
+    "copyResult": "แตะเพื่อคัดลอกผลลัพธ์",
+    "resultCopied": "คัดลอกผลลัพธ์แล้ว",
+    "eraseConfirm": "แตะอีกครั้งเพื่อล้างประวัติ",
+    "shortcuts": "แตะหน้าจอหรือกด Ctrl/⌘+C เพื่อคัดลอก คีย์บอร์ด: F9 สำหรับ ±, Esc/Del สำหรับ AC, x สำหรับ ×, ? สำหรับวิธีใช้, Ctrl/⌘+S เพื่อบันทึกออฟไลน์"
+  }
+})) Object.assign(messages[code], labels);

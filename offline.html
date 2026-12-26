@@ -122,7 +122,11 @@ button svg, .globe svg {
   box-shadow: inset 0 3px 7px #2c35284a, 0 2px 2px #fff;
   padding: clamp(8px,1.55dvh,18px) clamp(12px,2.5vmin,24px);
   overflow: hidden;
+  cursor: pointer;
+  transition: filter .12s ease, transform .08s ease;
 }
+#screen.error { cursor: default }
+#screen:not(.error):active { transform: scale(.995); filter: brightness(.97) }
 #expression {
   text-align: right;
   align-self: center;
@@ -174,6 +178,7 @@ output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 @media (hover:hover) {
   header button:hover, .globe:hover, dialog button:hover { background-color: #2833290d }
   #keys button:hover { filter: brightness(.96) }
+  #screen:not(.error):hover { filter: brightness(.98) }
 }
 #keys button:is(:active,.pressed) {
   transform: translateY(var(--depth));
@@ -200,15 +205,21 @@ h2 { margin: 0; font-size: 1.3rem }
 h3 { margin: 1rem 0 .25rem }
 p { margin-top: .25rem }
 .examples { font-size: .9rem; font-weight: 600 }
+.shortcuts { font-size: .88rem; color: #515852 }
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
 #shareApp {
+  flex: 1 1 10rem;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
   min-height: var(--tap-min);
   padding: 10px 14px;
-  margin: 4px 0 14px;
   border-radius: var(--radius);
   background: #e6f2ed;
   color: #184f3e;
@@ -217,9 +228,27 @@ p { margin-top: .25rem }
   transition: background-color .15s ease, transform .08s ease;
 }
 #shareApp svg { width: 19px; height: 19px; flex-shrink: 0 }
+.info-actions .globe {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: var(--tap-min);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #eaece5;
+  color: var(--ink);
+  font-weight: 600;
+}
+.info-actions .globe svg { width: 19px; height: 19px; flex-shrink: 0 }
 @media (hover:hover) {
   #shareApp:hover { background: #d6ebe2 }
-  #offline:hover, #erase:hover { background: #dcdcd2 }
+  .info-actions .globe:hover { background: #dfe1d8 }
+  #offline:hover { background: #dcdcd2 }
+  #erase:hover { background: #f2d9cb }
+  #erase.confirming:hover { background: #a03619 }
   #update:not(:disabled):hover { filter: brightness(1.06) }
 }
 #shareApp:active { transform: translateY(1px) }
@@ -238,7 +267,18 @@ p { margin-top: .25rem }
   background: #e5e5dc;
   text-decoration: none;
   font-weight: 550;
-  transition: background-color .15s ease;
+  transition: background-color .15s ease, color .15s ease;
+}
+#erase {
+  background: #f8e8de;
+  color: #933515;
+  border: 1px solid #93351529;
+  font-weight: 600;
+}
+#erase.confirming {
+  background: #b84222;
+  color: #fff;
+  border-color: #933515;
 }
 #offline small { font-weight: 500; opacity: .78 }
 #erase[hidden] { display: none }
@@ -543,6 +583,12 @@ main.photo { background:var(--case) }
   #crop { width:100%; margin-bottom:12px }
   .photoControls { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px }
 }
+@media (orientation:portrait) and (max-width:480px) {
+  .composition { flex-direction:column; align-items:stretch; gap:10px }
+  #crop { width:100%; max-height:220px; margin-inline:auto }
+  .photoControls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px }
+  .photoControls .slider { grid-column:1/-1 }
+}
 @media (max-height:500px) {
   #studio { max-height:96dvh }
   .studioHead { position:static }
@@ -565,6 +611,11 @@ main.photo { background:var(--case) }
   padding:6px; border-radius:13px; background:#f2f3ed; color:#2b302c;
   box-shadow:inset 0 0 0 1px #48433522; text-align:center; min-height:66px;
 }
+#studio #themeGrid .themeCard[data-theme="classic"] {
+  grid-column:1/-1; grid-template-rows:auto; grid-template-columns:76px 1fr;
+  align-items:center; text-align:start; min-height:48px; padding:6px 12px 6px 8px; gap:10px;
+}
+#studio #themeGrid .themeCard[data-theme="classic"] .themeName { font-size:.9rem }
 #studio #themeGrid .themeCard[aria-checked="true"] {
   background:#e6f2ed; color:#184f3e;
   box-shadow:inset 0 0 0 2.5px #255e50;
@@ -815,15 +866,11 @@ main.t-rainbow::after { display:none }
         <button id="palette" data-label="personal" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 0 19c2.4 0 2.9-1.8 2-3.4-.9-1.7.1-3.1 2.1-3.1h1.2c2.8 0 4.2-1.9 4.2-4.4 0-4.6-4.6-8.1-9.5-8.1Z"/><path stroke-width="3" d="M7 9.5h.01M12 6.9h.01M17 9.5h.01M6.7 14.6h.01"/></svg>
         </button>
-        <label class="globe">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>
-          <select id="language" data-label="language"></select>
-        </label>
         <button id="help" data-label="help" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.4 9.1c.1-3.4 5.4-3.4 5.4 0 0 2.4-2.8 2.2-2.8 4.6M12 17h.01" stroke-width="2"/></svg>
         </button>
       </header>
-      <div id="screen">
+      <div id="screen" role="button" tabindex="0" data-label="copyResult">
         <div id="expression"></div>
         <output id="value" aria-live="polite" aria-atomic="true">0</output>
         <svg id="digits" aria-hidden="true" preserveAspectRatio="xMaxYMid meet"></svg>
@@ -941,13 +988,21 @@ main.t-rainbow::after { display:none }
       <h2 id="guide" data-text="help">Help</h2>
       <button data-label="close" autofocus>×</button>
     </form>
-    <button id="shareApp" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
-      <span data-text="shareApp">Share this app</span>
-    </button>
+    <div class="info-actions">
+      <button id="shareApp" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+        <span data-text="shareApp">Share this app</span>
+      </button>
+      <label class="globe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>
+        <span data-text="language">Language</span>
+        <select id="language" data-label="language"></select>
+      </label>
+    </div>
     <p data-text="usage"></p>
     <p dir="ltr" class="examples">200 + 10% = 220　·　200 × 10% = 20</p>
     <p data-text="reuse"></p>
+    <p class="shortcuts" data-text="shortcuts"></p>
     <h3 data-text="personal"></h3>
     <p data-text="personalHelp"></p>
     <p><strong data-text="privateMedia"></strong></p>
@@ -988,7 +1043,7 @@ SOFTWARE.</pre></details>
     </div>
   </div>
 <script>
-const RELEASE = 'v015';
+const RELEASE = 'v016';
 </script>
 <script>
 'use strict';
@@ -3105,6 +3160,117 @@ for (const [code, labels] of Object.entries({
     "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง"
   }
 })) Object.assign(messages[code],labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "copyResult": "Tap to copy result",
+    "resultCopied": "Result copied",
+    "eraseConfirm": "Tap again to clear history",
+    "shortcuts": "Tap the display or press Ctrl/⌘+C to copy. Keyboard: F9 for ±, Esc or Del for AC, x for ×, ? for Help, Ctrl/⌘+S to save offline."
+  },
+  "zh-TW": {
+    "copyResult": "點擊複製結果",
+    "resultCopied": "已複製結果",
+    "eraseConfirm": "再按一次確認清空",
+    "shortcuts": "點擊螢幕或按 Ctrl/⌘+C 可複製結果。鍵盤：F9 切換 ±、Esc/Del 清空、x 為 ×、? 開啟說明、Ctrl/⌘+S 儲存離線版。"
+  },
+  "zh-CN": {
+    "copyResult": "点击复制结果",
+    "resultCopied": "已复制结果",
+    "eraseConfirm": "再按一次确认清空",
+    "shortcuts": "点击屏幕或按 Ctrl/⌘+C 可复制结果。键盘：F9 切换 ±、Esc/Del 清空、x 为 ×、? 打开帮助、Ctrl/⌘+S 保存离线版。"
+  },
+  "ja": {
+    "copyResult": "タップして結果をコピー",
+    "resultCopied": "結果をコピーしました",
+    "eraseConfirm": "もう一度押して履歴を消去",
+    "shortcuts": "画面タップまたは Ctrl/⌘+C で結果をコピー。キーボード：F9 で ±、Esc/Del で AC、x で ×、? でヘルプ、Ctrl/⌘+S でオフライン保存。"
+  },
+  "ko": {
+    "copyResult": "탭하여 결과 복사",
+    "resultCopied": "결과를 복사했습니다",
+    "eraseConfirm": "한 번 더 눌러 기록 지우기",
+    "shortcuts": "화면을 탭하거나 Ctrl/⌘+C로 결과를 복사합니다. 키보드: F9(±), Esc/Del(AC), x(×), ?(도움말), Ctrl/⌘+S(오프라인 저장)."
+  },
+  "es": {
+    "copyResult": "Toca para copiar el resultado",
+    "resultCopied": "Resultado copiado",
+    "eraseConfirm": "Toca de nuevo para borrar",
+    "shortcuts": "Toca la pantalla o pulsa Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ayuda, Ctrl/⌘+S para guardar sin conexión."
+  },
+  "pt": {
+    "copyResult": "Toque para copiar o resultado",
+    "resultCopied": "Resultado copiado",
+    "eraseConfirm": "Toque novamente para limpar",
+    "shortcuts": "Toque no visor ou pressione Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ajuda, Ctrl/⌘+S para salvar offline."
+  },
+  "fr": {
+    "copyResult": "Touchez pour copier le résultat",
+    "resultCopied": "Résultat copié",
+    "eraseConfirm": "Touchez encore pour effacer",
+    "shortcuts": "Touchez l’écran ou faites Ctrl/⌘+C pour copier. Clavier : F9 pour ±, Échap/Suppr pour AC, x pour ×, ? pour l’aide, Ctrl/⌘+S pour enregistrer hors ligne."
+  },
+  "de": {
+    "copyResult": "Tippen zum Kopieren des Ergebnisses",
+    "resultCopied": "Ergebnis kopiert",
+    "eraseConfirm": "Erneut tippen zum Löschen",
+    "shortcuts": "Anzeige antippen oder Strg/⌘+C zum Kopieren. Tastatur: F9 für ±, Esc/Entf für AC, x für ×, ? für Hilfe, Strg/⌘+S zum Offline-Speichern."
+  },
+  "it": {
+    "copyResult": "Tocca per copiare il risultato",
+    "resultCopied": "Risultato copiato",
+    "eraseConfirm": "Tocca di nuovo per cancellare",
+    "shortcuts": "Tocca il display o premi Ctrl/⌘+C per copiare. Tastiera: F9 per ±, Esc/Canc per AC, x per ×, ? per guida, Ctrl/⌘+S per salvare offline."
+  },
+  "ru": {
+    "copyResult": "Нажмите, чтобы скопировать результат",
+    "resultCopied": "Результат скопирован",
+    "eraseConfirm": "Нажмите ещё раз для очистки",
+    "shortcuts": "Нажмите на экран или Ctrl/⌘+C, чтобы скопировать. Клавиши: F9 (±), Esc/Del (AC), x (×), ? (справка), Ctrl/⌘+S (сохранить офлайн)."
+  },
+  "tr": {
+    "copyResult": "Sonucu kopyalamak için dokunun",
+    "resultCopied": "Sonuç kopyalandı",
+    "eraseConfirm": "Temizlemek için tekrar dokunun",
+    "shortcuts": "Kopyalamak için ekrana dokunun veya Ctrl/⌘+C basın. Klavye: ± için F9, AC için Esc/Del, × için x, Yardım için ?, çevrimdışı kaydetmek için Ctrl/⌘+S."
+  },
+  "ar": {
+    "copyResult": "انقر لنسخ النتيجة",
+    "resultCopied": "تم نسخ النتيجة",
+    "eraseConfirm": "انقر مرة أخرى لمسح السجل",
+    "shortcuts": "انقر على الشاشة أو اضغط Ctrl/⌘+C للنسخ. لوحة المفاتيح: F9 لـ ±، Esc/Del لـ AC، x لـ ×، ? للمساعدة، Ctrl/⌘+S للحفظ دون إنترنت."
+  },
+  "hi": {
+    "copyResult": "परिणाम कॉपी करने के लिए टैप करें",
+    "resultCopied": "परिणाम कॉपी हो गया",
+    "eraseConfirm": "इतिहास मिटाने के लिए फिर टैप करें",
+    "shortcuts": "कॉपी करने के लिए स्क्रीन टैप करें या Ctrl/⌘+C दबाएँ। कीबोर्ड: ± के लिए F9, AC के लिए Esc/Del, × के लिए x, सहायता के लिए ?, ऑफ़लाइन सहेजने के लिए Ctrl/⌘+S।"
+  },
+  "bn": {
+    "copyResult": "ফলাফল কপি করতে ট্যাপ করুন",
+    "resultCopied": "ফলাফল কপি হয়েছে",
+    "eraseConfirm": "ইতিহাস মুছতে আবার ট্যাপ করুন",
+    "shortcuts": "কপি করতে স্ক্রিনে ট্যাপ করুন বা Ctrl/⌘+C চাপুন। কীবোর্ড: ± এর জন্য F9, AC এর জন্য Esc/Del, × এর জন্য x, সাহায্যের জন্য ?, অফলাইনে সেভ করতে Ctrl/⌘+S।"
+  },
+  "id": {
+    "copyResult": "Ketuk untuk menyalin hasil",
+    "resultCopied": "Hasil disalin",
+    "eraseConfirm": "Ketuk lagi untuk menghapus riwayat",
+    "shortcuts": "Ketuk layar atau tekan Ctrl/⌘+C untuk menyalin. Papan ketik: F9 untuk ±, Esc/Del untuk AC, x untuk ×, ? untuk bantuan, Ctrl/⌘+S untuk simpan luring."
+  },
+  "vi": {
+    "copyResult": "Chạm để sao chép kết quả",
+    "resultCopied": "Đã sao chép kết quả",
+    "eraseConfirm": "Chạm lần nữa để xóa lịch sử",
+    "shortcuts": "Chạm màn hình hoặc nhấn Ctrl/⌘+C để sao chép. Phím tắt: F9 (±), Esc/Del (AC), x (×), ? (trợ giúp), Ctrl/⌘+S (lưu ngoại tuyến)."
+  },
+  "th": {
+    "copyResult": "แตะเพื่อคัดลอกผลลัพธ์",
+    "resultCopied": "คัดลอกผลลัพธ์แล้ว",
+    "eraseConfirm": "แตะอีกครั้งเพื่อล้างประวัติ",
+    "shortcuts": "แตะหน้าจอหรือกด Ctrl/⌘+C เพื่อคัดลอก คีย์บอร์ด: F9 สำหรับ ±, Esc/Del สำหรับ AC, x สำหรับ ×, ? สำหรับวิธีใช้, Ctrl/⌘+S เพื่อบันทึกออฟไลน์"
+  }
+})) Object.assign(messages[code], labels);
 </script>
 <script>
 // Generated by tools/home.mjs from tools/directory-names.json.
@@ -3349,7 +3515,20 @@ const personalization = (() => {
     { id: 'photo', label: 'themePhoto', meta: '#eeece5', dots: ['#fffefa', '#53625e', '#d65b31'] }
   ];
   const THEME_MAP = new Map(THEMES.map(item => [item.id, item]));
+  const PUBLIC_THEMES = new Set(THEMES.filter(item => item.id !== 'photo').map(item => item.id));
   const THEME_CLASSES = THEMES.map(item => 't-' + item.id);
+  const urlThemeParam = new URLSearchParams(location.search).get('theme');
+  let urlTheme = PUBLIC_THEMES.has(urlThemeParam) ? urlThemeParam : '';
+
+  function clearUrlTheme() {
+    if (!urlTheme) return;
+    urlTheme = '';
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('theme');
+      history.replaceState(null, '', url);
+    }
+  }
 
   const defaults = () => ({
     format: 'calculator-1', schemaVersion: 1, theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
@@ -3398,7 +3577,8 @@ const personalization = (() => {
     caption.dataset.text = item.label;
     btn.append(preview, caption);
     btn.onclick = () => {
-      if (settings.theme === item.id) return;
+      if (settings.theme === item.id && !urlTheme) return;
+      clearUrlTheme();
       settings.theme = item.id;
       paint();
       syncKeys();
@@ -3582,6 +3762,7 @@ const personalization = (() => {
   }
 
   function update(change) {
+    if (change.theme) clearUrlTheme();
     Object.assign(settings, change);
     paint();
     syncKeys();
@@ -3590,7 +3771,7 @@ const personalization = (() => {
   for (const id of [...sliders,'ink']) {
     $(id).oninput = () => {
       if (id === 'ink' && !/^#[a-f0-9]{6}$/i.test($('ink').value)) return;
-      if (id !== 'volume') settings.theme = 'photo';
+      if (id !== 'volume') { clearUrlTheme(); settings.theme = 'photo'; }
       settings[id] = id === 'ink' ? $(id).value.toLowerCase() : Number($(id).value);
       paint();
       syncKeys();
@@ -3827,7 +4008,6 @@ const personalization = (() => {
     if (ask) { save(); tell('applied'); }
   }
   $('exportSettings').onclick = () => {
-    if (!confirm(t.sensitive + '\n' + t.exportSettings + '?')) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(settings)], {type:'application/json'}));
     const link = document.createElement('a');
     link.setAttribute('href', url);
@@ -3839,7 +4019,10 @@ const personalization = (() => {
   };
   choose('importSettings','settingsFile',async file => {
     valid(file.size <= 32 * 1024 * 1024);
-    await restore(JSON.parse(await file.text()), true);
+    let parsed;
+    try { parsed = JSON.parse(await file.text()); }
+    catch { throw Error('Invalid JSON'); }
+    await restore(parsed, true);
   });
   $('resetSettings').onclick = () => processFile(() => restore(defaults(), true));
   function showSection(targetId) {
@@ -3856,15 +4039,27 @@ const personalization = (() => {
   for (const button of $('sections').children) {
     button.onclick = () => showSection(button.getAttribute('aria-controls'));
   }
+  if (urlTheme) settings.theme = urlTheme;
   paint();
   $('palette').disabled = true;
   $('palette').onclick = () => {
     studio.showModal();
     showSection(settings.theme === 'photo' ? 'photoSettings' : 'looks');
   };
-  openStore().then(data => data && restore(data, false)).catch(temporary)
+  openStore().then(async data => {
+    if (data) await restore(data, false);
+    if (urlTheme) {
+      settings.theme = urlTheme;
+      paint();
+      syncKeys();
+    }
+  }).catch(temporary)
     .finally(() => { $('palette').disabled = false; });
-  return { play, translate(text) { t = text; syncKeys(); } };
+  return {
+    play,
+    translate(text) { t = text; syncKeys(); },
+    getPublicTheme() { return settings.theme !== 'classic' && PUBLIC_THEMES.has(settings.theme) ? settings.theme : ''; }
+  };
 })();
 </script>
 <script>
@@ -3949,11 +4144,12 @@ function showToast(text) {
 }
 
 function shareUrl() {
+  let base = CANONICAL_SHARE_URL;
   if (location.protocol === 'https:' || location.protocol === 'http:') {
-    if (location.origin === 'https://peterkuo.github.io') return CANONICAL_SHARE_URL;
-    return location.origin + location.pathname;
+    base = location.origin === 'https://peterkuo.github.io' ? CANONICAL_SHARE_URL : location.origin + location.pathname;
   }
-  return CANONICAL_SHARE_URL;
+  const theme = personalization.getPublicTheme();
+  return theme ? base + '?theme=' + encodeURIComponent(theme) : base;
 }
 
 async function copyText(text) {
@@ -4022,6 +4218,7 @@ function translate() {
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
   personalization.translate(t);
+  resetEraseConfirm();
   render();
 }
 language.onchange = () => {
@@ -4051,7 +4248,19 @@ el('shareApp').onclick = async () => {
   showToast((await copyText(url)) ? t.shareCopied : t.shareFailed);
 };
 
+let eraseConfirmTimer;
+function resetEraseConfirm() {
+  clearTimeout(eraseConfirmTimer);
+  const btn = el('erase');
+  if (!btn) return;
+  delete btn.dataset.confirm;
+  btn.classList.remove('confirming');
+  const t = messages[document.documentElement.lang] || messages.en;
+  if (t?.erase) btn.textContent = t.erase;
+}
+
 function showHistory() {
+  resetEraseConfirm();
   const list = el('list');
   list.replaceChildren();
   el('empty').hidden = !!calc.history.length;
@@ -4072,10 +4281,40 @@ function showHistory() {
 }
 
 el('recent').onclick = showHistory;
+el('history').addEventListener('close', resetEraseConfirm);
 el('erase').onclick = () => {
+  const btn = el('erase');
+  const t = messages[document.documentElement.lang] || messages.en;
+  if (!btn.dataset.confirm) {
+    btn.dataset.confirm = '1';
+    btn.classList.add('confirming');
+    btn.textContent = t.eraseConfirm;
+    clearTimeout(eraseConfirmTimer);
+    eraseConfirmTimer = setTimeout(resetEraseConfirm, 3500);
+    return;
+  }
+  resetEraseConfirm();
   calc.history.length = 0;
   showHistory();
   el('history').querySelector('form button').focus();
+};
+
+async function copyResult() {
+  if (calc.error) return;
+  const t = messages[document.documentElement.lang] || messages.en;
+  const ok = await copyText(calc.text);
+  showToast(ok ? t.resultCopied + ' · ' + pretty(calc.text) : t.shareFailed);
+}
+
+const screen = el('screen');
+screen.onclick = () => {
+  if (window.getSelection?.().toString()) return;
+  copyResult();
+};
+screen.onkeydown = event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  copyResult();
 };
 
 // Each digit uses the same seven segments. The viewBox scales the whole
@@ -4135,6 +4374,14 @@ el('keys').onclick = event => {
 
 const shortcuts = { Enter:'=', Escape:'AC', Delete:'AC', Backspace:'back', ',':'.', x:'*', X:'*', F9:'sign' };
 document.addEventListener('keydown', event => {
+  if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && !event.altKey &&
+      (event.key === 'c' || event.key === 'C') &&
+      !(event.target instanceof Element && event.target.matches('input, select, textarea')) &&
+      !document.querySelector('dialog[open]') && !window.getSelection?.().toString()) {
+    event.preventDefault();
+    copyResult();
+    return;
+  }
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
       event.target === language || (event.target instanceof Element && event.target.matches('input, select, textarea')) ||
       document.querySelector('dialog[open]')) return;

@@ -109,7 +109,11 @@ button svg, .globe svg {
   box-shadow: inset 0 3px 7px #2c35284a, 0 2px 2px #fff;
   padding: clamp(8px,1.55dvh,18px) clamp(12px,2.5vmin,24px);
   overflow: hidden;
+  cursor: pointer;
+  transition: filter .12s ease, transform .08s ease;
 }
+#screen.error { cursor: default }
+#screen:not(.error):active { transform: scale(.995); filter: brightness(.97) }
 #expression {
   text-align: right;
   align-self: center;
@@ -161,6 +165,7 @@ output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
 @media (hover:hover) {
   header button:hover, .globe:hover, dialog button:hover { background-color: #2833290d }
   #keys button:hover { filter: brightness(.96) }
+  #screen:not(.error):hover { filter: brightness(.98) }
 }
 #keys button:is(:active,.pressed) {
   transform: translateY(var(--depth));
@@ -187,15 +192,21 @@ h2 { margin: 0; font-size: 1.3rem }
 h3 { margin: 1rem 0 .25rem }
 p { margin-top: .25rem }
 .examples { font-size: .9rem; font-weight: 600 }
+.shortcuts { font-size: .88rem; color: #515852 }
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
 #shareApp {
+  flex: 1 1 10rem;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
   min-height: var(--tap-min);
   padding: 10px 14px;
-  margin: 4px 0 14px;
   border-radius: var(--radius);
   background: #e6f2ed;
   color: #184f3e;
@@ -204,9 +215,27 @@ p { margin-top: .25rem }
   transition: background-color .15s ease, transform .08s ease;
 }
 #shareApp svg { width: 19px; height: 19px; flex-shrink: 0 }
+.info-actions .globe {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: var(--tap-min);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #eaece5;
+  color: var(--ink);
+  font-weight: 600;
+}
+.info-actions .globe svg { width: 19px; height: 19px; flex-shrink: 0 }
 @media (hover:hover) {
   #shareApp:hover { background: #d6ebe2 }
-  #offline:hover, #erase:hover { background: #dcdcd2 }
+  .info-actions .globe:hover { background: #dfe1d8 }
+  #offline:hover { background: #dcdcd2 }
+  #erase:hover { background: #f2d9cb }
+  #erase.confirming:hover { background: #a03619 }
   #update:not(:disabled):hover { filter: brightness(1.06) }
 }
 #shareApp:active { transform: translateY(1px) }
@@ -225,7 +254,18 @@ p { margin-top: .25rem }
   background: #e5e5dc;
   text-decoration: none;
   font-weight: 550;
-  transition: background-color .15s ease;
+  transition: background-color .15s ease, color .15s ease;
+}
+#erase {
+  background: #f8e8de;
+  color: #933515;
+  border: 1px solid #93351529;
+  font-weight: 600;
+}
+#erase.confirming {
+  background: #b84222;
+  color: #fff;
+  border-color: #933515;
 }
 #offline small { font-weight: 500; opacity: .78 }
 #erase[hidden] { display: none }
@@ -530,6 +570,12 @@ main.photo { background:var(--case) }
   #crop { width:100%; margin-bottom:12px }
   .photoControls { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px }
 }
+@media (orientation:portrait) and (max-width:480px) {
+  .composition { flex-direction:column; align-items:stretch; gap:10px }
+  #crop { width:100%; max-height:220px; margin-inline:auto }
+  .photoControls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px }
+  .photoControls .slider { grid-column:1/-1 }
+}
 @media (max-height:500px) {
   #studio { max-height:96dvh }
   .studioHead { position:static }
@@ -552,6 +598,11 @@ main.photo { background:var(--case) }
   padding:6px; border-radius:13px; background:#f2f3ed; color:#2b302c;
   box-shadow:inset 0 0 0 1px #48433522; text-align:center; min-height:66px;
 }
+#studio #themeGrid .themeCard[data-theme="classic"] {
+  grid-column:1/-1; grid-template-rows:auto; grid-template-columns:76px 1fr;
+  align-items:center; text-align:start; min-height:48px; padding:6px 12px 6px 8px; gap:10px;
+}
+#studio #themeGrid .themeCard[data-theme="classic"] .themeName { font-size:.9rem }
 #studio #themeGrid .themeCard[aria-checked="true"] {
   background:#e6f2ed; color:#184f3e;
   box-shadow:inset 0 0 0 2.5px #255e50;

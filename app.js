@@ -79,11 +79,12 @@ function showToast(text) {
 }
 
 function shareUrl() {
+  let base = CANONICAL_SHARE_URL;
   if (location.protocol === 'https:' || location.protocol === 'http:') {
-    if (location.origin === 'https://peterkuo.github.io') return CANONICAL_SHARE_URL;
-    return location.origin + location.pathname;
+    base = location.origin === 'https://peterkuo.github.io' ? CANONICAL_SHARE_URL : location.origin + location.pathname;
   }
-  return CANONICAL_SHARE_URL;
+  const theme = personalization.getPublicTheme();
+  return theme ? base + '?theme=' + encodeURIComponent(theme) : base;
 }
 
 async function copyText(text) {
@@ -152,6 +153,7 @@ function translate() {
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
   personalization.translate(t);
+  resetEraseConfirm();
   render();
 }
 language.onchange = () => {
@@ -181,7 +183,19 @@ el('shareApp').onclick = async () => {
   showToast((await copyText(url)) ? t.shareCopied : t.shareFailed);
 };
 
+let eraseConfirmTimer;
+function resetEraseConfirm() {
+  clearTimeout(eraseConfirmTimer);
+  const btn = el('erase');
+  if (!btn) return;
+  delete btn.dataset.confirm;
+  btn.classList.remove('confirming');
+  const t = messages[document.documentElement.lang] || messages.en;
+  if (t?.erase) btn.textContent = t.erase;
+}
+
 function showHistory() {
+  resetEraseConfirm();
   const list = el('list');
   list.replaceChildren();
   el('empty').hidden = !!calc.history.length;
@@ -202,10 +216,40 @@ function showHistory() {
 }
 
 el('recent').onclick = showHistory;
+el('history').addEventListener('close', resetEraseConfirm);
 el('erase').onclick = () => {
+  const btn = el('erase');
+  const t = messages[document.documentElement.lang] || messages.en;
+  if (!btn.dataset.confirm) {
+    btn.dataset.confirm = '1';
+    btn.classList.add('confirming');
+    btn.textContent = t.eraseConfirm;
+    clearTimeout(eraseConfirmTimer);
+    eraseConfirmTimer = setTimeout(resetEraseConfirm, 3500);
+    return;
+  }
+  resetEraseConfirm();
   calc.history.length = 0;
   showHistory();
   el('history').querySelector('form button').focus();
+};
+
+async function copyResult() {
+  if (calc.error) return;
+  const t = messages[document.documentElement.lang] || messages.en;
+  const ok = await copyText(calc.text);
+  showToast(ok ? t.resultCopied + ' · ' + pretty(calc.text) : t.shareFailed);
+}
+
+const screen = el('screen');
+screen.onclick = () => {
+  if (window.getSelection?.().toString()) return;
+  copyResult();
+};
+screen.onkeydown = event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  copyResult();
 };
 
 // Each digit uses the same seven segments. The viewBox scales the whole
@@ -265,6 +309,14 @@ el('keys').onclick = event => {
 
 const shortcuts = { Enter:'=', Escape:'AC', Delete:'AC', Backspace:'back', ',':'.', x:'*', X:'*', F9:'sign' };
 document.addEventListener('keydown', event => {
+  if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && !event.altKey &&
+      (event.key === 'c' || event.key === 'C') &&
+      !(event.target instanceof Element && event.target.matches('input, select, textarea')) &&
+      !document.querySelector('dialog[open]') && !window.getSelection?.().toString()) {
+    event.preventDefault();
+    copyResult();
+    return;
+  }
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
       event.target === language || (event.target instanceof Element && event.target.matches('input, select, textarea')) ||
       document.querySelector('dialog[open]')) return;

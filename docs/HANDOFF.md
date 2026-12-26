@@ -1,5 +1,17 @@
 # calculator 接手紀錄
 
+## v016 產品評審 Top 3 修繕與體驗打磨（基準 v015 `75f6444`）
+
+- **目前進度**：`v016` 已依 `docs/REVIEW.md` 完成全部 Top 3 高槓桿升級與關鍵 Bug 修繕、重建 `offline.html`，並通過全部自動化測試與穩定度檢查。
+- **本輪重點（`v016`）**：
+  - **點擊 `#screen` 一鍵複製結果 ＋ 桌面 `Ctrl/⌘+C`**：`#screen` 設為可互動按鈕（`role="button"`、`tabindex="0"`、`cursor: pointer` 與輕微 `:active` 回饋，錯誤狀態自動停用），點擊螢幕、焦點按 `Enter`/`Space` 或桌面無選取文字時按 `Ctrl/⌘+C` 皆呼叫 `copyText(calc.text)` 並透過 Top-Layer `#toast` 顯示已複製數值。
+  - **頂列極簡化 ＋ `#info` 說明整理 ＋ `#erase` 安全護欄（R099）**：將低頻 `<label class="globe">`（`#language`）移入 `#info` 頂部與 `#shareApp` 並列，使主畫面頁首精簡為 `#recent`、`#palette`、`#help` 3 顆圖示；於 `#info` 補上鍵盤與螢幕複製快捷鍵說明，將 `<details id="versions">` 收置於安裝說明下方；`#erase` 改為破壞性配色並採「再按一次確認清空」（3.5 秒／關閉彈窗自動復原），免用原生 `confirm()`。
+  - **公開主題分享 `?theme=<id>` ＋ `#themeGrid` / `#photoSettings` 排版與去重**：支援無害公開參數 `?theme=<id>`（僅限 `classic` 與 12 款內建主題，不寫入或覆蓋本機照片音效），使用內建主題時 `#shareApp` 自動附上 `?theme=<id>`；`#themeGrid` 改為「經典原色」橫條＋12 款材質 `3×4` 滿格；手機直向 `≤ 480px` 下 `#photoSettings` `.composition` 改上下排列並全寬顯示滑桿；移除 `#backups` 匯出重複 `confirm()` 並為匯入 `JSON.parse` 補上 `try/catch` 保護；補齊 18 語系 4 個新鍵（`copyResult`、`resultCopied`、`eraseConfirm`、`shortcuts`）。
+- **怎麼測試**：
+  1. `node tools/offline.mjs` → `node --test tools/verify.mjs`（22/22 PASS，含 v016 回歸驗證）。
+  2. `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs calculator`（0 error, 0 warn）。
+  3. `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs calculator`（5/5 gates PASS）。
+
 ## v015 R2 規範升級、R053 分享、UI 打磨與 CI（基準 v014 `b57206d`）
 
 - **目前進度**：`v015` 已完成 R2 規範升級（對齊 `webapp-kit` `d6540e5`）、封存 `v014` 至 `history/v014.html`、重整 `offline.html`、通過全部自動化驗證與無頭 Edge CDP 煙霧測試，並準備提交推送至 `peterkuo/calculator` `main`（`webApps` 公開目錄交由協調者批次同步）。

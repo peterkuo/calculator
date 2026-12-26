@@ -35,7 +35,20 @@ const personalization = (() => {
     { id: 'photo', label: 'themePhoto', meta: '#eeece5', dots: ['#fffefa', '#53625e', '#d65b31'] }
   ];
   const THEME_MAP = new Map(THEMES.map(item => [item.id, item]));
+  const PUBLIC_THEMES = new Set(THEMES.filter(item => item.id !== 'photo').map(item => item.id));
   const THEME_CLASSES = THEMES.map(item => 't-' + item.id);
+  const urlThemeParam = new URLSearchParams(location.search).get('theme');
+  let urlTheme = PUBLIC_THEMES.has(urlThemeParam) ? urlThemeParam : '';
+
+  function clearUrlTheme() {
+    if (!urlTheme) return;
+    urlTheme = '';
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('theme');
+      history.replaceState(null, '', url);
+    }
+  }
 
   const defaults = () => ({
     format: 'calculator-1', schemaVersion: 1, theme: 'classic', photo: '', x: .5, y: .5, zoom: 100, brightness: 100,
@@ -84,7 +97,8 @@ const personalization = (() => {
     caption.dataset.text = item.label;
     btn.append(preview, caption);
     btn.onclick = () => {
-      if (settings.theme === item.id) return;
+      if (settings.theme === item.id && !urlTheme) return;
+      clearUrlTheme();
       settings.theme = item.id;
       paint();
       syncKeys();
@@ -268,6 +282,7 @@ const personalization = (() => {
   }
 
   function update(change) {
+    if (change.theme) clearUrlTheme();
     Object.assign(settings, change);
     paint();
     syncKeys();
@@ -276,7 +291,7 @@ const personalization = (() => {
   for (const id of [...sliders,'ink']) {
     $(id).oninput = () => {
       if (id === 'ink' && !/^#[a-f0-9]{6}$/i.test($('ink').value)) return;
-      if (id !== 'volume') settings.theme = 'photo';
+      if (id !== 'volume') { clearUrlTheme(); settings.theme = 'photo'; }
       settings[id] = id === 'ink' ? $(id).value.toLowerCase() : Number($(id).value);
       paint();
       syncKeys();
@@ -513,7 +528,6 @@ const personalization = (() => {
     if (ask) { save(); tell('applied'); }
   }
   $('exportSettings').onclick = () => {
-    if (!confirm(t.sensitive + '\n' + t.exportSettings + '?')) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(settings)], {type:'application/json'}));
     const link = document.createElement('a');
     link.setAttribute('href', url);
@@ -525,7 +539,10 @@ const personalization = (() => {
   };
   choose('importSettings','settingsFile',async file => {
     valid(file.size <= 32 * 1024 * 1024);
-    await restore(JSON.parse(await file.text()), true);
+    let parsed;
+    try { parsed = JSON.parse(await file.text()); }
+    catch { throw Error('Invalid JSON'); }
+    await restore(parsed, true);
   });
   $('resetSettings').onclick = () => processFile(() => restore(defaults(), true));
   function showSection(targetId) {
@@ -542,13 +559,25 @@ const personalization = (() => {
   for (const button of $('sections').children) {
     button.onclick = () => showSection(button.getAttribute('aria-controls'));
   }
+  if (urlTheme) settings.theme = urlTheme;
   paint();
   $('palette').disabled = true;
   $('palette').onclick = () => {
     studio.showModal();
     showSection(settings.theme === 'photo' ? 'photoSettings' : 'looks');
   };
-  openStore().then(data => data && restore(data, false)).catch(temporary)
+  openStore().then(async data => {
+    if (data) await restore(data, false);
+    if (urlTheme) {
+      settings.theme = urlTheme;
+      paint();
+      syncKeys();
+    }
+  }).catch(temporary)
     .finally(() => { $('palette').disabled = false; });
-  return { play, translate(text) { t = text; syncKeys(); } };
+  return {
+    play,
+    translate(text) { t = text; syncKeys(); },
+    getPublicTheme() { return settings.theme !== 'classic' && PUBLIC_THEMES.has(settings.theme) ? settings.theme : ''; }
+  };
 })();
