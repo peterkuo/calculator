@@ -66,6 +66,35 @@ const personalization = (() => {
   const temporary = () => { $('storageWarning').hidden = false; };
   const clamp = n => Math.min(1, Math.max(0, n));
   const valid = condition => { if (!condition) throw Error('Invalid media or settings'); };
+  function askConfirm(message) {
+    const dlg = $('confirmDialog');
+    const msg = $('confirmMessage');
+    const ok = $('confirmOk');
+    const cancel = $('confirmCancel');
+    if (!dlg || !msg || !ok || !cancel || typeof dlg.showModal !== 'function') return Promise.resolve(false);
+    msg.textContent = message;
+    return new Promise(resolve => {
+      let done = false;
+      const finish = result => {
+        if (done) return;
+        done = true;
+        ok.removeEventListener('click', onOk);
+        cancel.removeEventListener('click', onCancel);
+        dlg.removeEventListener('cancel', onCancel);
+        dlg.removeEventListener('close', onClose);
+        if (dlg.open) dlg.close();
+        resolve(result);
+      };
+      const onOk = () => finish(true);
+      const onCancel = event => { if (event?.preventDefault) event.preventDefault(); finish(false); };
+      const onClose = () => finish(false);
+      ok.addEventListener('click', onOk);
+      cancel.addEventListener('click', onCancel);
+      dlg.addEventListener('cancel', onCancel);
+      dlg.addEventListener('close', onClose);
+      dlg.showModal();
+    });
+  }
 
   // Build the 13 theme cards (Classic + 12 built-in themes). Custom Photo has its own tab.
   const themeButtons = new Map();
@@ -305,8 +334,8 @@ const personalization = (() => {
   $('usePhotoMode').onclick = () => update({theme:'photo'});
   $('autoInk').onclick = () => update({theme:'photo', ink:''});
   $('mute').onchange = () => update({mute:$('mute').checked});
-  $('removePhoto').onclick = () => {
-    if (!confirm(t.removePhoto + '?')) return;
+  $('removePhoto').onclick = async () => {
+    if (!await askConfirm(t.removePhoto + '?')) return;
     Object.assign(settings, { photo:'', zoom:100, brightness:100, x:.5, y:.5 });
     setPhoto(null);
     save();
@@ -411,13 +440,13 @@ const personalization = (() => {
   choose('choosePhoto','photoFile',async file => {
     const photo = await photoData(file);
     const next = await loadImage(photo);
-    if (image && !confirm(t.replace)) return;
+    if (image && !await askConfirm(t.replace)) return;
     Object.assign(settings, {theme:'photo', photo, zoom:100, brightness:100, x:.5, y:.5});
     setPhoto(next);
     save();
   });
-  function assignSound(name, data) {
-    if (data && settings.sounds[name] && !confirm(t.replace)) return;
+  async function assignSound(name, data) {
+    if (data && settings.sounds[name] && !await askConfirm(t.replace)) return;
     if (data) settings.sounds[name] = data;
     else delete settings.sounds[name];
     buffers.delete(name);
@@ -425,7 +454,7 @@ const personalization = (() => {
     save();
   }
   choose('importSound','audioFile',async file => assignSound(key, await soundData(file)));
-  $('removeSound').onclick = () => { if (confirm(t.removeSound + ' · ' + $('keyName').textContent + '?')) assignSound(key, ''); };
+  $('removeSound').onclick = async () => { if (await askConfirm(t.removeSound + ' · ' + $('keyName').textContent + '?')) await assignSound(key, ''); };
   $('listen').onclick = () => play(key);
   for (const button of keys) {
     const pick = document.createElement('button');
@@ -470,7 +499,7 @@ const personalization = (() => {
         busy = false;
         processFile(async () => {
           const clip = await soundData(new Blob(parts, {type:recorder.mimeType}));
-          assignSound(session.key, clip);
+          await assignSound(session.key, clip);
         });
       };
       recorder.onerror = () => { stopRecording(true); tell('audioError'); };
@@ -520,7 +549,7 @@ const personalization = (() => {
       valid(typeof data.theme === 'string' && THEME_MAP.has(data.theme));
       next.theme = data.theme;
     }
-    if (ask && !confirm(t.replaceAll)) return;
+    if (ask && !await askConfirm(t.replaceAll)) return;
     settings = next;
     buffers.clear();
     setPhoto(pic);

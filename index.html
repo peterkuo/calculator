@@ -231,6 +231,13 @@
       <p class="more-apps"><a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps" data-label="moreAppsLabel"></a></p>
     </footer>
   </dialog>
+  <dialog id="confirmDialog" aria-labelledby="confirmMessage">
+    <p id="confirmMessage"></p>
+    <div class="confirm-actions">
+      <button id="confirmCancel" type="button" data-text="cancel">Cancel</button>
+      <button id="confirmOk" type="button" data-text="confirm" class="primary">Confirm</button>
+    </div>
+  </dialog>
   <div id="toast" role="status" aria-live="polite" popover="manual"></div>
   <div id="recovery" role="alert" hidden>
     <span data-text="errorBanner">Something went wrong.</span>

@@ -1,5 +1,13 @@
 # calculator 接手紀錄
 
+## v017 R114 儲存鍵遷移與穩定度底線修繕（基準 v016 `f1a76fb`）
+
+- **本輪重點（`v017`）**：
+  - **R114**：`app.js` 卸除舊鍵 `webCalculator.language` 與雙軌相容讀寫，統一改用 `calculator.prefs`（`schemaVersion: 1`）。
+  - **R105 / R099 / R143**：`style.css` 補上全域 `[hidden] { display: none !important; }`；`personalize.js` 移除 5 處原生 `confirm()`，改用自訂 `<dialog id="confirmDialog">`（含 18 語系 `confirm` / `cancel` 鍵與 `Escape` 取消）。
+  - **離線與驗證**：升版 `v017` 並重建 `offline.html`；`stability-lint` 達 0 error。
+- **保留未改**：`history/v*.html` 舊封存快照與 `tools/history.mjs` archive 前綴保留以通過 `tools/history.test.mjs`。
+
 ## v016 產品評審 Top 3 修繕與體驗打磨（基準 v015 `75f6444`）
 
 - **目前進度**：`v016` 已依 `docs/REVIEW.md` 完成全部 Top 3 高槓桿升級與關鍵 Bug 修繕、重建 `offline.html`，並通過全部自動化測試與穩定度檢查。

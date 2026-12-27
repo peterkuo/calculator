@@ -2223,3 +2223,24 @@ for (const [code, labels] of Object.entries({
     "shortcuts": "แตะหน้าจอหรือกด Ctrl/⌘+C เพื่อคัดลอก คีย์บอร์ด: F9 สำหรับ ±, Esc/Del สำหรับ AC, x สำหรับ ×, ? สำหรับวิธีใช้, Ctrl/⌘+S เพื่อบันทึกออฟไลน์"
   }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": { "confirm": "Confirm", "cancel": "Cancel" },
+  "zh-TW": { "confirm": "確認", "cancel": "取消" },
+  "zh-CN": { "confirm": "确认", "cancel": "取消" },
+  "ja": { "confirm": "確認", "cancel": "キャンセル" },
+  "ko": { "confirm": "확인", "cancel": "취소" },
+  "es": { "confirm": "Confirmar", "cancel": "Cancelar" },
+  "pt": { "confirm": "Confirmar", "cancel": "Cancelar" },
+  "fr": { "confirm": "Confirmer", "cancel": "Annuler" },
+  "de": { "confirm": "Bestätigen", "cancel": "Abbrechen" },
+  "it": { "confirm": "Conferma", "cancel": "Annulla" },
+  "ru": { "confirm": "Подтвердить", "cancel": "Отмена" },
+  "tr": { "confirm": "Onayla", "cancel": "İptal" },
+  "ar": { "confirm": "تأكيد", "cancel": "إلغاء" },
+  "hi": { "confirm": "पुष्टि करें", "cancel": "रद्द करें" },
+  "bn": { "confirm": "নিশ্চিত করুন", "cancel": "বাতিল" },
+  "id": { "confirm": "Konfirmasi", "cancel": "Batal" },
+  "vi": { "confirm": "Xác nhận", "cancel": "Hủy" },
+  "th": { "confirm": "ยืนยัน", "cancel": "ยกเลิก" }
+})) Object.assign(messages[code], labels);

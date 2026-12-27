@@ -2,8 +2,7 @@
 
 const el = id => document.getElementById(id);
 const calc = new Calculator();
-const storageKey = 'webCalculator.language';
-const prefsKey = 'webCalculator.prefs';
+const prefsKey = 'calculator.prefs';
 const PREFS_SCHEMA = 1;
 const CANONICAL_SHARE_URL = 'https://peterkuo.github.io/calculator/';
 
@@ -17,10 +16,6 @@ function readPrefs() {
       }
     }
   } catch {}
-  try {
-    const legacy = matchLanguage(localStorage.getItem(storageKey));
-    if (legacy) return { schemaVersion: PREFS_SCHEMA, language: legacy };
-  } catch {}
   return { schemaVersion: PREFS_SCHEMA, language: '' };
 }
 
@@ -29,10 +24,8 @@ function writePrefs(lang) {
   try {
     if (value) {
       localStorage.setItem(prefsKey, JSON.stringify({ schemaVersion: PREFS_SCHEMA, language: value }));
-      localStorage.setItem(storageKey, value);
     } else {
       localStorage.removeItem(prefsKey);
-      localStorage.removeItem(storageKey);
     }
   } catch {}
 }
@@ -40,7 +33,6 @@ function writePrefs(lang) {
 function clearPrefs() {
   try {
     localStorage.removeItem(prefsKey);
-    localStorage.removeItem(storageKey);
   } catch {}
 }
 

@@ -26,6 +26,7 @@
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   height: 100vh;
@@ -186,6 +187,11 @@ dialog {
   overflow-wrap: anywhere;
 }
 dialog::backdrop { background: #262d295c }
+#confirmDialog { padding: 20px; width: min(88vw, 22rem) }
+#confirmMessage { margin: 0 0 16px; font-weight: 600 }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px }
+.confirm-actions button { min-height: var(--tap-min); padding: 8px 16px; border-radius: var(--radius); font: inherit; font-weight: 600; background: #eaece5; color: var(--ink) }
+.confirm-actions button.primary { background: #c44c24; color: #fff }
 form { justify-content: space-between; position: sticky; top: 0; padding-block: 12px; background: inherit; z-index: 1 }
 form button { font-size: 1.8rem }
 h2 { margin: 0; font-size: 1.3rem }
