@@ -337,3 +337,5 @@ test('v016 review polish: screen copy, Ctrl+C, erase confirm, public ?theme shar
   assert.match(helpDialog, /id="language"/);
   assert.match(helpDialog, /data-text="shortcuts"/);
 });
+
+import '../tests/constitution.test.mjs';
