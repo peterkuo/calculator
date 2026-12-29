@@ -99,7 +99,12 @@ async function runBrowserSmoke() {
         }
         const out = await page.textContent('#value');
         if (out !== '170') failures.push(`[desktop] calc 200-15%= got ${out}`);
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, 'share', { value: undefined });
+          Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copiedText = text; } } });
+        });
         await page.click('#screen');
+        await page.waitForFunction(() => Boolean(window.__copiedText), null, { timeout: 3000 });
         const toastText = await page.textContent('#toast');
         if (!toastText || !toastText.includes('170')) failures.push(`[desktop] click #screen toast got ${toastText}`);
         await page.click('#recent');
