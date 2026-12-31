@@ -42,7 +42,7 @@ test('one portable file with same version and full license', () => {
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
   assert.doesNotMatch(
-    html.replace(/<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer"[^>]*>/g, ''),
+    html.replace(/<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer"[^>]*>/g, '').replace(/<a\b[^>]*id="feedback"[^>]*href="https:\/\/peterkuo\.github\.io\/webApps\/feedback\/[^"]*"[^>]*>[^<]*<\/a>/g, ''),
     /(?:href|src)\s*=|goatcounter|google-site-verification/i
   );
   assert.match(html, /by TaiOne/);

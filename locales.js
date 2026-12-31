@@ -104,7 +104,8 @@ const messages = {
     "shareFailed": "Could not copy link",
     "errorBanner": "Something went wrong.",
     "reloadApp": "Reload",
-    "resetApp": "Reset settings"
+    "resetApp": "Reset settings",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "noAudio": "這個瀏覽器不支援按鍵音效。",
@@ -209,7 +210,8 @@ const messages = {
     "shareFailed": "無法複製連結",
     "errorBanner": "發生預期外的錯誤。",
     "reloadApp": "重新載入",
-    "resetApp": "重設設定"
+    "resetApp": "重設設定",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "noAudio": "此浏览器不支持按键音效。",
@@ -314,7 +316,8 @@ const messages = {
     "shareFailed": "无法复制链接",
     "errorBanner": "发生意外错误。",
     "reloadApp": "重新加载",
-    "resetApp": "重置设置"
+    "resetApp": "重置设置",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "noAudio": "このブラウザはキー音に対応していません。",
@@ -419,7 +422,8 @@ const messages = {
     "shareFailed": "リンクをコピーできませんでした",
     "errorBanner": "予期しないエラーが発生しました。",
     "reloadApp": "再読み込み",
-    "resetApp": "設定をリセット"
+    "resetApp": "設定をリセット",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "noAudio": "이 브라우저는 키 소리를 지원하지 않습니다.",
@@ -524,7 +528,8 @@ const messages = {
     "shareFailed": "링크를 복사할 수 없습니다",
     "errorBanner": "예기치 않은 오류가 발생했습니다.",
     "reloadApp": "새로고침",
-    "resetApp": "설정 초기화"
+    "resetApp": "설정 초기화",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "noAudio": "Este navegador no admite sonidos de teclas.",
@@ -629,7 +634,8 @@ const messages = {
     "shareFailed": "No se pudo copiar el enlace",
     "errorBanner": "Algo salió mal.",
     "reloadApp": "Recargar",
-    "resetApp": "Restablecer ajustes"
+    "resetApp": "Restablecer ajustes",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "noAudio": "Este navegador não aceita sons de teclas.",
@@ -734,7 +740,8 @@ const messages = {
     "shareFailed": "Não foi possível copiar o link",
     "errorBanner": "Algo deu errado.",
     "reloadApp": "Recarregar",
-    "resetApp": "Redefinir ajustes"
+    "resetApp": "Redefinir ajustes",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "noAudio": "Ce navigateur ne prend pas en charge les sons des touches.",
@@ -839,7 +846,8 @@ const messages = {
     "shareFailed": "Impossible de copier le lien",
     "errorBanner": "Une erreur est survenue.",
     "reloadApp": "Recharger",
-    "resetApp": "Réinitialiser"
+    "resetApp": "Réinitialiser",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "noAudio": "Dieser Browser unterstützt keine Tastentöne.",
@@ -944,7 +952,8 @@ const messages = {
     "shareFailed": "Link konnte nicht kopiert werden",
     "errorBanner": "Etwas ist schiefgelaufen.",
     "reloadApp": "Neu laden",
-    "resetApp": "Zurücksetzen"
+    "resetApp": "Zurücksetzen",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "noAudio": "Questo browser non supporta i suoni dei tasti.",
@@ -1049,7 +1058,8 @@ const messages = {
     "shareFailed": "Impossibile copiare il link",
     "errorBanner": "Si è verificato un errore.",
     "reloadApp": "Ricarica",
-    "resetApp": "Ripristina"
+    "resetApp": "Ripristina",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "noAudio": "Браузер не поддерживает звуки клавиш.",
@@ -1154,7 +1164,8 @@ const messages = {
     "shareFailed": "Не удалось скопировать ссылку",
     "errorBanner": "Произошла ошибка.",
     "reloadApp": "Перезагрузить",
-    "resetApp": "Сбросить настройки"
+    "resetApp": "Сбросить настройки",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "noAudio": "Bu tarayıcı tuş seslerini desteklemiyor.",
@@ -1259,7 +1270,8 @@ const messages = {
     "shareFailed": "Bağlantı kopyalanamadı",
     "errorBanner": "Bir sorun oluştu.",
     "reloadApp": "Yeniden yükle",
-    "resetApp": "Ayarları sıfırla"
+    "resetApp": "Ayarları sıfırla",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "noAudio": "هذا المتصفح لا يدعم أصوات الأزرار.",
@@ -1364,7 +1376,8 @@ const messages = {
     "shareFailed": "تعذّر نسخ الرابط",
     "errorBanner": "حدث خطأ غير متوقع.",
     "reloadApp": "إعادة التحميل",
-    "resetApp": "إعادة ضبط الإعدادات"
+    "resetApp": "إعادة ضبط الإعدادات",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "noAudio": "यह ब्राउज़र बटन की ध्वनि का समर्थन नहीं करता।",
@@ -1469,7 +1482,8 @@ const messages = {
     "shareFailed": "लिंक कॉपी नहीं हो सका",
     "errorBanner": "कुछ गड़बड़ हो गई।",
     "reloadApp": "पुनः लोड करें",
-    "resetApp": "सेटिंग रीसेट करें"
+    "resetApp": "सेटिंग रीसेट करें",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "noAudio": "এই ব্রাউজারে বোতামের শব্দ চলে না।",
@@ -1574,7 +1588,8 @@ const messages = {
     "shareFailed": "লিঙ্ক কপি করা যায়নি",
     "errorBanner": "কিছু ভুল হয়েছে।",
     "reloadApp": "পুনরায় লোড করুন",
-    "resetApp": "সেটিংস রিসেট করুন"
+    "resetApp": "সেটিংস রিসেট করুন",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "noAudio": "Peramban ini tidak mendukung suara tombol.",
@@ -1679,7 +1694,8 @@ const messages = {
     "shareFailed": "Tidak dapat menyalin tautan",
     "errorBanner": "Terjadi kesalahan.",
     "reloadApp": "Muat ulang",
-    "resetApp": "Setel ulang"
+    "resetApp": "Setel ulang",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "noAudio": "Trình duyệt này không hỗ trợ âm thanh phím.",
@@ -1784,7 +1800,8 @@ const messages = {
     "shareFailed": "Không thể sao chép liên kết",
     "errorBanner": "Đã xảy ra lỗi.",
     "reloadApp": "Tải lại",
-    "resetApp": "Đặt lại cài đặt"
+    "resetApp": "Đặt lại cài đặt",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "noAudio": "เบราว์เซอร์นี้ไม่รองรับเสียงปุ่ม",
@@ -1889,7 +1906,8 @@ const messages = {
     "shareFailed": "ไม่สามารถคัดลอกลิงก์ได้",
     "errorBanner": "เกิดข้อผิดพลาดบางอย่าง",
     "reloadApp": "โหลดใหม่",
-    "resetApp": "รีเซ็ตการตั้งค่า"
+    "resetApp": "รีเซ็ตการตั้งค่า",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
@@ -1922,7 +1940,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Show all versions",
     "pastLoading": "Loading…",
     "pastEmpty": "No earlier versions available.",
-    "pastUnavailable": "Connect to the internet and reopen version history to retry."
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "pastTitle": "歷史版本",
@@ -1933,7 +1952,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "顯示全部版本",
     "pastLoading": "載入中…",
     "pastEmpty": "目前沒有可用的舊版。",
-    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。"
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "pastTitle": "历史版本",
@@ -1944,7 +1964,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "显示全部版本",
     "pastLoading": "正在加载…",
     "pastEmpty": "暂无可用的旧版。",
-    "pastUnavailable": "加载失败。请联网后重新展开历史版本。"
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "pastTitle": "バージョン履歴",
@@ -1955,7 +1976,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "すべてのバージョンを表示",
     "pastLoading": "読み込み中…",
     "pastEmpty": "利用できる旧版はありません。",
-    "pastUnavailable": "接続を確認して履歴を開き直してください。"
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "pastTitle": "버전 기록",
@@ -1966,7 +1988,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "모든 버전 표시",
     "pastLoading": "불러오는 중…",
     "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
-    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요."
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "pastTitle": "Historial de versiones",
@@ -1977,7 +2000,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Ver todas las versiones",
     "pastLoading": "Cargando…",
     "pastEmpty": "No hay versiones anteriores disponibles.",
-    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial."
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "pastTitle": "Histórico de versões",
@@ -1988,7 +2012,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Ver todas as versões",
     "pastLoading": "Carregando…",
     "pastEmpty": "Não há versões anteriores disponíveis.",
-    "pastUnavailable": "Confira a conexão e abra o histórico novamente."
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "pastTitle": "Historique des versions",
@@ -1999,7 +2024,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Voir toutes les versions",
     "pastLoading": "Chargement…",
     "pastEmpty": "Aucune version antérieure disponible.",
-    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique."
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "pastTitle": "Versionsverlauf",
@@ -2010,7 +2036,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Alle Versionen anzeigen",
     "pastLoading": "Wird geladen…",
     "pastEmpty": "Keine älteren Versionen verfügbar.",
-    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut."
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "pastTitle": "Cronologia versioni",
@@ -2021,7 +2048,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Mostra tutte le versioni",
     "pastLoading": "Caricamento…",
     "pastEmpty": "Nessuna versione precedente disponibile.",
-    "pastUnavailable": "Controlla la connessione e riapri la cronologia."
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "pastTitle": "История версий",
@@ -2032,7 +2060,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Все версии",
     "pastLoading": "Загрузка…",
     "pastEmpty": "Нет доступных предыдущих версий.",
-    "pastUnavailable": "Проверьте подключение и снова откройте историю версий."
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "pastTitle": "Sürüm geçmişi",
@@ -2043,7 +2072,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Tüm sürümleri göster",
     "pastLoading": "Yükleniyor…",
     "pastEmpty": "Önceki sürüm yok.",
-    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın."
+    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "pastTitle": "سجل الإصدارات",
@@ -2054,7 +2084,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "عرض كل الإصدارات",
     "pastLoading": "جارٍ التحميل…",
     "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
-    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا."
+    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "pastTitle": "संस्करण इतिहास",
@@ -2065,7 +2096,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "सभी संस्करण दिखाएँ",
     "pastLoading": "लोड हो रहा है…",
     "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
-    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।"
+    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "pastTitle": "সংস্করণের ইতিহাস",
@@ -2076,7 +2108,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "সব সংস্করণ দেখুন",
     "pastLoading": "লোড হচ্ছে…",
     "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
-    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।"
+    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "pastTitle": "Riwayat versi",
@@ -2087,7 +2120,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Tampilkan semua versi",
     "pastLoading": "Memuat…",
     "pastEmpty": "Belum ada versi sebelumnya.",
-    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi."
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "pastTitle": "Lịch sử phiên bản",
@@ -2098,7 +2132,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "Hiện tất cả phiên bản",
     "pastLoading": "Đang tải…",
     "pastEmpty": "Chưa có phiên bản cũ.",
-    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản."
+    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "pastTitle": "ประวัติเวอร์ชัน",
@@ -2109,7 +2144,8 @@ for (const [code, labels] of Object.entries({
     "pastAll": "แสดงทุกเวอร์ชัน",
     "pastLoading": "กำลังโหลด…",
     "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
-    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง"
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 })) Object.assign(messages[code],labels);
 
@@ -2118,109 +2154,127 @@ for (const [code, labels] of Object.entries({
     "copyResult": "Tap to copy result",
     "resultCopied": "Result copied",
     "eraseConfirm": "Tap again to clear history",
-    "shortcuts": "Tap the display or press Ctrl/⌘+C to copy. Keyboard: F9 for ±, Esc or Del for AC, x for ×, ? for Help, Ctrl/⌘+S to save offline."
+    "shortcuts": "Tap the display or press Ctrl/⌘+C to copy. Keyboard: F9 for ±, Esc or Del for AC, x for ×, ? for Help, Ctrl/⌘+S to save offline.",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "copyResult": "點擊複製結果",
     "resultCopied": "已複製結果",
     "eraseConfirm": "再按一次確認清空",
-    "shortcuts": "點擊螢幕或按 Ctrl/⌘+C 可複製結果。鍵盤：F9 切換 ±、Esc/Del 清空、x 為 ×、? 開啟說明、Ctrl/⌘+S 儲存離線版。"
+    "shortcuts": "點擊螢幕或按 Ctrl/⌘+C 可複製結果。鍵盤：F9 切換 ±、Esc/Del 清空、x 為 ×、? 開啟說明、Ctrl/⌘+S 儲存離線版。",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "copyResult": "点击复制结果",
     "resultCopied": "已复制结果",
     "eraseConfirm": "再按一次确认清空",
-    "shortcuts": "点击屏幕或按 Ctrl/⌘+C 可复制结果。键盘：F9 切换 ±、Esc/Del 清空、x 为 ×、? 打开帮助、Ctrl/⌘+S 保存离线版。"
+    "shortcuts": "点击屏幕或按 Ctrl/⌘+C 可复制结果。键盘：F9 切换 ±、Esc/Del 清空、x 为 ×、? 打开帮助、Ctrl/⌘+S 保存离线版。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "copyResult": "タップして結果をコピー",
     "resultCopied": "結果をコピーしました",
     "eraseConfirm": "もう一度押して履歴を消去",
-    "shortcuts": "画面タップまたは Ctrl/⌘+C で結果をコピー。キーボード：F9 で ±、Esc/Del で AC、x で ×、? でヘルプ、Ctrl/⌘+S でオフライン保存。"
+    "shortcuts": "画面タップまたは Ctrl/⌘+C で結果をコピー。キーボード：F9 で ±、Esc/Del で AC、x で ×、? でヘルプ、Ctrl/⌘+S でオフライン保存。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "copyResult": "탭하여 결과 복사",
     "resultCopied": "결과를 복사했습니다",
     "eraseConfirm": "한 번 더 눌러 기록 지우기",
-    "shortcuts": "화면을 탭하거나 Ctrl/⌘+C로 결과를 복사합니다. 키보드: F9(±), Esc/Del(AC), x(×), ?(도움말), Ctrl/⌘+S(오프라인 저장)."
+    "shortcuts": "화면을 탭하거나 Ctrl/⌘+C로 결과를 복사합니다. 키보드: F9(±), Esc/Del(AC), x(×), ?(도움말), Ctrl/⌘+S(오프라인 저장).",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "copyResult": "Toca para copiar el resultado",
     "resultCopied": "Resultado copiado",
     "eraseConfirm": "Toca de nuevo para borrar",
-    "shortcuts": "Toca la pantalla o pulsa Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ayuda, Ctrl/⌘+S para guardar sin conexión."
+    "shortcuts": "Toca la pantalla o pulsa Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ayuda, Ctrl/⌘+S para guardar sin conexión.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "copyResult": "Toque para copiar o resultado",
     "resultCopied": "Resultado copiado",
     "eraseConfirm": "Toque novamente para limpar",
-    "shortcuts": "Toque no visor ou pressione Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ajuda, Ctrl/⌘+S para salvar offline."
+    "shortcuts": "Toque no visor ou pressione Ctrl/⌘+C para copiar. Teclado: F9 para ±, Esc/Del para AC, x para ×, ? para ajuda, Ctrl/⌘+S para salvar offline.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "copyResult": "Touchez pour copier le résultat",
     "resultCopied": "Résultat copié",
     "eraseConfirm": "Touchez encore pour effacer",
-    "shortcuts": "Touchez l’écran ou faites Ctrl/⌘+C pour copier. Clavier : F9 pour ±, Échap/Suppr pour AC, x pour ×, ? pour l’aide, Ctrl/⌘+S pour enregistrer hors ligne."
+    "shortcuts": "Touchez l’écran ou faites Ctrl/⌘+C pour copier. Clavier : F9 pour ±, Échap/Suppr pour AC, x pour ×, ? pour l’aide, Ctrl/⌘+S pour enregistrer hors ligne.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "copyResult": "Tippen zum Kopieren des Ergebnisses",
     "resultCopied": "Ergebnis kopiert",
     "eraseConfirm": "Erneut tippen zum Löschen",
-    "shortcuts": "Anzeige antippen oder Strg/⌘+C zum Kopieren. Tastatur: F9 für ±, Esc/Entf für AC, x für ×, ? für Hilfe, Strg/⌘+S zum Offline-Speichern."
+    "shortcuts": "Anzeige antippen oder Strg/⌘+C zum Kopieren. Tastatur: F9 für ±, Esc/Entf für AC, x für ×, ? für Hilfe, Strg/⌘+S zum Offline-Speichern.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "copyResult": "Tocca per copiare il risultato",
     "resultCopied": "Risultato copiato",
     "eraseConfirm": "Tocca di nuovo per cancellare",
-    "shortcuts": "Tocca il display o premi Ctrl/⌘+C per copiare. Tastiera: F9 per ±, Esc/Canc per AC, x per ×, ? per guida, Ctrl/⌘+S per salvare offline."
+    "shortcuts": "Tocca il display o premi Ctrl/⌘+C per copiare. Tastiera: F9 per ±, Esc/Canc per AC, x per ×, ? per guida, Ctrl/⌘+S per salvare offline.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "copyResult": "Нажмите, чтобы скопировать результат",
     "resultCopied": "Результат скопирован",
     "eraseConfirm": "Нажмите ещё раз для очистки",
-    "shortcuts": "Нажмите на экран или Ctrl/⌘+C, чтобы скопировать. Клавиши: F9 (±), Esc/Del (AC), x (×), ? (справка), Ctrl/⌘+S (сохранить офлайн)."
+    "shortcuts": "Нажмите на экран или Ctrl/⌘+C, чтобы скопировать. Клавиши: F9 (±), Esc/Del (AC), x (×), ? (справка), Ctrl/⌘+S (сохранить офлайн).",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "copyResult": "Sonucu kopyalamak için dokunun",
     "resultCopied": "Sonuç kopyalandı",
     "eraseConfirm": "Temizlemek için tekrar dokunun",
-    "shortcuts": "Kopyalamak için ekrana dokunun veya Ctrl/⌘+C basın. Klavye: ± için F9, AC için Esc/Del, × için x, Yardım için ?, çevrimdışı kaydetmek için Ctrl/⌘+S."
+    "shortcuts": "Kopyalamak için ekrana dokunun veya Ctrl/⌘+C basın. Klavye: ± için F9, AC için Esc/Del, × için x, Yardım için ?, çevrimdışı kaydetmek için Ctrl/⌘+S.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "copyResult": "انقر لنسخ النتيجة",
     "resultCopied": "تم نسخ النتيجة",
     "eraseConfirm": "انقر مرة أخرى لمسح السجل",
-    "shortcuts": "انقر على الشاشة أو اضغط Ctrl/⌘+C للنسخ. لوحة المفاتيح: F9 لـ ±، Esc/Del لـ AC، x لـ ×، ? للمساعدة، Ctrl/⌘+S للحفظ دون إنترنت."
+    "shortcuts": "انقر على الشاشة أو اضغط Ctrl/⌘+C للنسخ. لوحة المفاتيح: F9 لـ ±، Esc/Del لـ AC، x لـ ×، ? للمساعدة، Ctrl/⌘+S للحفظ دون إنترنت.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "copyResult": "परिणाम कॉपी करने के लिए टैप करें",
     "resultCopied": "परिणाम कॉपी हो गया",
     "eraseConfirm": "इतिहास मिटाने के लिए फिर टैप करें",
-    "shortcuts": "कॉपी करने के लिए स्क्रीन टैप करें या Ctrl/⌘+C दबाएँ। कीबोर्ड: ± के लिए F9, AC के लिए Esc/Del, × के लिए x, सहायता के लिए ?, ऑफ़लाइन सहेजने के लिए Ctrl/⌘+S।"
+    "shortcuts": "कॉपी करने के लिए स्क्रीन टैप करें या Ctrl/⌘+C दबाएँ। कीबोर्ड: ± के लिए F9, AC के लिए Esc/Del, × के लिए x, सहायता के लिए ?, ऑफ़लाइन सहेजने के लिए Ctrl/⌘+S।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "copyResult": "ফলাফল কপি করতে ট্যাপ করুন",
     "resultCopied": "ফলাফল কপি হয়েছে",
     "eraseConfirm": "ইতিহাস মুছতে আবার ট্যাপ করুন",
-    "shortcuts": "কপি করতে স্ক্রিনে ট্যাপ করুন বা Ctrl/⌘+C চাপুন। কীবোর্ড: ± এর জন্য F9, AC এর জন্য Esc/Del, × এর জন্য x, সাহায্যের জন্য ?, অফলাইনে সেভ করতে Ctrl/⌘+S।"
+    "shortcuts": "কপি করতে স্ক্রিনে ট্যাপ করুন বা Ctrl/⌘+C চাপুন। কীবোর্ড: ± এর জন্য F9, AC এর জন্য Esc/Del, × এর জন্য x, সাহায্যের জন্য ?, অফলাইনে সেভ করতে Ctrl/⌘+S।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "copyResult": "Ketuk untuk menyalin hasil",
     "resultCopied": "Hasil disalin",
     "eraseConfirm": "Ketuk lagi untuk menghapus riwayat",
-    "shortcuts": "Ketuk layar atau tekan Ctrl/⌘+C untuk menyalin. Papan ketik: F9 untuk ±, Esc/Del untuk AC, x untuk ×, ? untuk bantuan, Ctrl/⌘+S untuk simpan luring."
+    "shortcuts": "Ketuk layar atau tekan Ctrl/⌘+C untuk menyalin. Papan ketik: F9 untuk ±, Esc/Del untuk AC, x untuk ×, ? untuk bantuan, Ctrl/⌘+S untuk simpan luring.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "copyResult": "Chạm để sao chép kết quả",
     "resultCopied": "Đã sao chép kết quả",
     "eraseConfirm": "Chạm lần nữa để xóa lịch sử",
-    "shortcuts": "Chạm màn hình hoặc nhấn Ctrl/⌘+C để sao chép. Phím tắt: F9 (±), Esc/Del (AC), x (×), ? (trợ giúp), Ctrl/⌘+S (lưu ngoại tuyến)."
+    "shortcuts": "Chạm màn hình hoặc nhấn Ctrl/⌘+C để sao chép. Phím tắt: F9 (±), Esc/Del (AC), x (×), ? (trợ giúp), Ctrl/⌘+S (lưu ngoại tuyến).",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "copyResult": "แตะเพื่อคัดลอกผลลัพธ์",
     "resultCopied": "คัดลอกผลลัพธ์แล้ว",
     "eraseConfirm": "แตะอีกครั้งเพื่อล้างประวัติ",
-    "shortcuts": "แตะหน้าจอหรือกด Ctrl/⌘+C เพื่อคัดลอก คีย์บอร์ด: F9 สำหรับ ±, Esc/Del สำหรับ AC, x สำหรับ ×, ? สำหรับวิธีใช้, Ctrl/⌘+S เพื่อบันทึกออฟไลน์"
+    "shortcuts": "แตะหน้าจอหรือกด Ctrl/⌘+C เพื่อคัดลอก คีย์บอร์ด: F9 สำหรับ ±, Esc/Del สำหรับ AC, x สำหรับ ×, ? สำหรับวิธีใช้, Ctrl/⌘+S เพื่อบันทึกออฟไลน์",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 })) Object.assign(messages[code], labels);
 
